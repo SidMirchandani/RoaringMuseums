@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js?v=1.7';
-import { IMAGES } from './images.js?v=1.7';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js?v=1.8';
+import { IMAGES } from './images.js?v=1.8';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -812,7 +812,7 @@ function buildTrain(root, set) {
   set([2.0, 3.7], [-2.7, -1.8]);
 }
 
-// Room 3 - model of the USAT Buford ("Soviet Ark") in a glass case
+// Room 2 - model of the USAT Buford ("Soviet Ark") in a glass case
 function shipHull(L, B, D) {
   const N = 28, S = 12, pos = [], col = [], idx = [], cRed = new THREE.Color(0x8a2a1e), cBlk = new THREE.Color(0x1a1a1c), cWht = new THREE.Color(0xe8e2d4);
   const half = (t) => t > 0.72 ? Math.sqrt(Math.max(0, 1 - ((t - 0.72) / 0.28) ** 2)) : t < 0.14 ? 0.62 + 0.38 * Math.sin(t / 0.14 * Math.PI / 2) : 1;
@@ -860,7 +860,7 @@ function buildArk(root, set) {
   set([0.6, 1.75], [-1.6, 0]);
 }
 
-// Room 2 - great Scales of Justice on a stack of law books, with the Bill of Rights unrolled in front
+// Room 3 - great Scales of Justice on a stack of law books, with the Bill of Rights unrolled in front
 function buildScales(root, set) {
   root.add(meshOf([box(1.7, 0.9, 1.2, 0, 0.45, 0)], M.black), meshOf([box(1.76, 0.05, 1.26, 0, 0.9, 0), box(1.76, 0.05, 1.26, 0, 0.03, 0)], M.gold));
   const books = [[1.15, 0.16, 0.8, 0x6e1f22, 0], [1.05, 0.15, 0.74, 0x24423a, 0.12], [1.12, 0.14, 0.78, 0x2a3558, -0.08], [0.95, 0.13, 0.68, 0x6a4a26, 0.18]];

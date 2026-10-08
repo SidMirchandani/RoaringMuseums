@@ -25,9 +25,9 @@ Each room's entry banner names the SWBAT it covers.
 
 - [Start · Overview](#overview)
 - [Room 1 · The Great Migration](#the-great-migration)
-- [Room 2 · Birth of the ACLU](#birth-of-the-aclu)
-- [Room 3 · The Red Scare & Nativism](#the-red-scare-nativism)
+- [Room 2 · The Red Scare & Nativism](#the-red-scare-nativism)
 - [Secret · The Hideout](#the-hideout)
+- [Room 3 · Birth of the ACLU](#birth-of-the-aclu)
 - [Room 4 · Gitlow v. New York](#gitlow-v-new-york)
 - [Room 5 · Prohibition](#prohibition)
 - [Secret · The Speakeasy](#the-speakeasy)
@@ -53,7 +53,7 @@ Each room's entry banner names the SWBAT it covers.
 - The 1920s roared - but not for everyone.
 - After World War I, Americans fought over who belonged, what could be said, and what could be sold.
 - This museum follows that fight through five rooms, one for each of Team C's SWBATs.
-- Walk straight through: Overview → Great Migration → ACLU → Red Scare → Gitlow v. New York → Prohibition → Reference Room.
+- Walk straight through: Overview → Great Migration → Red Scare → ACLU → Gitlow v. New York → Prohibition → Reference Room.
 - Click anything that glows to read the evidence and its source.
 - The gramophone in the middle of this room plays (or stops) the music.
 
@@ -144,7 +144,7 @@ Each room's entry banner names the SWBAT it covers.
 
 *Credits · Sign*
 
-**Team C (11-2):** Manroop Khabra, Aarav Kumar, Siddharth Mirchandani, Malvika Mishra
+**Team C (11-2):** Captain: Siddharth Mirchandani · Tech Geek: Aarav Kumar · Researcher: Manroop Khabra · Secretary: Malvika Mishra
 
 ### Token Board
 
@@ -153,7 +153,7 @@ Each room's entry banner names the SWBAT it covers.
 - Press G for Game mode: five gold tokens appear, one in each room.
 - Click a token and answer that room's question to collect it.
 - The first visitor to collect each token is recorded here, live, for everyone to see.
-- Clue: two secret back rooms sit just off the main hall - one off Room 3, one off Room 5.
+- Clue: two secret back rooms sit just off the main hall - one off Room 2, one off Room 5.
 - Both are on the map.
 
 ## The Great Migration
@@ -218,7 +218,8 @@ Each room's entry banner names the SWBAT it covers.
 
 **Image:** The Arthur family arrives at Chicago's Polk Street Depot, 1920.
 
-- From about 1916 to 1930, more than a million Black Southerners moved to Northern and Midwestern cities.
+- The first wave of the Great Migration (about 1916 to 1930) carried Black Southerners to Northern and Midwestern cities.
+- About 300,000 to 500,000 moved north during World War I itself; by 1930 the total was over a million.
 - Families like the Arthurs often traveled by train with everything they owned.
 - They found more opportunity - but also crowded housing and segregated neighborhoods.
 - White workers often saw them as competition and met them with hostility.
@@ -356,207 +357,16 @@ Each room's entry banner names the SWBAT it covers.
 - It was inspired partly by the film The Birth of a Nation.
 - The new Klan targeted Black Americans, Catholics, Jews and immigrants, preaching "100 percent Americanism."
 - By the mid-1920s it had millions of members and helped elect governors and members of Congress.
-- In 1925, about 30,000 Klansmen marched openly down Pennsylvania Avenue.
+- In August 1925, about 30,000 Klansmen marched openly down Pennsylvania Avenue; the Klan marched there again in September 1926 (this photo).
 - The 1925 murder conviction of Indiana Klan leader D. C. Stephenson sent membership crashing.
 
 > **WWI Effact #10:** Soldiers returning home from the war needed jobs, and intolerance towards immigrants and African Americans grew. The levels of intolerance following the Great War had been fueled by the blatant propaganda techniques used by the Creel Commission.  
 
 *Source: Glencoe, American Issues 21.2 "The Revived KKK"; Library of Congress via Wikimedia Commons.*
 
-## Birth of the ACLU
-
-*Room 2 - Defending the Bill of Rights.*
-
-**SWBAT 2:** Recognize the birth of the ACLU.
-
-### The Scales of Justice
-
-*Object · 1920 · Centerpiece (3D object) · EQ A1, A2*
-
-- The ACLU did not pass laws or win elections - its only tool was the courts.
-- Its weapon was the Bill of Rights, written in 1791.
-- The scales stand for A1: the common good on one side, every individual's rights on the other.
-- In 1920, the ACLU argued the Red Scare had tipped the scales far too far toward government power.
-- The Bill of Rights promised free speech, a free press, peaceful assembly, a fair trial and a lawyer.
-- But in the 1920s those promises mostly limited only the federal government, not the states.
-- That would change with a case in Room 4.
-
-**The rights the ACLU fought for**
-
-- 1st Amendment - speech, press, religion, assembly
-- 4th Amendment - no unreasonable searches (the Palmer Raids used none)
-- 5th & 6th Amendments - due process, a lawyer, a fair trial
-- 14th Amendment - equal protection and due process from the states
-
-> **WWI Effact #17:** A series of bomb explosions in 1919 led to a campaign by U.S. Attorney General A. Mitchell Palmer against the communists, called the Palmer Raids. Agents conducted raids on the headquarters of various radical organizations and the homes of immigrants and foreign residents.  
-
-*Source: U.S. Const. amends. I–X, XIV; ACLU history.*
-
-### The ACLU Is Born
-
-*Portrait · January 1920 · North wall · EQ A1, A2*
-
-**Image:** Roger Nash Baldwin, the ACLU's first director, 1923.
-
-- In January 1920 - just weeks after the Palmer Raids (Room 3) - activists founded the American Civil Liberties Union in New York City.
-- It grew out of the National Civil Liberties Bureau, which had defended conscientious objectors in World War I.
-- Roger Baldwin, who had gone to prison for refusing the draft, led it for 30 years.
-- Its mission: defend the Bill of Rights for everyone, including people whose ideas were unpopular.
-- Its logic: if the government can silence one unpopular group, it can silence anyone.
-
-**Who the ACLU defended in the 1920s**
-
-- Immigrants facing deportation
-- Labor organizers arrested for speaking at strikes
-- Socialists and communists jailed for their writing
-- Teachers of evolution
-- Religious minorities
-
-> **WWI Effact #16:** It was in this climate that the First Red Scare (1918–1920) hit the nation. The Red Scare refers to the fear of communism in the USA during the 1920s.  
-> **WWI Effact #17:** A series of bomb explosions in 1919 led to a campaign by U.S. Attorney General A. Mitchell Palmer against the communists, called the Palmer Raids. Agents conducted raids on the headquarters of various radical organizations and the homes of immigrants and foreign residents.  
-
-*Source: Savvas, Topic 12.6; ACLU history; Wikimedia Commons (public domain).*
-
-### The Founders
-
-*Portrait · 1920 · North wall · EQ A2*
-
-**Image:** Crystal Eastman, lawyer, suffragist and ACLU co-founder.
-
-- The ACLU's founders came from many causes.
-- Crystal Eastman was a lawyer and women's-rights leader.
-- Others included the social reformer Jane Addams and Helen Keller.
-- Future Supreme Court Justice Felix Frankfurter and the socialist Norman Thomas joined too.
-- They disagreed about plenty.
-- But they agreed the government had trampled free speech, free assembly and due process during and after the war.
-
-> **WWI Effact #3:** The role of women changed during the war and many women took on the jobs of men. The influence and expectations of women and their role in society increased.  
-> **WWI Effact #4:** The 19th Amendment was passed by Congress on June 4, 1919 and ratified on August 18, 1920. Women's suffrage gave women the right to vote.  
-
-*Source: Wikimedia Commons (public domain).*
-
-### Clarence Darrow for the Defense
-
-*Portrait · 1925 · North wall · EQ A2*
-
-**Image:** Clarence Darrow at Dayton, Tennessee, during the Scopes trial, 1925 (Library of Congress).
-
-- Clarence Darrow was the most famous defense lawyer in America.
-- He was known for defending union leaders, radicals and people facing the death penalty.
-- When the ACLU took on the Scopes case, Darrow volunteered for free.
-- The ACLU worried his fame and his open mockery of religion would turn the trial into a circus.
-- It did.
-
-> **WWI Effact #12:** The number of workers in labor unions increased dramatically. Workers had been given the right to strike; industrialists and business leaders wanted to break their power.  
-
-*Source: Library of Congress via Wikimedia Commons (public domain).*
-
-### John Scopes and the Butler Act
-
-*Portrait · March – July 1925 · South wall · EQ A1, D2*
-
-**Image:** John T. Scopes, the Dayton, Tennessee, teacher at the center of the trial, 1925.
-
-- In 1925, Tennessee's Butler Act banned teaching human evolution in public schools.
-- The ACLU offered to pay for the defense of any teacher willing to test the law in court.
-- Business leaders in Dayton, Tennessee, saw a chance for publicity.
-- They recruited John Scopes, a 24-year-old science teacher and football coach.
-- He became the test case.
-
-> "It shall be unlawful for any teacher … to teach any theory that denies the story of the Divine Creation of man as taught in the Bible, and to teach instead that man has descended from a lower order of animals."  
-> - The Butler Act, Tennessee, 1925
-
-> **WWI Effact #21:** The war introduced consumerism and materialism to the U.S., with massive changes to lifestyle and culture.  
-
-*Source: Tennessee Public Acts, 1925, ch. 27; Glencoe American Issues 21.5; Library of Congress via Wikimedia Commons.*
-
-### The Scopes "Monkey Trial"
-
-*Photograph · July 1925 · South wall · EQ D2*
-
-**Image:** Clarence Darrow questions William Jennings Bryan outdoors, July 20, 1925.
-
-- The trial pitted two famous lawyers against each other.
-- Clarence Darrow defended Scopes; three-time presidential candidate William Jennings Bryan helped prosecute.
-- In the summer heat, the trial moved outdoors.
-- Darrow called Bryan himself to the stand as an expert on the Bible.
-- Reporters treated it as a clash between rural tradition and modern science.
-- Scopes was found guilty and fined $100 - later overturned on a technicality.
-- Bryan died five days after the trial ended.
-
-> **WWI Effact #21:** The war introduced consumerism and materialism to the U.S., with massive changes to lifestyle and culture.  
-
-*Source: Glencoe American Issues 21.5; Smithsonian Institution via Wikimedia Commons.*
-
-### "You Can't Make a Monkey Out of Me"
-
-*Political cartoon · May 31, 1925 · South wall · EQ D2*
-
-**Image:** Edwin Marcus, The New York Times, May 31, 1925.
-
-- Weeks before the trial, cartoonist Edwin Marcus drew Bryan as Bryan saw himself.
-- He is a defender of faith, refusing to be "made a monkey of" by evolution.
-- Big-city newspapers mostly sided with Darrow and science.
-- Many rural Americans sided with Bryan and the Bible.
-- Comparing cartoons from both sides shows how one trial meant very different things to different Americans (D2).
-
-> **WWI Effact #21:** The war introduced consumerism and materialism to the U.S., with massive changes to lifestyle and culture.  
-
-*Source: Edwin Marcus, The New York Times, 31 May 1925; Wikimedia Commons (public domain).*
-
-### A Classroom Without Evolution
-
-*Political cartoon · 1925 · West wall · EQ D2*
-
-**Image:** Rollin Kirby, "Classroom in Proposed Bryan University of Tennessee," New York World, 1925.
-
-- Rollin Kirby, a three-time Pulitzer Prize winner, mocked the Butler Act.
-- His Tennessee teacher points to a map of a flat Earth.
-- Bryan's portrait hangs on the wall, and Hell is drawn as a real place.
-- Kirby's point: if the state can decide what science teachers say, it can decide what anyone says.
-- That was the ACLU's argument too.
-
-> **WWI Effact #21:** The war introduced consumerism and materialism to the U.S., with massive changes to lifestyle and culture.  
-
-*Source: Rollin Kirby, New York World, 1925; Wikimedia Commons (public domain).*
-
-### Dayton Plans a Test Case
-
-*Photograph · June 1925 · East wall · EQ D2*
-
-**Image:** John T. Scopes (left) and George Rappleyea in Dayton, Tennessee, June 1925 (Smithsonian Institution).
-
-- George Rappleyea, a mining engineer, read the ACLU's newspaper offer to defend any teacher who tested the Butler Act.
-- At Robinson's Drug Store in Dayton, he and other town leaders talked young John Scopes into being that teacher.
-- Scopes wasn't even sure he had taught evolution - he had only substituted in biology class.
-- Reporters, preachers, souvenir sellers and even trained chimpanzees poured into town.
-- It became the first trial in America broadcast live on radio.
-
-> **WWI Effact #22:** The dawn of the large-scale use of electricity, labor-saving appliances such as refrigerators, washing machines and vacuum cleaners, automobiles and telephones.  
-
-*Source: Glencoe American Issues 21.5; Smithsonian Institution via Wikimedia Commons (no known restrictions).*
-
-### William Jennings Bryan
-
-*Portrait · 1860–1925 · East wall · EQ D2*
-
-**Image:** William Jennings Bryan, c. 1908.
-
-- Bryan ran for president three times and served as Secretary of State.
-- He championed farmers, women's suffrage and Prohibition.
-- He saw evolution as dangerous.
-- He believed "survival of the fittest" had helped justify World War I.
-- To him, the Butler Act protected parents' right to decide what their children were taught.
-- A different view of the common good (A1, D2).
-
-> **WWI Effact #4:** The 19th Amendment was passed by Congress on June 4, 1919 and ratified on August 18, 1920. Women's suffrage gave women the right to vote.  
-> **WWI Effact #19:** The Prohibition Era (1920 to 1933) was instituted with ratification of the 18th Amendment and enacted by the Volstead Act.  
-
-*Source: Library of Congress via Wikimedia Commons (public domain).*
-
 ## The Red Scare & Nativism
 
-*Room 3 - Fear of radicals and immigrants.*
+*Room 2 - Fear of radicals and immigrants.*
 
 **SWBAT 3:** Cite specific evidence of social intolerance, xenophobia, and fear of anarchists that lead to government policies restricting immigration, advocacy, and labor organizations.
 
@@ -585,15 +395,18 @@ Each room's entry banner names the SWBAT it covers.
 
 **Image:** Massachusetts Governor Calvin Coolidge inspects militia during the Boston police strike, 1919.
 
-- In 1919, more than 3,000 strikes involved about 4 million workers.
-- They included the Seattle General Strike and a nationwide steel strike.
+- In 1919, more than 3,600 strikes involved more than 4 million workers.
+- Union membership had grown during the war, and business leaders wanted to break the unions' power.
+- The strikes included the Seattle General Strike and a nationwide steel strike.
 - Even the Boston police went on strike.
 - Many Americans blamed the strikes on foreign-born radicals and communists.
 - Governor Calvin Coolidge broke the police strike and became a national hero.
+- Some sources call this strike wave the "Red Summer," but historians usually use "Red Summer" for the race riots in Room 1.
 
 > "There is no right to strike against the public safety by anybody, anywhere, any time."  
 > - Calvin Coolidge, 1919
 
+> **WWI Effact #12:** The number of workers in labor unions increased dramatically. Workers had been given the right to strike; industrialists and business leaders wanted to break their power.  
 > **WWI Effact #13:** 1919 saw a massive wave of strikes in what was called the Red Summer. By the end of 1919 more than 3,600 strikes, involving more than 4 million workers, had erupted due to high inflation levels and wage drops.  
 > **WWI Effact #14:** The Boston Police Strike broke out on September 9, 1919, when 75% of Boston police officers went on strike. Looting and rioting erupted in the city of Boston and the National Guard was called in. The police strikers were called "Agents of Lenin."  
 > **WWI Effact #15:** The Great Steel Strike of 1919 was a national strike lasting from September 21, 1919 to January 8, 1920, involving 350,000 steelworkers. U.S. Steel refused to talk to union leaders and hired African Americans and Mexicans as replacement workers. The steel companies instilled fear in the nation by equating the strikers with communists, and public opinion turned against unions.  
@@ -641,7 +454,7 @@ Each room's entry banner names the SWBAT it covers.
 
 **Image:** J. Edgar Hoover of the Bureau of Investigation, December 22, 1924.
 
-- Palmer put a 24-year-old Justice Department lawyer, J. Edgar Hoover, in charge of a new "Radical Division."
+- Palmer put a 24-year-old Justice Department lawyer, J. Edgar Hoover, in charge of a new Radical Division (renamed the General Intelligence Division).
 - Hoover built a card index on hundreds of thousands of people and organizations suspected of radical ideas.
 - Those files supplied the names for the Palmer Raids.
 - In 1924 Hoover became head of the Bureau of Investigation - later the FBI.
@@ -735,13 +548,15 @@ Each room's entry banner names the SWBAT it covers.
 **Image:** "Close the Gate," Chicago Tribune, 1919. A bomb-carrying "undesirable" slips under the gate.
 
 - This 1919 cartoon shows the fear behind nativism.
-- An immigrant drawn as a bomb-carrying anarchist slips under a gate marked "immigration restrictions."
+- During World War I, the government's Committee on Public Information (the "Creel Commission") made posters that taught Americans to fear "Huns" and spies.
+- After the war, that fear turned on immigrants and radicals.
+- Here an immigrant drawn as a bomb-carrying anarchist slips under a gate marked "immigration restrictions."
 - Cartoons like this linked immigrants with radicals and violence - even though almost all immigrants were neither.
-- Radical groups really did print newspapers and pamphlets in secret.
-- Possessing "subversive literature" could get an immigrant arrested and deported.
+- Radical groups really did print in secret, and owning "subversive literature" could get an immigrant arrested and deported.
 - Rumor has it there is a hideout off this very room. Look along the north wall.
 
 > **WWI Effact #7:** Before the war the nation had witnessed a massive increase in immigration from many European countries, raising the issue of Old Immigrants vs. New Immigrants.  
+> **WWI Effact #10:** Soldiers returning home from the war needed jobs, and intolerance towards immigrants and African Americans grew. The levels of intolerance following the Great War had been fueled by the blatant propaganda techniques used by the Creel Commission.  
 > **WWI Effact #16:** It was in this climate that the First Red Scare (1918–1920) hit the nation. The Red Scare refers to the fear of communism in the USA during the 1920s.  
 
 *Source: Chicago Tribune, 1919; Wikimedia Commons (public domain).*
@@ -795,7 +610,7 @@ Each room's entry banner names the SWBAT it covers.
 
 - Anarchists Emma Goldman and Alexander Berkman wrote this "last message to the people of America."
 - They wrote it while they were held at Ellis Island.
-- Days later they were deported to Russia on the Buford - the "Soviet Ark" in Room 3.
+- Days later they were deported to Russia on the Buford - the "Soviet Ark" in Room 2.
 - They argued that deporting people for their ideas threatened every American's freedom of speech.
 - Pamphlets like this one were exactly what agents seized in the raids.
 
@@ -819,6 +634,187 @@ Each room's entry banner names the SWBAT it covers.
 > **WWI Effact #17:** A series of bomb explosions in 1919 led to a campaign by U.S. Attorney General A. Mitchell Palmer against the communists, called the Palmer Raids. Agents conducted raids on the headquarters of various radical organizations and the homes of immigrants and foreign residents.  
 
 *Source: Photograph, 3 Jan. 1920; Wikimedia Commons (public domain).*
+
+## Birth of the ACLU
+
+*Room 3 - Defending the Bill of Rights.*
+
+**SWBAT 2:** Recognize the birth of the ACLU.
+
+### The Scales of Justice
+
+*Object · 1920 · Centerpiece (3D object) · EQ A1, A2*
+
+- The ACLU did not pass laws or win elections - its only tool was the courts.
+- Its weapon was the Bill of Rights, written in 1791.
+- The scales stand for A1: the common good on one side, every individual's rights on the other.
+- In 1920, the ACLU argued the Red Scare had tipped the scales far too far toward government power.
+- The Bill of Rights promised free speech, a free press, peaceful assembly, a fair trial and a lawyer.
+- But in the 1920s those promises mostly limited only the federal government, not the states.
+- That would change with a case in Room 4.
+
+**The rights the ACLU fought for**
+
+- 1st Amendment - speech, press, religion, assembly
+- 4th Amendment - no unreasonable searches (the Palmer Raids used none)
+- 5th & 6th Amendments - due process, a lawyer, a fair trial
+- 14th Amendment - equal protection and due process from the states
+
+> **WWI Effact #17:** A series of bomb explosions in 1919 led to a campaign by U.S. Attorney General A. Mitchell Palmer against the communists, called the Palmer Raids. Agents conducted raids on the headquarters of various radical organizations and the homes of immigrants and foreign residents.  
+
+*Source: U.S. Const. amends. I–X, XIV; ACLU history.*
+
+### The ACLU Is Born
+
+*Portrait · January 1920 · North wall · EQ A1, A2*
+
+**Image:** Roger Nash Baldwin, the ACLU's first director, 1923.
+
+- In January 1920 - just weeks after the Palmer Raids you saw in Room 2 - activists founded the American Civil Liberties Union in New York City.
+- It grew out of the National Civil Liberties Bureau, which had defended conscientious objectors in World War I.
+- Roger Baldwin, who had gone to prison for refusing the draft, led it for 30 years.
+- Its mission: defend the Bill of Rights for everyone, including people whose ideas were unpopular.
+- Its logic: if the government can silence one unpopular group, it can silence anyone.
+
+**Who the ACLU defended in the 1920s**
+
+- Immigrants facing deportation
+- Labor organizers arrested for speaking at strikes
+- Socialists and communists jailed for their writing
+- Teachers of evolution
+- Religious minorities
+
+> **WWI Effact #16:** It was in this climate that the First Red Scare (1918–1920) hit the nation. The Red Scare refers to the fear of communism in the USA during the 1920s.  
+> **WWI Effact #17:** A series of bomb explosions in 1919 led to a campaign by U.S. Attorney General A. Mitchell Palmer against the communists, called the Palmer Raids. Agents conducted raids on the headquarters of various radical organizations and the homes of immigrants and foreign residents.  
+
+*Source: Savvas, Topic 12.6; ACLU history; Wikimedia Commons (public domain).*
+
+### The Founders
+
+*Portrait · 1920 · North wall · EQ A2*
+
+**Image:** Crystal Eastman, lawyer, suffragist and ACLU co-founder.
+
+- The ACLU's founders came from many causes.
+- Crystal Eastman was a lawyer and women's-rights leader.
+- Others included the social reformer Jane Addams and Helen Keller.
+- Future Supreme Court Justice Felix Frankfurter and the socialist Norman Thomas joined too.
+- They disagreed about plenty.
+- But they agreed the government had trampled free speech, free assembly and due process during and after the war.
+
+> **WWI Effact #3:** The role of women changed during the war and many women took on the jobs of men. The influence and expectations of women and their role in society increased.  
+> **WWI Effact #4:** The 19th Amendment was passed by Congress on June 4, 1919 and ratified on August 18, 1920. Women's suffrage gave women the right to vote.  
+
+*Source: Wikimedia Commons (public domain).*
+
+### Clarence Darrow for the Defense
+
+*Portrait · 1925 · North wall · EQ A2*
+
+**Image:** Clarence Darrow at Dayton, Tennessee, during the Scopes trial, 1925 (Library of Congress).
+
+- Clarence Darrow was the most famous defense lawyer in America.
+- He was known for defending union leaders, radicals and people facing the death penalty.
+- When the ACLU took on the Scopes case, Darrow volunteered for free.
+- The ACLU worried his fame and his open mockery of religion would turn the trial into a circus.
+- It did.
+
+*Source: Library of Congress via Wikimedia Commons (public domain).*
+
+### John Scopes and the Butler Act
+
+*Portrait · March – July 1925 · South wall · EQ A1, D2*
+
+**Image:** John T. Scopes, the Dayton, Tennessee, teacher at the center of the trial, 1925.
+
+- In 1925, Tennessee's Butler Act banned teaching human evolution in public schools.
+- The ACLU offered to pay for the defense of any teacher willing to test the law in court.
+- Business leaders in Dayton, Tennessee, saw a chance for publicity.
+- They recruited John Scopes, a 24-year-old science teacher and football coach.
+- He became the test case.
+
+> "It shall be unlawful for any teacher … to teach any theory that denies the story of the Divine Creation of man as taught in the Bible, and to teach instead that man has descended from a lower order of animals."  
+> - The Butler Act, Tennessee, 1925
+
+*Source: Tennessee Public Acts, 1925, ch. 27; Glencoe American Issues 21.5; Library of Congress via Wikimedia Commons.*
+
+### The Scopes "Monkey Trial"
+
+*Photograph · July 1925 · South wall · EQ D2*
+
+**Image:** Clarence Darrow questions William Jennings Bryan outdoors, July 20, 1925.
+
+- The trial pitted two famous lawyers against each other.
+- Clarence Darrow defended Scopes; three-time presidential candidate William Jennings Bryan helped prosecute.
+- In the summer heat, the trial moved outdoors.
+- Darrow called Bryan himself to the stand as an expert on the Bible.
+- Reporters treated it as a clash between rural tradition and modern science.
+- Scopes was found guilty and fined $100 - later overturned on a technicality.
+- Bryan died five days after the trial ended.
+
+*Source: Glencoe American Issues 21.5; Smithsonian Institution via Wikimedia Commons.*
+
+### "You Can't Make a Monkey Out of Me"
+
+*Political cartoon · May 31, 1925 · South wall · EQ D2*
+
+**Image:** Edwin Marcus, The New York Times, May 31, 1925.
+
+- Weeks before the trial, cartoonist Edwin Marcus drew Bryan as Bryan saw himself.
+- He is a defender of faith, refusing to be "made a monkey of" by evolution.
+- Big-city newspapers mostly sided with Darrow and science.
+- Many rural Americans sided with Bryan and the Bible.
+- Comparing cartoons from both sides shows how one trial meant very different things to different Americans (D2).
+
+*Source: Edwin Marcus, The New York Times, 31 May 1925; Wikimedia Commons (public domain).*
+
+### A Classroom Without Evolution
+
+*Political cartoon · 1925 · West wall · EQ D2*
+
+**Image:** Rollin Kirby, "Classroom in Proposed Bryan University of Tennessee," New York World, 1925.
+
+- Rollin Kirby, a three-time Pulitzer Prize winner, mocked the Butler Act.
+- His Tennessee teacher points to a map of a flat Earth.
+- Bryan's portrait hangs on the wall, and Hell is drawn as a real place.
+- Kirby's point: if the state can decide what science teachers say, it can decide what anyone says.
+- That was the ACLU's argument too.
+
+*Source: Rollin Kirby, New York World, 1925; Wikimedia Commons (public domain).*
+
+### Dayton Plans a Test Case
+
+*Photograph · June 1925 · East wall · EQ D2*
+
+**Image:** John T. Scopes (left) and George Rappleyea in Dayton, Tennessee, June 1925 (Smithsonian Institution).
+
+- George Rappleyea, a mining engineer, read the ACLU's newspaper offer to defend any teacher who tested the Butler Act.
+- At Robinson's Drug Store in Dayton, he and other town leaders talked young John Scopes into being that teacher.
+- Scopes wasn't even sure he had taught evolution - he had only substituted in biology class.
+- Reporters, preachers, souvenir sellers and even trained chimpanzees poured into town.
+- It became the first trial in America broadcast live on radio.
+
+> **WWI Effact #22:** The dawn of the large-scale use of electricity, labor-saving appliances such as refrigerators, washing machines and vacuum cleaners, automobiles and telephones.  
+
+*Source: Glencoe American Issues 21.5; Smithsonian Institution via Wikimedia Commons (no known restrictions).*
+
+### William Jennings Bryan
+
+*Portrait · 1860–1925 · East wall · EQ D2*
+
+**Image:** William Jennings Bryan, c. 1908.
+
+- Bryan ran for president three times and served as Secretary of State.
+- He championed farmers, women's suffrage and Prohibition.
+- He saw evolution as dangerous.
+- He believed "survival of the fittest" had helped justify World War I.
+- To him, the Butler Act protected parents' right to decide what their children were taught.
+- A different view of the common good (A1, D2).
+
+> **WWI Effact #4:** The 19th Amendment was passed by Congress on June 4, 1919 and ratified on August 18, 1920. Women's suffrage gave women the right to vote.  
+> **WWI Effact #19:** The Prohibition Era (1920 to 1933) was instituted with ratification of the 18th Amendment and enacted by the Volstead Act.  
+
+*Source: Library of Congress via Wikimedia Commons (public domain).*
 
 ## Gitlow v. New York
 
@@ -1160,9 +1156,10 @@ Each room's entry banner names the SWBAT it covers.
 
 **Image:** President Franklin D. Roosevelt signs the beer bill, March 1933.
 
-- When the Great Depression hit, the arguments for Prohibition collapsed.
+- The 1929 stock market crash, after years of easy credit and risky stock buying, helped bring on the Great Depression.
+- With the Depression, the arguments for Prohibition collapsed.
 - Legal alcohol would create jobs.
-- It would also bring tax revenue the government badly needed.
+- And the government badly needed the tax money it would bring.
 - In March 1933, FDR signed a law allowing light beer.
 - On December 5, 1933, the 21st Amendment repealed the 18th.
 - It is the only amendment ever to cancel another.
@@ -1233,18 +1230,18 @@ From the class handout "'Effacts' of WWI on America" (american-historama.org). E
 7. Before the war the nation had witnessed a massive increase in immigration from many European countries, raising the issue of Old Immigrants vs. New Immigrants. - *Exhibits:* The Emergency Quota Act; The Immigration Act of 1924; "Close the Gate"
 8. During the war between 300,000 and 500,000 African Americans moved north to the cities in the "Great Migration." - *Exhibits:* The Chicago Train; Push: Why Leave the South?; Pull: The Promise of the North; Arriving in Chicago
 9. The massive influx of people in the cities led to the squalid conditions and problems of urbanization in America. - *Exhibits:* Arriving in Chicago; The Great Migration on Film
-10. Soldiers returning home from the war needed jobs, and intolerance towards immigrants and African Americans grew. The levels of intolerance following the Great War had been fueled by the blatant propaganda techniques used by the Creel Commission. - *Exhibits:* W.E.B. Du Bois: "Returning Soldiers"; Laughing at the Klan; Tulsa: Black Wall Street Burns; The Klan Reborn; Sacco and Vanzetti
+10. Soldiers returning home from the war needed jobs, and intolerance towards immigrants and African Americans grew. The levels of intolerance following the Great War had been fueled by the blatant propaganda techniques used by the Creel Commission. - *Exhibits:* W.E.B. Du Bois: "Returning Soldiers"; Laughing at the Klan; Tulsa: Black Wall Street Burns; The Klan Reborn; Sacco and Vanzetti; "Close the Gate"
 11. In 1919 over 20 race riots broke out in the cities of the United States. The most serious was the 1919 Chicago Race Riot. - *Exhibits:* Ida B. Wells; Red Summer, 1919
-12. The number of workers in labor unions increased dramatically. Workers had been given the right to strike; industrialists and business leaders wanted to break their power. - *Exhibits:* Clarence Darrow for the Defense
+12. The number of workers in labor unions increased dramatically. Workers had been given the right to strike; industrialists and business leaders wanted to break their power. - *Exhibits:* The Year of Strikes
 13. 1919 saw a massive wave of strikes in what was called the Red Summer. By the end of 1919 more than 3,600 strikes, involving more than 4 million workers, had erupted due to high inflation levels and wage drops. - *Exhibits:* The Year of Strikes
 14. The Boston Police Strike broke out on September 9, 1919, when 75% of Boston police officers went on strike. Looting and rioting erupted in the city of Boston and the National Guard was called in. The police strikers were called "Agents of Lenin." - *Exhibits:* The Year of Strikes
 15. The Great Steel Strike of 1919 was a national strike lasting from September 21, 1919 to January 8, 1920, involving 350,000 steelworkers. U.S. Steel refused to talk to union leaders and hired African Americans and Mexicans as replacement workers. The steel companies instilled fear in the nation by equating the strikers with communists, and public opinion turned against unions. - *Exhibits:* The Year of Strikes
-16. It was in this climate that the First Red Scare (1918–1920) hit the nation. The Red Scare refers to the fear of communism in the USA during the 1920s. - *Exhibits:* The ACLU Is Born; The "Soviet Ark"; Emma Goldman, Deported; The World Protests; "Close the Gate"; The Hidden Press; The Printing Press; Who Was Benjamin Gitlow?; Before Gitlow: Schenck; Words as a Crime; The Decision: June 8, 1925; The Dissent; Legacy: Incorporation; Louis Brandeis: More Speech
-17. A series of bomb explosions in 1919 led to a campaign by U.S. Attorney General A. Mitchell Palmer against the communists, called the Palmer Raids. Agents conducted raids on the headquarters of various radical organizations and the homes of immigrants and foreign residents. - *Exhibits:* The Scales of Justice; The ACLU Is Born; The "Soviet Ark"; The Palmer Raids; "Deportation for All Radicals"; "Deportation: Its Meaning and Menace"; Waiting at Ellis Island
+16. It was in this climate that the First Red Scare (1918–1920) hit the nation. The Red Scare refers to the fear of communism in the USA during the 1920s. - *Exhibits:* The "Soviet Ark"; Emma Goldman, Deported; The World Protests; "Close the Gate"; The Hidden Press; The ACLU Is Born; The Printing Press; Who Was Benjamin Gitlow?; Before Gitlow: Schenck; Words as a Crime; The Decision: June 8, 1925; The Dissent; Legacy: Incorporation; Louis Brandeis: More Speech
+17. A series of bomb explosions in 1919 led to a campaign by U.S. Attorney General A. Mitchell Palmer against the communists, called the Palmer Raids. Agents conducted raids on the headquarters of various radical organizations and the homes of immigrants and foreign residents. - *Exhibits:* The "Soviet Ark"; The Palmer Raids; "Deportation for All Radicals"; "Deportation: Its Meaning and Menace"; Waiting at Ellis Island; The Scales of Justice; The ACLU Is Born
 18. Palmer established a special division within the Justice Department called the General Intelligence Division, headed by J. Edgar Hoover. It soon became better known as the FBI. - *Exhibits:* J. Edgar Hoover's Card Files
 19. The Prohibition Era (1920 to 1933) was instituted with ratification of the 18th Amendment and enacted by the Volstead Act. - *Exhibits:* William Jennings Bryan; The Dry Crusade; The 18th Amendment & Volstead Act; Wayne Wheeler, the Dry Boss; "The Last Lap!"; Intended vs. Unintended Effects; Repeal: The 21st Amendment
 20. The introduction of Prohibition in the United States led to the rise of organized crime, speakeasies, gangsters, increased violence and massive political corruption. - *Exhibits:* The Moonshine Still; Pouring It Out; The Speakeasy; Al Capone and Organized Crime; Intended vs. Unintended Effects; "Joe Sent Me": Izzy and Moe; "What For?"
-21. The war introduced consumerism and materialism to the U.S., with massive changes to lifestyle and culture. - *Exhibits:* Welcome to The Roaring Society; John Scopes and the Butler Act; The Scopes "Monkey Trial"; "You Can't Make a Monkey Out of Me"; A Classroom Without Evolution
+21. The war introduced consumerism and materialism to the U.S., with massive changes to lifestyle and culture. - *Exhibits:* Welcome to The Roaring Society
 22. The dawn of the large-scale use of electricity, labor-saving appliances such as refrigerators, washing machines and vacuum cleaners, automobiles and telephones. - *Exhibits:* Welcome to The Roaring Society; Dayton Plans a Test Case
 23. During World War One, Liberty Bonds, and later Victory Bonds, introduced the idea of financial securities to many Americans and encouraged the concept of investment by people from all walks of life. - *Exhibits:* Welcome to The Roaring Society
 24. Ordinary Americans were building up high debts because of easy credit and started to gamble on the Stock Market, believing it was a "safe bet." - *Exhibits:* Welcome to The Roaring Society; Repeal: The 21st Amendment
@@ -1262,16 +1259,7 @@ Why did the Great Migration speed up during World War I instead of years earlier
 - C. **The war cut off European immigration, so Northern factories suddenly needed new workers**
 - D. Northern cities had outlawed segregation in housing
 
-### ACLU Token (Room 2 · ACLU)
-
-Why did the ACLU defend communists, anarchists and others whose ideas most Americans hated?
-
-- A. Its founders were all members of the Communist Party
-- B. The federal government paid it to provide lawyers
-- C. It mainly wanted to get Prohibition repealed
-- D. **If the government can silence one unpopular group, the same power can be used against anyone**
-
-### Red Scare Token (Room 3 · Red Scare)
+### Red Scare Token (Room 2 · Red Scare)
 
 How did basing the 1924 quotas on the 1890 census, instead of the 1910 census, change who could immigrate?
 
@@ -1279,6 +1267,15 @@ How did basing the 1924 quotas on the 1890 census, instead of the 1910 census, c
 - B. It let in more immigrants from Asia
 - C. It raised the total number of immigrants allowed each year
 - D. It made no real difference, because the two censuses were almost the same
+
+### ACLU Token (Room 3 · ACLU)
+
+Why did the ACLU defend communists, anarchists and others whose ideas most Americans hated?
+
+- A. Its founders were all members of the Communist Party
+- B. The federal government paid it to provide lawyers
+- C. It mainly wanted to get Prohibition repealed
+- D. **If the government can silence one unpopular group, the same power can be used against anyone**
 
 ### Gitlow Token (Room 4 · Gitlow)
 
@@ -1302,16 +1299,11 @@ Why did Prohibition end up making organized crime MORE powerful?
 
 Works Cited (MLA 9th ed.), as shown in the Reference Room card catalog.
 
-- "Crime 1920-1940." *Historic Events for Students: The Great Depression*, edited by Richard C. Hanes and Sharon M. Hanes, vol. 1, Gale, 2002, pp. 123-145. *Gale In Context: World History*, link.gale.com/apps/doc/CX3424800018/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=20a0ca46. Accessed 7 Oct. 2026.
-- Shapiro, Martin. "Gitlow v. New York 268 U.S. 652 (1925)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 3, Macmillan Reference USA, 2000, pp. 1198-1199. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425001088/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=448dd868. Accessed 7 Oct. 2026.
-- Shapiro, Martin. "Schenck v. United States 249 U.S. 47 (1919)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 5, Macmillan Reference USA, 2000, pp. 2318-2319. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425002227/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=2202ba15. Accessed 8 Oct. 2026.
-- Shapiro, Martin. "Abrams v. United States 250 U.S. 616 (1919)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 1, Macmillan Reference USA, 2000, pp. 15-17. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425000025/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=0fe05870. Accessed 7 Oct. 2026.
-- Shapiro, Martin. "Whitney v. California 274 U.S. 357 (1927)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 6, Macmillan Reference USA, 2000, pp. 2901-2902. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425002712/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=192961df. Accessed 8 Oct. 2026.
-- Shapiro, Martin. "Brandenburg v. Ohio 395 U.S. 444 (1969)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 1, Macmillan Reference USA, 2000, pp. 225-226. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425000280/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=e6f83b3e. Accessed 9 Oct. 2026.
 - *American Issues: A Documentary Reader*. Glencoe/McGraw-Hill, 1994.
 - Berkman, Alexander, and Emma Goldman. *Deportation: Its Meaning and Menace*. 1919.
 - *The Century: America's Time - Boom to Bust*. ABC News, 1999.
 - Chicago Commission on Race Relations. *The Negro in Chicago: A Study of Race Relations and a Race Riot*. U of Chicago P, 1922.
+- "Crime 1920-1940." *Historic Events for Students: The Great Depression*, edited by Richard C. Hanes and Sharon M. Hanes, vol. 1, Gale, 2002, pp. 123-145. *Gale In Context: World History*, link.gale.com/apps/doc/CX3424800018/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=20a0ca46. Accessed 7 Oct. 2026.
 - Du Bois, W. E. B. "Returning Soldiers." *The Crisis*, vol. 18, no. 1, May 1919, pp. 13-14.
 - Emergency Quota Act. Pub. L. 67-5, 42 Stat. 5, 19 May 1921.
 - Henretta, James A., et al. *America's History*. AP ed., Bedford/St. Martin's.
@@ -1319,7 +1311,12 @@ Works Cited (MLA 9th ed.), as shown in the Reference Room card catalog.
 - "Impact of WW1 on America." *American Historama*, www.american-historama.org/1913-1928-ww1-prohibition-era/impact-ww1-on-america.htm.
 - National Prohibition Act. Pub. L. 66-66, 41 Stat. 305, 28 Oct. 1919.
 - Okrent, Daniel. *Last Call: The Rise and Fall of Prohibition*. Scribner, 2010.
-- "The Roaring Twenties." *United States History*, Savvas Learning Company, topic 12.
+- "The Roaring Twenties." *United States History*, Savvas Learning Company, 2020, topic 12.
+- Shapiro, Martin. "Abrams v. United States 250 U.S. 616 (1919)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 1, Macmillan Reference USA, 2000, pp. 15-17. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425000025/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=0fe05870. Accessed 7 Oct. 2026.
+- ---. "Brandenburg v. Ohio 395 U.S. 444 (1969)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 1, Macmillan Reference USA, 2000, pp. 225-226. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425000280/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=e6f83b3e. Accessed 9 Oct. 2026.
+- ---. "Gitlow v. New York 268 U.S. 652 (1925)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 3, Macmillan Reference USA, 2000, pp. 1198-1199. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425001088/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=448dd868. Accessed 7 Oct. 2026.
+- ---. "Schenck v. United States 249 U.S. 47 (1919)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 5, Macmillan Reference USA, 2000, pp. 2318-2319. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425002227/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=2202ba15. Accessed 8 Oct. 2026.
+- ---. "Whitney v. California 274 U.S. 357 (1927)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 6, Macmillan Reference USA, 2000, pp. 2901-2902. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425002712/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=192961df. Accessed 8 Oct. 2026.
 - Staples, Brent. "Unearthing a Riot." *The New York Times Magazine*, 19 Dec. 1999. Reprinted in *American History, Volume II*, 16th ed., McGraw-Hill/Dushkin, 2001.
 - Tennessee General Assembly. Butler Act. Public Acts of the State of Tennessee, ch. 27, 21 Mar. 1925.
 - "The Twenties." *U.S. History Online Textbook*, Independence Hall Association, www.ushistory.org/us/46.asp.

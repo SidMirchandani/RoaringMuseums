@@ -17,15 +17,15 @@ interactive, self-guided piece: walk the rooms, click artifacts, find secret roo
 |---|---|
 | **Overview** (start) | Signage boards (welcome, timeline, visitor guide, essential questions, team credits), a live Token Board, and a gramophone (click to play / stop the music) |
 | **Room 1 - The Great Migration** | Centerpiece: Illinois Central locomotive. Push/pull, Ida B. Wells, Du Bois, census chart, Red Summer, Tulsa, the Klan (photo + cartoon), Rev. Solomon Sir Jones film |
-| **Room 2 - Birth of the ACLU** | Centerpiece: Scales of Justice on law books with the Bill of Rights. Baldwin, Eastman, Darrow, Scopes, Bryan, Scopes & Rappleyea, two Scopes cartoons |
-| **Room 3 - The Red Scare & Nativism** | Centerpiece: the USAT *Buford* ("Soviet Ark") in a glass case. Strikes, Palmer, Hoover, Goldman, Sacco & Vanzetti (+ 1927 funeral film), quota cartoons, immigration chart |
+| **Room 3 - Birth of the ACLU** | Centerpiece: Scales of Justice on law books with the Bill of Rights. Baldwin, Eastman, Darrow, Scopes, Bryan, Scopes & Rappleyea, two Scopes cartoons |
+| **Room 2 - The Red Scare & Nativism** | Centerpiece: the USAT *Buford* ("Soviet Ark") in a glass case. Strikes, Palmer, Hoover, Goldman, Sacco & Vanzetti (+ 1927 funeral film), quota cartoons, immigration chart |
 | **Room 4 - Gitlow v. New York** | Centerpiece: 1919 platen press printing the Left Wing Manifesto. Gitlow, Schenck, Red Scare cartoon, Sanford, Holmes, Brandeis, the 1923 Court |
 | **Room 5 - Prohibition** | Centerpiece: copper moonshine still. Dry crusade, Wheeler, Volstead, raid film, speakeasy painting, Capone, cartoons, intended vs. unintended effects, repeal |
 | **Reference Room** (end) | Click the card catalog for the Works Cited (MLA) + image/film credits |
-| **Secret: The Hideout** | Off Room 3's north wall: a hidden radical print shop (mimeograph, raid front page, Goldman & Berkman pamphlet, Ellis Island photo) |
+| **Secret: The Hideout** | Off Room 2's north wall: a hidden radical print shop (mimeograph, raid front page, Goldman & Berkman pamphlet, Ellis Island photo) |
 | **Secret: The Speakeasy** | Through the doorway on Room 5's south wall |
 
-The rooms follow Team C's five SWBATs in order; each room's entry banner names the SWBAT it covers. Every exhibit popup also shows the WWI "Effacts" (class handout) it illustrates.
+Each room's entry banner names the Team C SWBAT it covers. Every exhibit popup also shows the WWI "Effacts" (class handout) it illustrates.
 
 **Controls:** WASD / arrows to move · mouse to look · click anything that glows · Esc (or click outside) to close · **G** Game mode · **M** music on/off · Esc to pause (click to unpause).
 

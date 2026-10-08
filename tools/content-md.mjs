@@ -4,7 +4,7 @@ import { writeFileSync, readFileSync } from 'node:fs';
 import { ROOMS, TOUR, EXHIBITS, TOKENS, EQ, BIBLIOGRAPHY, MEDIA_CREDITS, SWBATS, EFFACTS } from '../js/content.js';
 
 const order = [];
-for (const k of TOUR) { order.push(k); if (k === 'w3') order.push('nook'); if (k === 'w5') order.push('speak'); }
+for (const k of TOUR) { order.push(k); if (k === 'w2') order.push('nook'); if (k === 'w5') order.push('speak'); }
 const L = ['# The Roaring Society - Museum Content', '',
   'Everything the museum teaches, room by room: every exhibit\'s text, quotes, data and sources, the Game mode questions, and the bibliography.',
   'Generated from `js/content.js` (the source of truth) by `node tools/content-md.mjs` - rerun it after changing content.', '',
@@ -30,7 +30,7 @@ for (const k of order) {
     const meta = [ex.kind, ex.date, where(ex), ex.eq?.length ? 'EQ ' + ex.eq.join(', ') : ''].filter(Boolean).join(' · ');
     if (meta) L.push(`*${meta}*`, '');
     if (ex.sign && !ex.team) { L.push(`> **${ex.sign.heading}**${ex.sign.sub ? ' - ' + ex.sign.sub : ''}  `); for (const l of ex.sign.lines) if (l.trim()) L.push(`> ${l.trim()}  `); L.push(''); }
-    if (ex.team) { const names = [...readFileSync(new URL('../js/config.js', import.meta.url), 'utf8').matchAll(/name: '([^']+)'/g)].map((m) => m[1]); L.push('**Team C (11-2):** ' + names.join(', '), ''); continue; }
+    if (ex.team) { const names = [...readFileSync(new URL('../js/config.js', import.meta.url), 'utf8').matchAll(/role: '([^']*)', name: '([^']+)'/g)].map((m) => (m[1] ? m[1] + ': ' : '') + m[2]); L.push('**Team C (11-2):** ' + names.join(' · '), ''); continue; }
     if (ex.img || ex.video) L.push(`**${ex.video ? 'Film' : 'Image'}:** ${ex.caption || ''}${ex.video ? ` (\`${ex.video}\`)` : ''}`, '');
     if (ex.body) { for (const p of ex.body) L.push(`- ${p}`); L.push(''); }
     if (ex.quote) L.push(`> "${ex.quote.text}"  `, `> - ${ex.quote.who}`, '');

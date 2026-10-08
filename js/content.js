@@ -21,16 +21,17 @@
 export const ROOMS = {
   lobby: { name: 'Overview', short: 'Overview', num: 'Start', x0: 1, x1: 9, y0: 7, y1: 15, wall: '#7d7465', accent: '#a88f5c', floor: 'marble', light: 0xffd9a0, spawn: [5, 14, 0], blurb: 'The Roaring Society, 1915–1933' },
   w1: { name: 'The Great Migration', short: 'Great Migration', num: 'Room 1', x0: 12, x1: 20, y0: 7, y1: 15, wall: '#2c3b3a', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [12, 11, -Math.PI / 2], blurb: 'Push, pull, and the backlash', swbat: 1 },
-  w2: { name: 'Birth of the ACLU', short: 'ACLU', num: 'Room 2', x0: 23, x1: 31, y0: 7, y1: 15, wall: '#2c323f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [23, 11, -Math.PI / 2], blurb: 'Defending the Bill of Rights', swbat: 2 },
-  w3: { name: 'The Red Scare & Nativism', short: 'Red Scare', num: 'Room 3', x0: 34, x1: 42, y0: 7, y1: 15, wall: '#42302f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [34, 11, -Math.PI / 2], blurb: 'Fear of radicals and immigrants', swbat: 3 },
+  w2: { name: 'The Red Scare & Nativism', short: 'Red Scare', num: 'Room 2', x0: 23, x1: 31, y0: 7, y1: 15, wall: '#42302f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [23, 11, -Math.PI / 2], blurb: 'Fear of radicals and immigrants', swbat: 3 },
+  w3: { name: 'Birth of the ACLU', short: 'ACLU', num: 'Room 3', x0: 34, x1: 42, y0: 7, y1: 15, wall: '#2c323f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [34, 11, -Math.PI / 2], blurb: 'Defending the Bill of Rights', swbat: 2 },
   w4: { name: 'Gitlow v. New York', short: 'Gitlow', num: 'Room 4', x0: 45, x1: 53, y0: 7, y1: 15, wall: '#2e382f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [45, 11, -Math.PI / 2], blurb: 'Free speech reaches the states', swbat: 4 },
   w5: { name: 'Prohibition', short: 'Prohibition', num: 'Room 5', x0: 56, x1: 64, y0: 7, y1: 15, wall: '#3a2f37', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [56, 11, -Math.PI / 2], blurb: 'The noble experiment', swbat: 5 },
   ref: { name: 'Reference Room', short: 'References', num: 'End', x0: 67, x1: 73, y0: 7, y1: 15, wall: '#362d25', accent: '#b49a62', floor: 'carpet', light: 0xffd9a0, spawn: [67, 11, -Math.PI / 2], blurb: 'Every source we used' },
   speak: { name: 'The Speakeasy', short: 'Speakeasy', num: 'Secret', x0: 57, x1: 63, y0: 18, y1: 21, wall: '#2e2120', accent: '#b08a50', floor: 'darkwood', light: 0xffb070, hidden: true, spawn: [60, 18, Math.PI], blurb: 'Joe sent me', swbat: 5 },
-  nook: { name: 'The Hideout', short: 'Hideout', num: 'Secret', x0: 37, x1: 39, y0: 2, y1: 4, wall: '#2a2826', accent: '#a08a5a', floor: 'stone', light: 0xffe0b0, hidden: true, spawn: [38, 4, 0], blurb: 'Where the pamphlets were hidden', swbat: 3 }
+  nook: { name: 'The Hideout', short: 'Hideout', num: 'Secret', x0: 26, x1: 28, y0: 2, y1: 4, wall: '#2a2826', accent: '#a08a5a', floor: 'stone', light: 0xffe0b0, hidden: true, spawn: [27, 4, 0], blurb: 'Where the pamphlets were hidden', swbat: 3 }
   };
 
-// Team C's SWBATs ("Students will be able to …"), in room order. A room's `swbat` (1–5) is shown on its entry banner.
+// Team C's SWBATs ("Students will be able to …"). A room's `swbat` (1–5) is shown on its entry banner.
+// Room 2 (Red Scare) covers SWBAT 3 and Room 3 (ACLU) covers SWBAT 2: the crackdown comes before the response to it.
 export const SWBATS = [
   'Analyze the push-pull factors that led to the Great Migration and increase in racial tensions, restrictive laws, repressive organizations, and violence, using quantitative or qualitative data.',
   'Recognize the birth of the ACLU.',
@@ -73,12 +74,12 @@ export const TOUR = ['lobby', 'w1', 'w2', 'w3', 'w4', 'w5', 'ref'];
 
 export const DOORS = [
   { tiles: [[10, 11], [11, 11]], signs: [[9, 11, 'E', 'Room 1 · The Great Migration →'], [12, 11, 'W', '← Overview']] },
-  { tiles: [[21, 11], [22, 11]], signs: [[20, 11, 'E', 'Room 2 · Birth of the ACLU →'], [23, 11, 'W', '← Room 1']] },
-  { tiles: [[32, 11], [33, 11]], signs: [[31, 11, 'E', 'Room 3 · The Red Scare →'], [34, 11, 'W', '← Room 2']] },
+  { tiles: [[21, 11], [22, 11]], signs: [[20, 11, 'E', 'Room 2 · The Red Scare →'], [23, 11, 'W', '← Room 1']] },
+  { tiles: [[32, 11], [33, 11]], signs: [[31, 11, 'E', 'Room 3 · Birth of the ACLU →'], [34, 11, 'W', '← Room 2']] },
   { tiles: [[43, 11], [44, 11]], signs: [[42, 11, 'E', 'Room 4 · Gitlow v. New York →'], [45, 11, 'W', '← Room 3']] },
   { tiles: [[54, 11], [55, 11]], signs: [[53, 11, 'E', 'Room 5 · Prohibition →'], [56, 11, 'W', '← Room 4']] },
   { tiles: [[65, 11], [66, 11]], signs: [[64, 11, 'E', 'Reference Room →'], [67, 11, 'W', '← Room 5']] },
-  { tiles: [[38, 6], [38, 5]], signs: [] },
+  { tiles: [[27, 6], [27, 5]], signs: [] },
   { tiles: [[60, 16], [60, 17]], signs: [] },
 ];
 
@@ -92,12 +93,12 @@ export const TOKENS = [
   { id: 't1', room: 'w1', at: [20, 15], off: [1, 1], name: 'Great Migration Token',
     q: 'Why did the Great Migration speed up during World War I instead of years earlier?',
     options: ['Congress started paying for Black families\' train tickets north', 'Jim Crow laws were first passed in the South during the war', 'The war cut off European immigration, so Northern factories suddenly needed new workers', 'Northern cities had outlawed segregation in housing'], answer: 2 },
-  { id: 't3', room: 'w2', at: [31, 15], off: [1, 1], name: 'ACLU Token',
-    q: 'Why did the ACLU defend communists, anarchists and others whose ideas most Americans hated?',
-    options: ['Its founders were all members of the Communist Party', 'The federal government paid it to provide lawyers', 'It mainly wanted to get Prohibition repealed', 'If the government can silence one unpopular group, the same power can be used against anyone'], answer: 3 },
-  { id: 't2', room: 'w3', at: [38, 3], off: [-1, -1], name: 'Red Scare Token',
+  { id: 't2', room: 'w2', at: [27, 3], off: [-1, -1], name: 'Red Scare Token',
     q: 'How did basing the 1924 quotas on the 1890 census, instead of the 1910 census, change who could immigrate?',
     options: ['It cut Italians, Poles, Jews and Greeks the most, because most of them arrived after 1890', 'It let in more immigrants from Asia', 'It raised the total number of immigrants allowed each year', 'It made no real difference, because the two censuses were almost the same'], answer: 0 },
+  { id: 't3', room: 'w3', at: [42, 15], off: [1, 1], name: 'ACLU Token',
+    q: 'Why did the ACLU defend communists, anarchists and others whose ideas most Americans hated?',
+    options: ['Its founders were all members of the Communist Party', 'The federal government paid it to provide lawyers', 'It mainly wanted to get Prohibition repealed', 'If the government can silence one unpopular group, the same power can be used against anyone'], answer: 3 },
   { id: 't4', room: 'w4', at: [45, 7], off: [-1, -1], name: 'Gitlow Token',
     q: 'Benjamin Gitlow lost his case. How did Gitlow v. New York still expand Americans\' rights?',
     options: ['It made the Communist Party legal in every state', 'The Court said First Amendment free speech also limits STATE governments, through the 14th Amendment', 'It struck down every state law against sedition', 'It created the "clear and present danger" test for the first time'], answer: 1 },
@@ -120,7 +121,7 @@ export const EXHIBITS = [
       'The 1920s roared - but not for everyone.',
       'After World War I, Americans fought over who belonged, what could be said, and what could be sold.',
       'This museum follows that fight through five rooms, one for each of Team C\'s SWBATs.',
-      'Walk straight through: Overview → Great Migration → ACLU → Red Scare → Gitlow v. New York → Prohibition → Reference Room.',
+      'Walk straight through: Overview → Great Migration → Red Scare → ACLU → Gitlow v. New York → Prohibition → Reference Room.',
       'Click anything that glows to read the evidence and its source.',
       'The gramophone in the middle of this room plays (or stops) the music.'] },
 
@@ -166,7 +167,7 @@ export const EXHIBITS = [
       'Press G for Game mode: five gold tokens appear, one in each room.',
       'Click a token and answer that room\'s question to collect it.',
       'The first visitor to collect each token is recorded here, live, for everyone to see.',
-      'Clue: two secret back rooms sit just off the main hall - one off Room 3, one off Room 5.',
+      'Clue: two secret back rooms sit just off the main hall - one off Room 2, one off Room 5.',
       'Both are on the map.'] },
 
   // ───────────── ROOM 1 · GREAT MIGRATION ─────────────
@@ -208,7 +209,8 @@ export const EXHIBITS = [
     img: 'Great migration.jpg',
     caption: 'The Arthur family arrives at Chicago\'s Polk Street Depot, 1920.',
     body: [
-      'From about 1916 to 1930, more than a million Black Southerners moved to Northern and Midwestern cities.',
+      'The first wave of the Great Migration (about 1916 to 1930) carried Black Southerners to Northern and Midwestern cities.',
+      'About 300,000 to 500,000 moved north during World War I itself; by 1930 the total was over a million.',
       'Families like the Arthurs often traveled by train with everything they owned.',
       'They found more opportunity - but also crowded housing and segregated neighborhoods.',
       'White workers often saw them as competition and met them with hostility.',
@@ -302,130 +304,12 @@ export const EXHIBITS = [
       'It was inspired partly by the film The Birth of a Nation.',
       'The new Klan targeted Black Americans, Catholics, Jews and immigrants, preaching "100 percent Americanism."',
       'By the mid-1920s it had millions of members and helped elect governors and members of Congress.',
-      'In 1925, about 30,000 Klansmen marched openly down Pennsylvania Avenue.',
+      'In August 1925, about 30,000 Klansmen marched openly down Pennsylvania Avenue; the Klan marched there again in September 1926 (this photo).',
       'The 1925 murder conviction of Indiana Klan leader D. C. Stephenson sent membership crashing.'],
     source: 'Glencoe, American Issues 21.2 "The Revived KKK"; Library of Congress via Wikimedia Commons.' },
 
-  // ───────────── ROOM 2 · ACLU ─────────────
-  { id: 'scales', room: 'w2', centerpiece: 'scales', fx: [17], kind: 'Object', eq: ['A1', 'A2'], title: 'The Scales of Justice', date: '1920',
-    body: [
-      'The ACLU did not pass laws or win elections - its only tool was the courts.',
-      'Its weapon was the Bill of Rights, written in 1791.',
-      'The scales stand for A1: the common good on one side, every individual\'s rights on the other.',
-      'In 1920, the ACLU argued the Red Scare had tipped the scales far too far toward government power.',
-      'The Bill of Rights promised free speech, a free press, peaceful assembly, a fair trial and a lawyer.',
-      'But in the 1920s those promises mostly limited only the federal government, not the states.',
-      'That would change with a case in Room 4.'],
-    list: { title: 'The rights the ACLU fought for', items: ['1st Amendment - speech, press, religion, assembly', '4th Amendment - no unreasonable searches (the Palmer Raids used none)', '5th & 6th Amendments - due process, a lawyer, a fair trial', '14th Amendment - equal protection and due process from the states'] },
-    source: 'U.S. Const. amends. I–X, XIV; ACLU history.' },
-
-  { id: 'aclu', room: 'w2', at: [24, 7, 'N'], fx: [16, 17], kind: 'Portrait', eq: ['A1', 'A2'], title: 'The ACLU Is Born', date: 'January 1920',
-    img: 'Roger Baldwin 1923.jpg',
-    caption: 'Roger Nash Baldwin, the ACLU\'s first director, 1923.',
-    body: [
-      'In January 1920 - just weeks after the Palmer Raids (Room 3) - activists founded the American Civil Liberties Union in New York City.',
-      'It grew out of the National Civil Liberties Bureau, which had defended conscientious objectors in World War I.',
-      'Roger Baldwin, who had gone to prison for refusing the draft, led it for 30 years.',
-      'Its mission: defend the Bill of Rights for everyone, including people whose ideas were unpopular.',
-      'Its logic: if the government can silence one unpopular group, it can silence anyone.'],
-    list: { title: 'Who the ACLU defended in the 1920s', items: ['Immigrants facing deportation', 'Labor organizers arrested for speaking at strikes', 'Socialists and communists jailed for their writing', 'Teachers of evolution', 'Religious minorities'] },
-    source: 'Savvas, Topic 12.6; ACLU history; Wikimedia Commons (public domain).' },
-
-  { id: 'eastman', room: 'w2', at: [27, 7, 'N'], fx: [3, 4], kind: 'Portrait', eq: ['A2'], title: 'The Founders', date: '1920',
-    img: 'Mrs. Crystal Eastman Benedict by Edmonston, Washington, D.C..jpg',
-    caption: 'Crystal Eastman, lawyer, suffragist and ACLU co-founder.',
-    body: [
-      'The ACLU\'s founders came from many causes.',
-      'Crystal Eastman was a lawyer and women\'s-rights leader.',
-      'Others included the social reformer Jane Addams and Helen Keller.',
-      'Future Supreme Court Justice Felix Frankfurter and the socialist Norman Thomas joined too.',
-      'They disagreed about plenty.',
-      'But they agreed the government had trampled free speech, free assembly and due process during and after the war.'],
-    source: 'Wikimedia Commons (public domain).' },
-
-  { id: 'darrow', room: 'w2', at: [30, 7, 'N'], fx: [12], kind: 'Portrait', eq: ['A2'], title: 'Clarence Darrow for the Defense', date: '1925',
-    img: 'Clarence Darrow during Scopes Trial cph.3a44036.jpg',
-    caption: 'Clarence Darrow at Dayton, Tennessee, during the Scopes trial, 1925 (Library of Congress).',
-    body: [
-      'Clarence Darrow was the most famous defense lawyer in America.',
-      'He was known for defending union leaders, radicals and people facing the death penalty.',
-      'When the ACLU took on the Scopes case, Darrow volunteered for free.',
-      'The ACLU worried his fame and his open mockery of religion would turn the trial into a circus.',
-      'It did.'],
-    source: 'Library of Congress via Wikimedia Commons (public domain).' },
-
-  { id: 'butler', room: 'w2', at: [24, 15, 'S'], fx: [21], kind: 'Portrait', eq: ['A1', 'D2'], title: 'John Scopes and the Butler Act', date: 'March – July 1925',
-    img: 'John T. Scopes LCCN2014718362.jpg',
-    caption: 'John T. Scopes, the Dayton, Tennessee, teacher at the center of the trial, 1925.',
-    body: [
-      'In 1925, Tennessee\'s Butler Act banned teaching human evolution in public schools.',
-      'The ACLU offered to pay for the defense of any teacher willing to test the law in court.',
-      'Business leaders in Dayton, Tennessee, saw a chance for publicity.',
-      'They recruited John Scopes, a 24-year-old science teacher and football coach.',
-      'He became the test case.'],
-    quote: { text: 'It shall be unlawful for any teacher … to teach any theory that denies the story of the Divine Creation of man as taught in the Bible, and to teach instead that man has descended from a lower order of animals.', who: 'The Butler Act, Tennessee, 1925' },
-    source: 'Tennessee Public Acts, 1925, ch. 27; Glencoe American Issues 21.5; Library of Congress via Wikimedia Commons.' },
-
-  { id: 'scopes', room: 'w2', at: [27, 15, 'S'], fx: [21], kind: 'Photograph', eq: ['D2'], title: 'The Scopes "Monkey Trial"', date: 'July 1925',
-    img: 'Tennessee v. John T. Scopes Trial- Outdoor proceedings on July 20, 1925, showing William Jennings Bryan and Clarence Darrow. (2 of 4 photos) (2898243103) crop.jpg',
-    caption: 'Clarence Darrow questions William Jennings Bryan outdoors, July 20, 1925.',
-    body: [
-      'The trial pitted two famous lawyers against each other.',
-      'Clarence Darrow defended Scopes; three-time presidential candidate William Jennings Bryan helped prosecute.',
-      'In the summer heat, the trial moved outdoors.',
-      'Darrow called Bryan himself to the stand as an expert on the Bible.',
-      'Reporters treated it as a clash between rural tradition and modern science.',
-      'Scopes was found guilty and fined $100 - later overturned on a technicality.',
-      'Bryan died five days after the trial ended.'],
-    source: 'Glencoe American Issues 21.5; Smithsonian Institution via Wikimedia Commons.' },
-
-  { id: 'monkey', room: 'w2', at: [30, 15, 'S'], fx: [21], kind: 'Political cartoon', eq: ['D2'], title: '"You Can\'t Make a Monkey Out of Me"', date: 'May 31, 1925',
-    img: 'Bryan says \'You Can\'t Make a Monkey Out of Me\'- May 31, 1925 cartoon by Edwin Marcus.png',
-    caption: 'Edwin Marcus, The New York Times, May 31, 1925.',
-    body: [
-      'Weeks before the trial, cartoonist Edwin Marcus drew Bryan as Bryan saw himself.',
-      'He is a defender of faith, refusing to be "made a monkey of" by evolution.',
-      'Big-city newspapers mostly sided with Darrow and science.',
-      'Many rural Americans sided with Bryan and the Bible.',
-      'Comparing cartoons from both sides shows how one trial meant very different things to different Americans (D2).'],
-    source: 'Edwin Marcus, The New York Times, 31 May 1925; Wikimedia Commons (public domain).' },
-
-  { id: 'kirby', room: 'w2', at: [23, 8, 'W'], fx: [21], kind: 'Political cartoon', eq: ['D2'], title: 'A Classroom Without Evolution', date: '1925',
-    img: 'Rollin Kirby Scopes Trial Cartoon.jpg',
-    caption: 'Rollin Kirby, "Classroom in Proposed Bryan University of Tennessee," New York World, 1925.',
-    body: [
-      'Rollin Kirby, a three-time Pulitzer Prize winner, mocked the Butler Act.',
-      'His Tennessee teacher points to a map of a flat Earth.',
-      'Bryan\'s portrait hangs on the wall, and Hell is drawn as a real place.',
-      'Kirby\'s point: if the state can decide what science teachers say, it can decide what anyone says.',
-      'That was the ACLU\'s argument too.'],
-    source: 'Rollin Kirby, New York World, 1925; Wikimedia Commons (public domain).' },
-
-  { id: 'rappleyea', room: 'w2', at: [31, 8, 'E'], fx: [22], kind: 'Photograph', eq: ['D2'], title: 'Dayton Plans a Test Case', date: 'June 1925',
-    img: 'Tennessee v. John T. Scopes Trial- John Thomas Scopes (l) and George Washington Rappleyea (r) (2898291163).jpg',
-    caption: 'John T. Scopes (left) and George Rappleyea in Dayton, Tennessee, June 1925 (Smithsonian Institution).',
-    body: [
-      'George Rappleyea, a mining engineer, read the ACLU\'s newspaper offer to defend any teacher who tested the Butler Act.',
-      'At Robinson\'s Drug Store in Dayton, he and other town leaders talked young John Scopes into being that teacher.',
-      'Scopes wasn\'t even sure he had taught evolution - he had only substituted in biology class.',
-      'Reporters, preachers, souvenir sellers and even trained chimpanzees poured into town.',
-      'It became the first trial in America broadcast live on radio.'],
-    source: 'Glencoe American Issues 21.5; Smithsonian Institution via Wikimedia Commons (no known restrictions).' },
-
-  { id: 'bryan', room: 'w2', at: [31, 14, 'E'], fx: [4, 19], kind: 'Portrait', eq: ['D2'], title: 'William Jennings Bryan', date: '1860–1925',
-    img: 'William Jennings Bryan, 1860-1925 (cropped).jpg',
-    caption: 'William Jennings Bryan, c. 1908.',
-    body: [
-      'Bryan ran for president three times and served as Secretary of State.',
-      'He championed farmers, women\'s suffrage and Prohibition.',
-      'He saw evolution as dangerous.',
-      'He believed "survival of the fittest" had helped justify World War I.',
-      'To him, the Butler Act protected parents\' right to decide what their children were taught.',
-      'A different view of the common good (A1, D2).'],
-    source: 'Library of Congress via Wikimedia Commons (public domain).' },
-
-  // ───────────── ROOM 3 · RED SCARE & NATIVISM ─────────────
-  { id: 'ark', room: 'w3', centerpiece: 'ark', fx: [16, 17], kind: 'Object', eq: ['A1', 'A2'], title: 'The "Soviet Ark"', date: 'December 21, 1919',
+  // ───────────── ROOM 2 · RED SCARE & NATIVISM ─────────────
+  { id: 'ark', room: 'w2', centerpiece: 'ark', fx: [16, 17], kind: 'Object', eq: ['A1', 'A2'], title: 'The "Soviet Ark"', date: 'December 21, 1919',
     img: 'U.S. Army transport BUFORD, the "Soviet Ark," used to deport aliens to Russia, Dec. 21, 1919 - broadside view LCCN2001704475.jpg',
     caption: 'The U.S. Army transport Buford, nicknamed the "Soviet Ark" (Library of Congress).',
     body: [
@@ -438,19 +322,21 @@ export const EXHIBITS = [
       'The Ark showed how far the government would go: not just arrest, but expel.'],
     source: 'Library of Congress via Wikimedia Commons (public domain); ushistory.org, ch. 46.' },
 
-  { id: 'strikes', room: 'w3', at: [35, 7, 'N'], fx: [13, 14, 15], kind: 'Photograph', eq: ['A1'], title: 'The Year of Strikes', date: '1919',
+  { id: 'strikes', room: 'w2', at: [24, 7, 'N'], fx: [12, 13, 14, 15], kind: 'Photograph', eq: ['A1'], title: 'The Year of Strikes', date: '1919',
     img: 'Coolidge inspects militia.jpg',
     caption: 'Massachusetts Governor Calvin Coolidge inspects militia during the Boston police strike, 1919.',
     body: [
-      'In 1919, more than 3,000 strikes involved about 4 million workers.',
-      'They included the Seattle General Strike and a nationwide steel strike.',
+      'In 1919, more than 3,600 strikes involved more than 4 million workers.',
+      'Union membership had grown during the war, and business leaders wanted to break the unions\' power.',
+      'The strikes included the Seattle General Strike and a nationwide steel strike.',
       'Even the Boston police went on strike.',
       'Many Americans blamed the strikes on foreign-born radicals and communists.',
-      'Governor Calvin Coolidge broke the police strike and became a national hero.'],
+      'Governor Calvin Coolidge broke the police strike and became a national hero.',
+      'Some sources call this strike wave the "Red Summer," but historians usually use "Red Summer" for the race riots in Room 1.'],
     quote: { text: 'There is no right to strike against the public safety by anybody, anywhere, any time.', who: 'Calvin Coolidge, 1919' },
     source: 'Savvas, Topic 12.6; Wikimedia Commons (public domain).' },
 
-  { id: 'palmer', room: 'w3', at: [41, 7, 'N'], fx: [17], kind: 'Portrait', eq: ['A1', 'A2'], title: 'The Palmer Raids', date: 'Nov 1919 – Jan 1920',
+  { id: 'palmer', room: 'w2', at: [30, 7, 'N'], fx: [17], kind: 'Portrait', eq: ['A1', 'A2'], title: 'The Palmer Raids', date: 'Nov 1919 – Jan 1920',
     img: 'PALMER, A. MITCHELL. HONORABLE LCCN2016857358 (cropped).jpg',
     caption: 'Attorney General A. Mitchell Palmer, c. 1919.',
     body: [
@@ -463,7 +349,7 @@ export const EXHIBITS = [
       'But the fear lingered.'],
     source: 'ushistory.org, ch. 46; Library of Congress via Wikimedia Commons.' },
 
-  { id: 'goldman', room: 'w3', at: [42, 8, 'E'], fx: [16], kind: 'Portrait', eq: ['A2'], title: 'Emma Goldman, Deported', date: '1919',
+  { id: 'goldman', room: 'w2', at: [31, 8, 'E'], fx: [16], kind: 'Portrait', eq: ['A2'], title: 'Emma Goldman, Deported', date: '1919',
     img: 'Emma Goldman seated.jpg',
     caption: 'Anarchist Emma Goldman, c. 1911.',
     body: [
@@ -475,18 +361,18 @@ export const EXHIBITS = [
       'Look at the ship in the middle of this room.'],
     source: 'Library of Congress via Wikimedia Commons (public domain).' },
 
-  { id: 'hoover', room: 'w3', at: [42, 14, 'E'], fx: [18], kind: 'Portrait', eq: ['A1'], title: 'J. Edgar Hoover\'s Card Files', date: '1919–1924',
+  { id: 'hoover', room: 'w2', at: [31, 14, 'E'], fx: [18], kind: 'Portrait', eq: ['A1'], title: 'J. Edgar Hoover\'s Card Files', date: '1919–1924',
     img: 'J.E. Hoover, Bu. of Investigation, Dept. of Justice, (12-22-24) LCCN2016849877.jpg',
     caption: 'J. Edgar Hoover of the Bureau of Investigation, December 22, 1924.',
     body: [
-      'Palmer put a 24-year-old Justice Department lawyer, J. Edgar Hoover, in charge of a new "Radical Division."',
+      'Palmer put a 24-year-old Justice Department lawyer, J. Edgar Hoover, in charge of a new Radical Division (renamed the General Intelligence Division).',
       'Hoover built a card index on hundreds of thousands of people and organizations suspected of radical ideas.',
       'Those files supplied the names for the Palmer Raids.',
       'In 1924 Hoover became head of the Bureau of Investigation - later the FBI.',
       'He ran it for 48 years.'],
     source: 'Savvas, Topic 12.6; Library of Congress via Wikimedia Commons (public domain).' },
 
-  { id: 'sacco', room: 'w3', at: [34, 8, 'W'], fx: [10], kind: 'Photograph', eq: ['A2', 'D2'], title: 'Sacco and Vanzetti', date: '1920–1927',
+  { id: 'sacco', room: 'w2', at: [23, 8, 'W'], fx: [10], kind: 'Photograph', eq: ['A2', 'D2'], title: 'Sacco and Vanzetti', date: '1920–1927',
     img: 'Sacvan.jpg',
     caption: 'Bartolomeo Vanzetti and Nicola Sacco, handcuffed together, 1923.',
     body: [
@@ -498,7 +384,7 @@ export const EXHIBITS = [
       'In 1977, Massachusetts Governor Michael Dukakis declared they had not received a fair trial.'],
     source: 'Savvas, Topic 12.6; Wikimedia Commons (public domain).' },
 
-  { id: 'quota21', room: 'w3', at: [34, 14, 'W'], fx: [7], kind: 'Political cartoon', eq: ['A1', 'A2', 'D2'], title: 'The Emergency Quota Act', date: 'May 1921',
+  { id: 'quota21', room: 'w2', at: [23, 14, 'W'], fx: [7], kind: 'Political cartoon', eq: ['A1', 'A2', 'D2'], title: 'The Emergency Quota Act', date: 'May 1921',
     img: 'Illus. for article "an alien anti-dumping bill" in The Literary Digest, May 7, 1921, p. 13, reprinting a cartoon by Hallhan for Providence Evening Bulletin, showing funnel bridging Atlantic LCCN2007680185.jpg',
     caption: '"The Only Way to Handle It": Uncle Sam narrows the funnel from Europe. Providence Evening Bulletin, reprinted in The Literary Digest, May 7, 1921.',
     body: [
@@ -510,7 +396,7 @@ export const EXHIBITS = [
     quote: { text: 'The number of aliens of any nationality who may be admitted … shall be limited to 3 per centum of the number of foreign-born persons of such nationality resident in the United States as determined by the United States census of 1910.', who: 'Emergency Quota Act, May 19, 1921, sec. 2' },
     source: 'Emergency Quota Act of 1921 (42 Stat. 5); Library of Congress via Wikimedia Commons.' },
 
-  { id: 'act24', room: 'w3', at: [35, 15, 'S'], fx: [7], kind: 'Primary source · newspaper', eq: ['A2', 'D2'], title: 'The Immigration Act of 1924', date: '1924',
+  { id: 'act24', room: 'w2', at: [24, 15, 'S'], fx: [7], kind: 'Primary source · newspaper', eq: ['A2', 'D2'], title: 'The Immigration Act of 1924', date: '1924',
     img: 'America of the melting pot comes to end.png',
     caption: 'New York Times coverage of the 1924 Immigration Act.',
     body: [
@@ -524,7 +410,7 @@ export const EXHIBITS = [
     chart: { title: 'Immigration Shut Down', date: '1921–1926', unit: 'thousand immigrants', groups: ['1921', '1922', '1923', '1924', '1925', '1926'], series: [{ name: 'Immigrants admitted', values: [805, 310, 523, 707, 294, 304] }] },
     source: 'Immigration Act of 1924 (43 Stat. 153); Annual Reports of the Commissioner General of Immigration, 1921–1926; Wikimedia Commons.' },
 
-  { id: 'svfilm', room: 'w3', at: [38, 15, 'S'], fx: [16], kind: 'Film', eq: ['A2', 'D2'], title: 'The World Protests', date: '1921–1927',
+  { id: 'svfilm', room: 'w2', at: [27, 15, 'S'], fx: [16], kind: 'Film', eq: ['A2', 'D2'], title: 'The World Protests', date: '1921–1927',
     video: 'assets/video/sacco-vanzetti.mp4', img: 'Save Sacco and Vanzetti.jpg',
     caption: 'The funeral procession for Sacco and Vanzetti, Hanover Street, Boston, August 28, 1927 (silent newsreel).',
     body: [
@@ -536,19 +422,20 @@ export const EXHIBITS = [
       'Two perspectives on the same trial (D2).'],
     source: '1927 newsreel footage (public domain), via the Internet Archive; Wikimedia Commons.' },
 
-  { id: 'gate', room: 'w3', at: [41, 15, 'S'], fx: [7, 16], kind: 'Political cartoon', eq: ['A1', 'D2'], title: '"Close the Gate"', date: 'July 1919',
+  { id: 'gate', room: 'w2', at: [30, 15, 'S'], fx: [7, 10, 16], kind: 'Political cartoon', eq: ['A1', 'D2'], title: '"Close the Gate"', date: 'July 1919',
     img: 'Close the gate - First Red Scare political cartoon.jpg',
     caption: '"Close the Gate," Chicago Tribune, 1919. A bomb-carrying "undesirable" slips under the gate.',
     body: [
       'This 1919 cartoon shows the fear behind nativism.',
-      'An immigrant drawn as a bomb-carrying anarchist slips under a gate marked "immigration restrictions."',
+      'During World War I, the government\'s Committee on Public Information (the "Creel Commission") made posters that taught Americans to fear "Huns" and spies.',
+      'After the war, that fear turned on immigrants and radicals.',
+      'Here an immigrant drawn as a bomb-carrying anarchist slips under a gate marked "immigration restrictions."',
       'Cartoons like this linked immigrants with radicals and violence - even though almost all immigrants were neither.',
-      'Radical groups really did print newspapers and pamphlets in secret.',
-      'Possessing "subversive literature" could get an immigrant arrested and deported.',
+      'Radical groups really did print in secret, and owning "subversive literature" could get an immigrant arrested and deported.',
       'Rumor has it there is a hideout off this very room. Look along the north wall.'],
     source: 'Chicago Tribune, 1919; Wikimedia Commons (public domain).' },
 
-  // ───────────── SECRET · THE HIDEOUT (off Room 3's north wall): a radical print shop ─────────────
+  // ───────────── SECRET · THE HIDEOUT (off Room 2's north wall): a radical print shop ─────────────
   { id: 'mimeo', room: 'nook', centerpiece: 'mimeo', fx: [16], kind: 'Object', eq: ['A1'], title: 'The Hidden Press', date: '1918–1920',
     body: [
       'Radicals could not buy newspaper ads, so they made their own.',
@@ -561,7 +448,7 @@ export const EXHIBITS = [
     quote: { text: 'The best test of truth is the power of the thought to get itself accepted in the competition of the market.', who: 'Justice Oliver Wendell Holmes, dissenting in Abrams v. United States (1919)' },
     source: 'Abrams v. United States, 250 U.S. 616 (1919) (Holmes, J., dissenting).' },
 
-  { id: 'raids', room: 'nook', at: [38, 2, 'N'], fx: [17], kind: 'Primary source · newspaper', eq: ['A1', 'A2'], title: '"Deportation for All Radicals"', date: 'November 8, 1919',
+  { id: 'raids', room: 'nook', at: [27, 2, 'N'], fx: [17], kind: 'Primary source · newspaper', eq: ['A1', 'A2'], title: '"Deportation for All Radicals"', date: 'November 8, 1919',
     img: 'The Evening World November 8 1919.jpg',
     caption: 'The Evening World (New York), November 8, 1919.',
     body: [
@@ -572,18 +459,18 @@ export const EXHIBITS = [
       'Owning the wrong literature, or belonging to the wrong group, was often the only charge.'],
     source: 'The Evening World, 8 Nov. 1919; Wikimedia Commons (public domain).' },
 
-  { id: 'manifesto', room: 'nook', at: [37, 2, 'W'], fx: [17], kind: 'Primary source · pamphlet', eq: ['A1'], title: '"Deportation: Its Meaning and Menace"', date: 'December 1919',
+  { id: 'manifesto', room: 'nook', at: [26, 2, 'W'], fx: [17], kind: 'Primary source · pamphlet', eq: ['A1'], title: '"Deportation: Its Meaning and Menace"', date: 'December 1919',
     img: 'Alexander Berkman and Emma Goldman - Deportation, Its Meaning and Menance - 1919.djvu',
     caption: 'Pamphlet by Alexander Berkman and Emma Goldman, Ellis Island, December 1919.',
     body: [
       'Anarchists Emma Goldman and Alexander Berkman wrote this "last message to the people of America."',
       'They wrote it while they were held at Ellis Island.',
-      'Days later they were deported to Russia on the Buford - the "Soviet Ark" in Room 3.',
+      'Days later they were deported to Russia on the Buford - the "Soviet Ark" in Room 2.',
       'They argued that deporting people for their ideas threatened every American\'s freedom of speech.',
       'Pamphlets like this one were exactly what agents seized in the raids.'],
     source: 'Berkman, Alexander, and Emma Goldman. Deportation: Its Meaning and Menace, 1919; Wikimedia Commons (public domain).' },
 
-  { id: 'ellis', room: 'nook', at: [39, 2, 'E'], fx: [17], kind: 'Photograph', eq: ['A1', 'A2'], title: 'Waiting at Ellis Island', date: 'January 3, 1920',
+  { id: 'ellis', room: 'nook', at: [28, 2, 'E'], fx: [17], kind: 'Photograph', eq: ['A1', 'A2'], title: 'Waiting at Ellis Island', date: 'January 3, 1920',
     img: 'Radicals awaiting deportation.jpg',
     caption: 'People arrested in the January 1920 raids wait at Ellis Island for deportation hearings.',
     body: [
@@ -594,6 +481,124 @@ export const EXHIBITS = [
       'He cancelled most of the deportation orders, finding that many arrests had no legal basis.',
       'About 550 people were deported - far fewer than were arrested.'],
     source: 'Photograph, 3 Jan. 1920; Wikimedia Commons (public domain).' },
+
+  // ───────────── ROOM 3 · ACLU ─────────────
+  { id: 'scales', room: 'w3', centerpiece: 'scales', fx: [17], kind: 'Object', eq: ['A1', 'A2'], title: 'The Scales of Justice', date: '1920',
+    body: [
+      'The ACLU did not pass laws or win elections - its only tool was the courts.',
+      'Its weapon was the Bill of Rights, written in 1791.',
+      'The scales stand for A1: the common good on one side, every individual\'s rights on the other.',
+      'In 1920, the ACLU argued the Red Scare had tipped the scales far too far toward government power.',
+      'The Bill of Rights promised free speech, a free press, peaceful assembly, a fair trial and a lawyer.',
+      'But in the 1920s those promises mostly limited only the federal government, not the states.',
+      'That would change with a case in Room 4.'],
+    list: { title: 'The rights the ACLU fought for', items: ['1st Amendment - speech, press, religion, assembly', '4th Amendment - no unreasonable searches (the Palmer Raids used none)', '5th & 6th Amendments - due process, a lawyer, a fair trial', '14th Amendment - equal protection and due process from the states'] },
+    source: 'U.S. Const. amends. I–X, XIV; ACLU history.' },
+
+  { id: 'aclu', room: 'w3', at: [35, 7, 'N'], fx: [16, 17], kind: 'Portrait', eq: ['A1', 'A2'], title: 'The ACLU Is Born', date: 'January 1920',
+    img: 'Roger Baldwin 1923.jpg',
+    caption: 'Roger Nash Baldwin, the ACLU\'s first director, 1923.',
+    body: [
+      'In January 1920 - just weeks after the Palmer Raids you saw in Room 2 - activists founded the American Civil Liberties Union in New York City.',
+      'It grew out of the National Civil Liberties Bureau, which had defended conscientious objectors in World War I.',
+      'Roger Baldwin, who had gone to prison for refusing the draft, led it for 30 years.',
+      'Its mission: defend the Bill of Rights for everyone, including people whose ideas were unpopular.',
+      'Its logic: if the government can silence one unpopular group, it can silence anyone.'],
+    list: { title: 'Who the ACLU defended in the 1920s', items: ['Immigrants facing deportation', 'Labor organizers arrested for speaking at strikes', 'Socialists and communists jailed for their writing', 'Teachers of evolution', 'Religious minorities'] },
+    source: 'Savvas, Topic 12.6; ACLU history; Wikimedia Commons (public domain).' },
+
+  { id: 'eastman', room: 'w3', at: [38, 7, 'N'], fx: [3, 4], kind: 'Portrait', eq: ['A2'], title: 'The Founders', date: '1920',
+    img: 'Mrs. Crystal Eastman Benedict by Edmonston, Washington, D.C..jpg',
+    caption: 'Crystal Eastman, lawyer, suffragist and ACLU co-founder.',
+    body: [
+      'The ACLU\'s founders came from many causes.',
+      'Crystal Eastman was a lawyer and women\'s-rights leader.',
+      'Others included the social reformer Jane Addams and Helen Keller.',
+      'Future Supreme Court Justice Felix Frankfurter and the socialist Norman Thomas joined too.',
+      'They disagreed about plenty.',
+      'But they agreed the government had trampled free speech, free assembly and due process during and after the war.'],
+    source: 'Wikimedia Commons (public domain).' },
+
+  { id: 'darrow', room: 'w3', at: [41, 7, 'N'], kind: 'Portrait', eq: ['A2'], title: 'Clarence Darrow for the Defense', date: '1925',
+    img: 'Clarence Darrow during Scopes Trial cph.3a44036.jpg',
+    caption: 'Clarence Darrow at Dayton, Tennessee, during the Scopes trial, 1925 (Library of Congress).',
+    body: [
+      'Clarence Darrow was the most famous defense lawyer in America.',
+      'He was known for defending union leaders, radicals and people facing the death penalty.',
+      'When the ACLU took on the Scopes case, Darrow volunteered for free.',
+      'The ACLU worried his fame and his open mockery of religion would turn the trial into a circus.',
+      'It did.'],
+    source: 'Library of Congress via Wikimedia Commons (public domain).' },
+
+  { id: 'butler', room: 'w3', at: [35, 15, 'S'], kind: 'Portrait', eq: ['A1', 'D2'], title: 'John Scopes and the Butler Act', date: 'March – July 1925',
+    img: 'John T. Scopes LCCN2014718362.jpg',
+    caption: 'John T. Scopes, the Dayton, Tennessee, teacher at the center of the trial, 1925.',
+    body: [
+      'In 1925, Tennessee\'s Butler Act banned teaching human evolution in public schools.',
+      'The ACLU offered to pay for the defense of any teacher willing to test the law in court.',
+      'Business leaders in Dayton, Tennessee, saw a chance for publicity.',
+      'They recruited John Scopes, a 24-year-old science teacher and football coach.',
+      'He became the test case.'],
+    quote: { text: 'It shall be unlawful for any teacher … to teach any theory that denies the story of the Divine Creation of man as taught in the Bible, and to teach instead that man has descended from a lower order of animals.', who: 'The Butler Act, Tennessee, 1925' },
+    source: 'Tennessee Public Acts, 1925, ch. 27; Glencoe American Issues 21.5; Library of Congress via Wikimedia Commons.' },
+
+  { id: 'scopes', room: 'w3', at: [38, 15, 'S'], kind: 'Photograph', eq: ['D2'], title: 'The Scopes "Monkey Trial"', date: 'July 1925',
+    img: 'Tennessee v. John T. Scopes Trial- Outdoor proceedings on July 20, 1925, showing William Jennings Bryan and Clarence Darrow. (2 of 4 photos) (2898243103) crop.jpg',
+    caption: 'Clarence Darrow questions William Jennings Bryan outdoors, July 20, 1925.',
+    body: [
+      'The trial pitted two famous lawyers against each other.',
+      'Clarence Darrow defended Scopes; three-time presidential candidate William Jennings Bryan helped prosecute.',
+      'In the summer heat, the trial moved outdoors.',
+      'Darrow called Bryan himself to the stand as an expert on the Bible.',
+      'Reporters treated it as a clash between rural tradition and modern science.',
+      'Scopes was found guilty and fined $100 - later overturned on a technicality.',
+      'Bryan died five days after the trial ended.'],
+    source: 'Glencoe American Issues 21.5; Smithsonian Institution via Wikimedia Commons.' },
+
+  { id: 'monkey', room: 'w3', at: [41, 15, 'S'], kind: 'Political cartoon', eq: ['D2'], title: '"You Can\'t Make a Monkey Out of Me"', date: 'May 31, 1925',
+    img: 'Bryan says \'You Can\'t Make a Monkey Out of Me\'- May 31, 1925 cartoon by Edwin Marcus.png',
+    caption: 'Edwin Marcus, The New York Times, May 31, 1925.',
+    body: [
+      'Weeks before the trial, cartoonist Edwin Marcus drew Bryan as Bryan saw himself.',
+      'He is a defender of faith, refusing to be "made a monkey of" by evolution.',
+      'Big-city newspapers mostly sided with Darrow and science.',
+      'Many rural Americans sided with Bryan and the Bible.',
+      'Comparing cartoons from both sides shows how one trial meant very different things to different Americans (D2).'],
+    source: 'Edwin Marcus, The New York Times, 31 May 1925; Wikimedia Commons (public domain).' },
+
+  { id: 'kirby', room: 'w3', at: [34, 8, 'W'], kind: 'Political cartoon', eq: ['D2'], title: 'A Classroom Without Evolution', date: '1925',
+    img: 'Rollin Kirby Scopes Trial Cartoon.jpg',
+    caption: 'Rollin Kirby, "Classroom in Proposed Bryan University of Tennessee," New York World, 1925.',
+    body: [
+      'Rollin Kirby, a three-time Pulitzer Prize winner, mocked the Butler Act.',
+      'His Tennessee teacher points to a map of a flat Earth.',
+      'Bryan\'s portrait hangs on the wall, and Hell is drawn as a real place.',
+      'Kirby\'s point: if the state can decide what science teachers say, it can decide what anyone says.',
+      'That was the ACLU\'s argument too.'],
+    source: 'Rollin Kirby, New York World, 1925; Wikimedia Commons (public domain).' },
+
+  { id: 'rappleyea', room: 'w3', at: [42, 8, 'E'], fx: [22], kind: 'Photograph', eq: ['D2'], title: 'Dayton Plans a Test Case', date: 'June 1925',
+    img: 'Tennessee v. John T. Scopes Trial- John Thomas Scopes (l) and George Washington Rappleyea (r) (2898291163).jpg',
+    caption: 'John T. Scopes (left) and George Rappleyea in Dayton, Tennessee, June 1925 (Smithsonian Institution).',
+    body: [
+      'George Rappleyea, a mining engineer, read the ACLU\'s newspaper offer to defend any teacher who tested the Butler Act.',
+      'At Robinson\'s Drug Store in Dayton, he and other town leaders talked young John Scopes into being that teacher.',
+      'Scopes wasn\'t even sure he had taught evolution - he had only substituted in biology class.',
+      'Reporters, preachers, souvenir sellers and even trained chimpanzees poured into town.',
+      'It became the first trial in America broadcast live on radio.'],
+    source: 'Glencoe American Issues 21.5; Smithsonian Institution via Wikimedia Commons (no known restrictions).' },
+
+  { id: 'bryan', room: 'w3', at: [42, 14, 'E'], fx: [4, 19], kind: 'Portrait', eq: ['D2'], title: 'William Jennings Bryan', date: '1860–1925',
+    img: 'William Jennings Bryan, 1860-1925 (cropped).jpg',
+    caption: 'William Jennings Bryan, c. 1908.',
+    body: [
+      'Bryan ran for president three times and served as Secretary of State.',
+      'He championed farmers, women\'s suffrage and Prohibition.',
+      'He saw evolution as dangerous.',
+      'He believed "survival of the fittest" had helped justify World War I.',
+      'To him, the Butler Act protected parents\' right to decide what their children were taught.',
+      'A different view of the common good (A1, D2).'],
+    source: 'Library of Congress via Wikimedia Commons (public domain).' },
 
   // ───────────── ROOM 4 · GITLOW ─────────────
   { id: 'press', room: 'w4', centerpiece: 'press', fx: [16], kind: 'Object', eq: ['A1', 'A2'], title: 'The Printing Press', date: '1919',
@@ -810,9 +815,10 @@ export const EXHIBITS = [
     img: 'F.D. Roosevelt signing beer bill, March 22?, 1933 LCCN2016851306.jpg',
     caption: 'President Franklin D. Roosevelt signs the beer bill, March 1933.',
     body: [
-      'When the Great Depression hit, the arguments for Prohibition collapsed.',
+      'The 1929 stock market crash, after years of easy credit and risky stock buying, helped bring on the Great Depression.',
+      'With the Depression, the arguments for Prohibition collapsed.',
       'Legal alcohol would create jobs.',
-      'It would also bring tax revenue the government badly needed.',
+      'And the government badly needed the tax money it would bring.',
       'In March 1933, FDR signed a law allowing light beer.',
       'On December 5, 1933, the 21st Amendment repealed the 18th.',
       'It is the only amendment ever to cancel another.'],
@@ -848,18 +854,13 @@ export const EXHIBITS = [
   { id: 'works', room: 'ref', kind: 'Bibliography', title: 'Works Cited', bibliography: true },
 ];
 
-// Works Cited, MLA 9th ed. *…* = italics. The Gale sources come first; the rest is alphabetical.
+// Works Cited, MLA 9th ed., in alphabetical order (a repeated author is "---."). *…* = italics.
 export const BIBLIOGRAPHY = [
-  '"Crime 1920-1940." *Historic Events for Students: The Great Depression*, edited by Richard C. Hanes and Sharon M. Hanes, vol. 1, Gale, 2002, pp. 123-145. *Gale In Context: World History*, link.gale.com/apps/doc/CX3424800018/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=20a0ca46. Accessed 7 Oct. 2026.',
-  'Shapiro, Martin. "Gitlow v. New York 268 U.S. 652 (1925)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 3, Macmillan Reference USA, 2000, pp. 1198-1199. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425001088/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=448dd868. Accessed 7 Oct. 2026.',
-  'Shapiro, Martin. "Schenck v. United States 249 U.S. 47 (1919)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 5, Macmillan Reference USA, 2000, pp. 2318-2319. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425002227/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=2202ba15. Accessed 8 Oct. 2026.',
-  'Shapiro, Martin. "Abrams v. United States 250 U.S. 616 (1919)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 1, Macmillan Reference USA, 2000, pp. 15-17. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425000025/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=0fe05870. Accessed 7 Oct. 2026.',
-  'Shapiro, Martin. "Whitney v. California 274 U.S. 357 (1927)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 6, Macmillan Reference USA, 2000, pp. 2901-2902. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425002712/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=192961df. Accessed 8 Oct. 2026.',
-  'Shapiro, Martin. "Brandenburg v. Ohio 395 U.S. 444 (1969)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 1, Macmillan Reference USA, 2000, pp. 225-226. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425000280/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=e6f83b3e. Accessed 9 Oct. 2026.',
   '*American Issues: A Documentary Reader*. Glencoe/McGraw-Hill, 1994.',
   'Berkman, Alexander, and Emma Goldman. *Deportation: Its Meaning and Menace*. 1919.',
   '*The Century: America\'s Time - Boom to Bust*. ABC News, 1999.',
   'Chicago Commission on Race Relations. *The Negro in Chicago: A Study of Race Relations and a Race Riot*. U of Chicago P, 1922.',
+  '"Crime 1920-1940." *Historic Events for Students: The Great Depression*, edited by Richard C. Hanes and Sharon M. Hanes, vol. 1, Gale, 2002, pp. 123-145. *Gale In Context: World History*, link.gale.com/apps/doc/CX3424800018/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=20a0ca46. Accessed 7 Oct. 2026.',
   'Du Bois, W. E. B. "Returning Soldiers." *The Crisis*, vol. 18, no. 1, May 1919, pp. 13-14.',
   'Emergency Quota Act. Pub. L. 67-5, 42 Stat. 5, 19 May 1921.',
   'Henretta, James A., et al. *America\'s History*. AP ed., Bedford/St. Martin\'s.',
@@ -867,7 +868,12 @@ export const BIBLIOGRAPHY = [
   '"Impact of WW1 on America." *American Historama*, www.american-historama.org/1913-1928-ww1-prohibition-era/impact-ww1-on-america.htm.',
   'National Prohibition Act. Pub. L. 66-66, 41 Stat. 305, 28 Oct. 1919.',
   'Okrent, Daniel. *Last Call: The Rise and Fall of Prohibition*. Scribner, 2010.',
-  '"The Roaring Twenties." *United States History*, Savvas Learning Company, topic 12.',
+  '"The Roaring Twenties." *United States History*, Savvas Learning Company, 2020, topic 12.',
+  'Shapiro, Martin. "Abrams v. United States 250 U.S. 616 (1919)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 1, Macmillan Reference USA, 2000, pp. 15-17. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425000025/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=0fe05870. Accessed 7 Oct. 2026.',
+  '---. "Brandenburg v. Ohio 395 U.S. 444 (1969)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 1, Macmillan Reference USA, 2000, pp. 225-226. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425000280/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=e6f83b3e. Accessed 9 Oct. 2026.',
+  '---. "Gitlow v. New York 268 U.S. 652 (1925)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 3, Macmillan Reference USA, 2000, pp. 1198-1199. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425001088/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=448dd868. Accessed 7 Oct. 2026.',
+  '---. "Schenck v. United States 249 U.S. 47 (1919)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 5, Macmillan Reference USA, 2000, pp. 2318-2319. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425002227/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=2202ba15. Accessed 8 Oct. 2026.',
+  '---. "Whitney v. California 274 U.S. 357 (1927)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 6, Macmillan Reference USA, 2000, pp. 2901-2902. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425002712/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=192961df. Accessed 8 Oct. 2026.',
   'Staples, Brent. "Unearthing a Riot." *The New York Times Magazine*, 19 Dec. 1999. Reprinted in *American History, Volume II*, 16th ed., McGraw-Hill/Dushkin, 2001.',
   'Tennessee General Assembly. Butler Act. Public Acts of the State of Tennessee, ch. 27, 21 Mar. 1925.',
   '"The Twenties." *U.S. History Online Textbook*, Independence Hall Association, www.ushistory.org/us/46.asp.',

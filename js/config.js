@@ -15,10 +15,10 @@ window.MUSEUM_CONFIG = {
   // 2) Team C names for the credits wall.
   //    Add a role (Captain, Tech Geek, Researcher, Secretary) to each person if you want it shown.
   team: [
-    { role: '', name: 'Manroop Khabra' },
-    { role: '', name: 'Aarav Kumar' },
-    { role: '', name: 'Siddharth Mirchandani' },
-    { role: '', name: 'Malvika Mishra' },
+    { role: 'Captain', name: 'Siddharth Mirchandani' },
+    { role: 'Tech Geek', name: 'Aarav Kumar' },
+    { role: 'Researcher', name: 'Manroop Khabra' },
+    { role: 'Secretary', name: 'Malvika Mishra' },
   ],
 
   // 4) Optional: restrict visitor names to a list (e.g. your class roster). Empty = anyone can type a name.
