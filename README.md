@@ -1,10 +1,10 @@
-# The Roaring Society — a 3D walk-through museum (Team C)
+# The Roaring Society - a 3D walk-through museum (Team C)
 
 A first-person, multiplayer 3D museum of 1920s American society, built for the U.S. History II **"Roaring 20s Museums"** project.
 Team C's topic is **The Roaring Society** (Savvas 12.6 / AP Henretta ch. 21): the Great Migration and racial violence, the Red Scare and
 immigration restriction, the birth of the ACLU, *Gitlow v. New York*, and the intended and unintended effects of Prohibition.
 
-This museum is one part of Team C's presentation — the
+This museum is one part of Team C's presentation - the
 interactive, self-guided piece: walk the rooms, click artifacts, find secret rooms, and play Game mode.
 
 > **Picking this up in Claude Code?** Read `CLAUDE.md`, then `docs/REQUIREMENTS.md` (the prioritized to-do list), then `docs/ASSIGNMENT.md`.
@@ -16,14 +16,16 @@ interactive, self-guided piece: walk the rooms, click artifacts, find secret roo
 | Area | What visitors see |
 |---|---|
 | **Overview** (start) | Signage boards (welcome, timeline, visitor guide, essential questions, team credits), a live Token Board, and a gramophone (click to play / stop the music) |
-| **Room 1 — The Great Migration** | Centerpiece: Illinois Central locomotive. Push/pull, Ida B. Wells, Du Bois, census chart, Red Summer, Tulsa, the Klan (photo + cartoon), Rev. Solomon Sir Jones film |
-| **Room 2 — The Red Scare & Nativism** | Centerpiece: the USAT *Buford* ("Soviet Ark") in a glass case. Strikes, Palmer, Hoover, Goldman, Sacco & Vanzetti (+ 1927 funeral film), quota cartoons, immigration chart |
-| **Room 3 — Birth of the ACLU** | Centerpiece: Scales of Justice on law books with the Bill of Rights. Baldwin, Eastman, Darrow, Scopes, Bryan, Scopes & Rappleyea, two Scopes cartoons |
-| **Room 4 — Gitlow v. New York** | Centerpiece: 1919 platen press printing the Left Wing Manifesto. Gitlow, Schenck, Red Scare cartoon, Sanford, Holmes, Brandeis, the 1923 Court |
-| **Room 5 — Prohibition** | Centerpiece: copper moonshine still. Dry crusade, Wheeler, Volstead, raid film, speakeasy painting, Capone, cartoons, intended vs. unintended effects, repeal |
-| **Reference Room** (end) | Click the card catalog for the full bibliography + image/film credits |
-| **Secret: The Hideout** | Off Room 2's north wall: a hidden radical print shop (mimeograph, raid front page, Goldman & Berkman pamphlet, Ellis Island photo) |
+| **Room 1 - The Great Migration** | Centerpiece: Illinois Central locomotive. Push/pull, Ida B. Wells, Du Bois, census chart, Red Summer, Tulsa, the Klan (photo + cartoon), Rev. Solomon Sir Jones film |
+| **Room 2 - Birth of the ACLU** | Centerpiece: Scales of Justice on law books with the Bill of Rights. Baldwin, Eastman, Darrow, Scopes, Bryan, Scopes & Rappleyea, two Scopes cartoons |
+| **Room 3 - The Red Scare & Nativism** | Centerpiece: the USAT *Buford* ("Soviet Ark") in a glass case. Strikes, Palmer, Hoover, Goldman, Sacco & Vanzetti (+ 1927 funeral film), quota cartoons, immigration chart |
+| **Room 4 - Gitlow v. New York** | Centerpiece: 1919 platen press printing the Left Wing Manifesto. Gitlow, Schenck, Red Scare cartoon, Sanford, Holmes, Brandeis, the 1923 Court |
+| **Room 5 - Prohibition** | Centerpiece: copper moonshine still. Dry crusade, Wheeler, Volstead, raid film, speakeasy painting, Capone, cartoons, intended vs. unintended effects, repeal |
+| **Reference Room** (end) | Click the card catalog for the Works Cited (MLA) + image/film credits |
+| **Secret: The Hideout** | Off Room 3's north wall: a hidden radical print shop (mimeograph, raid front page, Goldman & Berkman pamphlet, Ellis Island photo) |
 | **Secret: The Speakeasy** | Through the doorway on Room 5's south wall |
+
+The rooms follow Team C's five SWBATs in order; each room's entry banner names the SWBAT it covers. Every exhibit popup also shows the WWI "Effacts" (class handout) it illustrates.
 
 **Controls:** WASD / arrows to move · mouse to look · click anything that glows · Esc (or click outside) to close · **G** Game mode · **M** music on/off · Esc to pause (click to unpause).
 
@@ -37,7 +39,7 @@ Click one, answer that room's "why/how" question (4 choices), and it's yours. Fi
 **Multiplayer:** everyone online appears as a bean in a 1920s hat with their name tag, moving live (Firebase Realtime Database).
 
 **How each assignment requirement is covered:** archival photos, portraits, political cartoons and newsreel clips · primary sources (laws, court opinions, newspapers) and secondary sources ·
-a Listen button on every exhibit (browser voice, or recorded student narration via `audio:`) · citations on every exhibit plus the Reference Room ·
+citations on every exhibit plus the Reference Room ·
 far more than 5 representations · essential questions A1, A2 and D2 tagged on exhibits · self-guided navigation through signs, a minimap, a visitor guide and a pause screen.
 
 ---
@@ -79,7 +81,7 @@ Debug helpers in the browser console: `__museum.at(x, z, yaw, pitch)`, `__museum
 ```
 index.html              page shell, HUD, join screen, popup card, all CSS
 js/config.js            ← EDIT: Firebase config, team names, optional allowed-names list
-js/content.js           ← EDIT: rooms, doors, exhibits (text, sources, wall positions), tokens + questions, bibliography
+js/content.js           ← EDIT: rooms, SWBATs, WWI Effacts, doors, exhibits (text, sources, wall positions), tokens + questions, bibliography (MLA)
 js/images.js            Commons file name → local copy in assets/img/ (all media is bundled; nothing loads from other sites)
 js/main.js              engine: world building, materials, exhibits, avatars, Firebase, popups, minimap, game mode
 js/lobby.exr.js         HDRI lighting environment (Poly Haven "lobby", CC0) as base64
@@ -113,9 +115,9 @@ CLAUDE.md               context + design rules for Claude Code
 - Textures for walls, ceilings, rugs, books, signs and placards are drawn procedurally on canvases (no image files needed).
 - Game mode's film look is injected into every material's shader (`patchMaterial`: `SEPIA`, `FTIME`, `FRES` uniforms) plus a CSS grain overlay and a CSS frame jitter. Coins and glow outlines opt out with `userData.noSepia`.
 
-### Design rules (owner's decisions — keep them)
+### Design rules (owner's decisions - keep them)
 Dark, warm ambience (viewable, not black) · always-lightweight graphics with no quality option, no post-processing and no shadows ·
-11 m ceilings · Poppins for sans · centered blurred popups with media on top · labeled minimap, no map button ·
+11 m ceilings · Poppins for sans · centered blurred popups with the image on the left (on top on narrow screens) and bullet-point text · labeled minimap, no map button ·
 no quiz questions on exhibits (questions live on Game-mode tokens) · bean avatars with hats · join card: bean with an edit button for color + hat, grey "Name" placeholder, then a quick controls card.
 
 ---

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, EQ } from './content.js';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js';
 import { IMAGES } from './images.js';
 import LOBBY_EXR from './lobby.exr.js';
 
@@ -11,7 +11,7 @@ const CFG = window.MUSEUM_CONFIG || {};
 let TOUCH = false;
 function enableTouch() {
   if (TOUCH) return; TOUCH = true; document.body.classList.add('touch'); showPause(false); lookHint(false);
-  $('#controls table').innerHTML = '<tr><td>Left thumb stick</td><td>Walk</td></tr><tr><td>Drag the screen</td><td>Look around</td></tr><tr><td>Tap</td><td>Open anything that glows</td></tr><tr><td>Tap outside</td><td>Close it</td></tr><tr><td><kbd>G</kbd> button</td><td>Game mode — find 5 tokens</td></tr><tr><td><kbd>♪</kbd> button</td><td>Music on / off</td></tr>';
+  $('#controls table').innerHTML = '<tr><td>Left thumb stick</td><td>Walk</td></tr><tr><td>Drag the screen</td><td>Look around</td></tr><tr><td>Tap</td><td>Open anything that glows</td></tr><tr><td>Tap outside</td><td>Close it</td></tr><tr><td><kbd>G</kbd> button</td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>♪</kbd> button</td><td>Music on / off</td></tr>';
 }
 addEventListener('touchstart', enableTouch, { once: true, passive: true });
 const closeHint = () => TOUCH ? 'Tap outside to close' : 'Esc · or click outside';
@@ -233,7 +233,7 @@ function buildCatalog() {
   }
   return canvasTex(c);
 }
-// smooth glow falloff (1 - r²)³ — no visible ring or edge, even when added on top of a dark wall
+// smooth glow falloff (1 - r²)³ - no visible ring or edge, even when added on top of a dark wall
 function radialTex() { const s = 256, c = mkCanvas(s, s), g = c.getContext('2d'), gr = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2); for (let i = 0; i <= 24; i++) { const r = i / 24; gr.addColorStop(r, `rgba(255,255,255,${Math.pow(1 - r * r, 3).toFixed(4)})`); } g.fillStyle = gr; g.fillRect(0, 0, s, s); return canvasTex(c); }
 function softRectTex() { const s = 256, c = mkCanvas(s, s), g = c.getContext('2d'); g.filter = 'blur(22px)'; g.fillStyle = '#fff'; g.fillRect(48, 48, s - 96, s - 96); return canvasTex(c); }
 
@@ -307,7 +307,7 @@ function drawTokenBoard() {
     g.fillStyle = cl ? '#3a2a08' : '#7d8796'; g.font = `700 40px ${SERIF}`; g.fillText(String(i + 1), 110, y + 50);
     g.textAlign = 'left'; g.fillStyle = '#f6ecd2'; g.font = `700 34px ${SERIF}`; g.fillText(t.name, 180, y + 26);
     g.font = `400 26px ${SANS}`; g.fillStyle = cl ? '#f0c96a' : '#9a9078'; g.fillText(cl ? 'Collected first by ' + cl.name : 'Not yet collected', 180, y + 66); g.textAlign = 'center'; });
-  g.fillStyle = '#9a9078'; g.font = `500 24px ${SERIF}`; g.fillText(fbOn ? 'Live — updates for everyone' : 'Solo mode — saved on this computer', w / 2, h - 60);
+  g.fillStyle = '#9a9078'; g.font = `500 24px ${SERIF}`; g.fillText(fbOn ? 'Live - updates for everyone' : 'Solo mode - saved on this computer', w / 2, h - 60);
   if (tokenBoardTex) tokenBoardTex.needsUpdate = true;
 }
 
@@ -401,7 +401,7 @@ async function buildWorld() {
   bakeShading();
 }
 
-// ═════════════════════════ CHEAP SHADING (all baked into a few transparent meshes — no post-processing) ═════════════════════════
+// ═════════════════════════ CHEAP SHADING (all baked into a few transparent meshes - no post-processing) ═════════════════════════
 // A faint shaft of light under each chandelier: fades toward the floor and toward the cone's silhouette, so it reads as haze, not a lampshade
 let coneMat = null;
 function lightConeMat() {
@@ -631,6 +631,7 @@ function updateGlows(dt, time) {
 const wallVideos = [];
 function buildExhibit(ex) {
   if (ex.centerpiece) return buildCenterpiece(ex);
+  if (!ex.at) return; // opened from elsewhere (the Works Cited lives in the card catalog)
   const p = wallPose(...ex.at), grp = new THREE.Group(); grp.position.copy(p.pos); grp.rotation.y = p.rot; scene.add(grp);
   const glow = makeGlow(0.6);
   // ── signage (Overview, Reference Room, Token Board): a lit enamel board with thin brass trim
@@ -755,7 +756,7 @@ function buildCenterpiece(ex) {
   colliders.circles.push({ x: cx + lectern[0], z: cz + lectern[1], r: 0.3 });
 }
 
-// Room 1 — Illinois Central steam locomotive and tender on a length of track, migrants' suitcases on the platform
+// Room 1 - Illinois Central steam locomotive and tender on a length of track, migrants' suitcases on the platform
 function buildTrain(root, set) {
   const g = new THREE.Group(); g.rotation.y = Math.PI / 2; root.add(g); // long axis runs north–south so you see it side-on from the door
   const y0 = 0.46, iron = [], brass = [], rims = [], dark = [], red = [];
@@ -806,12 +807,12 @@ function buildTrain(root, set) {
     const s = new THREE.Mesh(new RoundedBoxGeometry(w2, h2, d2, 2, 0.04), CP.leather(col)); s.position.y = y + h2 / 2; s.rotation.y = i * 0.25; lug.add(s);
     const strap = new THREE.Mesh(new THREE.BoxGeometry(w2 + 0.012, 0.04, d2 + 0.012), M.brass); strap.position.y = y + h2 / 2; strap.rotation.y = i * 0.25; strap.userData.noHull = true; lug.add(strap);
   });
-  const paper = textPlane(0.5, 0.36, (c, w, h) => paperText(c, w, h, [['THE CHICAGO DEFENDER', `700 ${w * 0.075}px ${SERIF}`, w * 0.1], ['"THE GREAT NORTHERN DRIVE"', `600 ${w * 0.05}px ${SANS}`, w * 0.08], ['Jobs in Chicago — train fares — where to stay. Come North!', `${w * 0.045}px "Special Elite"`, w * 0.06]], { top: h * 0.2 }), 512, 0.35);
+  const paper = textPlane(0.5, 0.36, (c, w, h) => paperText(c, w, h, [['THE CHICAGO DEFENDER', `700 ${w * 0.075}px ${SERIF}`, w * 0.1], ['"THE GREAT NORTHERN DRIVE"', `600 ${w * 0.05}px ${SANS}`, w * 0.08], ['Jobs in Chicago - train fares - where to stay. Come North!', `${w * 0.045}px "Special Elite"`, w * 0.06]], { top: h * 0.2 }), 512, 0.35);
   paper.rotation.x = -Math.PI / 2; paper.rotation.z = 0.4; paper.position.set(0.02, 0.83, 0); paper.userData.noHull = true; lug.add(paper);
   set([2.0, 3.7], [-2.7, -1.8]);
 }
 
-// Room 2 — model of the USAT Buford ("Soviet Ark") in a glass case
+// Room 3 - model of the USAT Buford ("Soviet Ark") in a glass case
 function shipHull(L, B, D) {
   const N = 28, S = 12, pos = [], col = [], idx = [], cRed = new THREE.Color(0x8a2a1e), cBlk = new THREE.Color(0x1a1a1c), cWht = new THREE.Color(0xe8e2d4);
   const half = (t) => t > 0.72 ? Math.sqrt(Math.max(0, 1 - ((t - 0.72) / 0.28) ** 2)) : t < 0.14 ? 0.62 + 0.38 * Math.sin(t / 0.14 * Math.PI / 2) : 1;
@@ -853,13 +854,13 @@ function buildArk(root, set) {
   for (const sx of [-1, 1]) for (const sy of [-1, 1]) edges.push(box(e, e, cd, sx * cw / 2, cy + sy * ch / 2, 0));
   g.add(meshOf(edges, M.gold));
   for (const s of [1, -1]) {
-    const pl = textPlane(1.4, 0.22, (c, w, h) => { c.fillStyle = goldGrad(c, 0, h); c.fillRect(0, 0, w, h); c.fillStyle = '#2a1a06'; c.font = `700 ${h * 0.36}px ${SERIF}`; c.textAlign = 'center'; c.fillText('U.S.A.T. BUFORD — "THE SOVIET ARK"', w / 2, h * 0.47); c.font = `500 ${h * 0.24}px ${SANS}`; c.fillText('NEW YORK → RUSSIA · DEC. 21, 1919 · 249 DEPORTED', w / 2, h * 0.82); }, 768, 0.4);
+    const pl = textPlane(1.4, 0.22, (c, w, h) => { c.fillStyle = goldGrad(c, 0, h); c.fillRect(0, 0, w, h); c.fillStyle = '#2a1a06'; c.font = `700 ${h * 0.36}px ${SERIF}`; c.textAlign = 'center'; c.fillText('U.S.A.T. BUFORD - "THE SOVIET ARK"', w / 2, h * 0.47); c.font = `500 ${h * 0.24}px ${SANS}`; c.fillText('NEW YORK → RUSSIA · DEC. 21, 1919 · 249 DEPORTED', w / 2, h * 0.82); }, 768, 0.4);
     pl.position.set(0, top * 0.6, s * 0.506); if (s < 0) pl.rotation.y = Math.PI; pl.userData.noHull = true; g.add(pl);
   }
   set([0.6, 1.75], [-1.6, 0]);
 }
 
-// Room 3 — great Scales of Justice on a stack of law books, with the Bill of Rights unrolled in front
+// Room 2 - great Scales of Justice on a stack of law books, with the Bill of Rights unrolled in front
 function buildScales(root, set) {
   root.add(meshOf([box(1.7, 0.9, 1.2, 0, 0.45, 0)], M.black), meshOf([box(1.76, 0.05, 1.26, 0, 0.9, 0), box(1.76, 0.05, 1.26, 0, 0.03, 0)], M.gold));
   const books = [[1.15, 0.16, 0.8, 0x6e1f22, 0], [1.05, 0.15, 0.74, 0x24423a, 0.12], [1.12, 0.14, 0.78, 0x2a3558, -0.08], [0.95, 0.13, 0.68, 0x6a4a26, 0.18]];
@@ -895,7 +896,7 @@ function buildScales(root, set) {
   set(1.3, [-2.3, 0]);
 }
 
-// Room 4 — a 1919 platen job press, flywheel turning, printing the Left Wing Manifesto
+// Room 4 - a 1919 platen job press, flywheel turning, printing the Left Wing Manifesto
 function buildPress(root, set) {
   root.add(meshOf([cylY(1.5, 0.12, 0, 0.06, 0, 40)], M.black), meshOf([new THREE.TorusGeometry(1.5, 0.03, 6, 64).rotateX(Math.PI / 2).translate(0, 0.12, 0)], M.gold));
   const p = new THREE.Group(); p.position.y = 0.12; p.rotation.y = Math.PI / 2; p.scale.setScalar(1.3); root.add(p);
@@ -930,8 +931,8 @@ function buildPress(root, set) {
   set(1.6, [-2.4, 0]);
 }
 
-// Room 5 — a copper moonshine pot still over a brick firebox, coiled worm, barrels and jugs
-// The Hideout — a stencil duplicator (mimeograph) on a work table, with leaflets bundled for delivery
+// Room 5 - a copper moonshine pot still over a brick firebox, coiled worm, barrels and jugs
+// The Hideout - a stencil duplicator (mimeograph) on a work table, with leaflets bundled for delivery
 function buildMimeo(root, set) {
   const T0 = 0.8, wood = M.darkwood, y = T0;
   const leg = (x, z) => box(0.07, T0 - 0.06, 0.07, x, (T0 - 0.06) / 2, z);
@@ -948,7 +949,7 @@ function buildMimeo(root, set) {
   const piles = [[-0.62, -0.18, 5], [-0.62, 0.2, 3], [0.66, 0.24, 4]], bundles = [], twine = [];
   for (const [bx, bz, n] of piles) { for (let i = 0; i < n; i++) bundles.push(box(0.3, 0.05, 0.22, bx + (i % 2) * 0.01, T0 + 0.025 + i * 0.05, bz)); twine.push(box(0.012, n * 0.05 + 0.006, 0.226, bx, T0 + n * 0.025, bz), box(0.306, n * 0.05 + 0.006, 0.012, bx, T0 + n * 0.025, bz)); }
   root.add(meshOf(bundles, CP.paper), meshOf(twine, CP.leather(0x9a7a4a)));
-  const leaflet = (g, w, h) => paperText(g, w, h, [['WORKERS —', `700 ${w * 0.11}px ${SERIF}`, w * 0.12], ['WAKE UP!!', `700 ${w * 0.13}px ${SERIF}`, w * 0.17], ['Our reply to the barbaric', `${w * 0.055}px "Special Elite"`, w * 0.07], ['intervention has to be', `${w * 0.055}px "Special Elite"`, w * 0.07], ['a general strike!', `${w * 0.055}px "Special Elite"`, w * 0.1], ['— THE REBELS', `600 ${w * 0.05}px ${SANS}`, w * 0.06]], { top: h * 0.16 });
+  const leaflet = (g, w, h) => paperText(g, w, h, [['WORKERS - ', `700 ${w * 0.11}px ${SERIF}`, w * 0.12], ['WAKE UP!!', `700 ${w * 0.13}px ${SERIF}`, w * 0.17], ['Our reply to the barbaric', `${w * 0.055}px "Special Elite"`, w * 0.07], ['intervention has to be', `${w * 0.055}px "Special Elite"`, w * 0.07], ['a general strike!', `${w * 0.055}px "Special Elite"`, w * 0.1], ['- THE REBELS', `600 ${w * 0.05}px ${SANS}`, w * 0.06]], { top: h * 0.16 });
   [[0.62, -0.22, 0.3], [0.46, -0.1, -0.25], [0.76, -0.02, 0.1]].forEach(([lx, lz, rot], i) => { const p = textPlane(0.24, 0.32, leaflet, 256, 0.3); p.rotation.set(-Math.PI / 2, 0, rot); p.position.set(lx, T0 + 0.003 + i * 0.002, lz); p.userData.noHull = true; root.add(p); });
   root.add(meshOf([cylY(0.07, 0.14, -0.2, T0 + 0.07, 0.36, 16)], CP.iron), meshOf([cylY(0.072, 0.02, -0.2, T0 + 0.15, 0.36, 16)], CP.red));
   // a chair pushed back from the table
@@ -1079,7 +1080,7 @@ async function initNet() {
       for (const id of [...others.keys()]) if (!ids.has(id)) { scene.remove(others.get(id).grp); others.delete(id); }
     });
     db.ref('tokens').on('value', (snap) => { for (const k of Object.keys(tokenClaims)) delete tokenClaims[k]; Object.assign(tokenClaims, snap.val() || {}); drawTokenBoard(); });
-  } catch (e) { console.warn('Firebase failed', e); toast('Multiplayer offline — exploring solo'); }
+  } catch (e) { console.warn('Firebase failed', e); toast('Multiplayer offline - exploring solo'); }
 }
 function upsertOther(id, p) {
   let o = others.get(id);
@@ -1113,7 +1114,7 @@ function setGameMode(on) {
 }
 function openTokenQuestion(t) {
   const o = tokenObjs[t.id];
-  if (Date.now() < o.lockUntil) { toast(`Study ${ROOMS[t.room].num}'s exhibits — try again in ${Math.ceil((o.lockUntil - Date.now()) / 1000)}s`); return; }
+  if (Date.now() < o.lockUntil) { toast(`Study ${ROOMS[t.room].num}'s exhibits - try again in ${Math.ceil((o.lockUntil - Date.now()) / 1000)}s`); return; }
   openPanel(`<div class="coin-big">20</div><div class="m-top center"><span class="kind">${esc(ROOMS[t.room].num)} token</span></div><h2 class="center">${esc(t.name)}</h2>
     <p class="lead center">Answer correctly to collect it.</p><div class="check"><p>${esc(t.q)}</p><div class="opts">${t.options.map((op, i) => `<button data-i="${i}">${esc(op)}</button>`).join('')}</div><div class="why"></div></div>
     <div class="m-bar"><span class="hint">${closeHint()}</span></div>`, 'narrow');
@@ -1121,7 +1122,7 @@ function openTokenQuestion(t) {
     const ok = +b.dataset.i === t.answer;
     $('#panel').querySelectorAll('.opts button').forEach((x) => (x.disabled = true));
     if (ok) { b.classList.add('right'); $('#panel .why').innerHTML = '<b>Correct!</b> Collecting…'; setTimeout(() => { closePanel(true); claimToken(t); }, 700); }
-    else { b.classList.add('wrong'); o.lockUntil = Date.now() + 10000; $('#panel .why').innerHTML = `<b>Not quite.</b> Look around ${esc(ROOMS[t.room].num)} for the answer — you can try again in 10 seconds.`; }
+    else { b.classList.add('wrong'); o.lockUntil = Date.now() + 10000; $('#panel .why').innerHTML = `<b>Not quite.</b> Look around ${esc(ROOMS[t.room].num)} for the answer - you can try again in 10 seconds.`; }
   });
 }
 async function claimToken(t) {
@@ -1148,19 +1149,20 @@ function roomBanner(rk) {
   const r = ROOMS[rk]; if (!r) return;
   $('#room-chip').innerHTML = `<span>${esc(r.num)}</span>${esc(r.name)}`;
   const b = $('#banner'); b.querySelector('small').textContent = r.num; b.querySelector('h1').textContent = r.name; b.querySelector('em').textContent = r.blurb || '';
-  b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); clearTimeout(bannerTimer); bannerTimer = setTimeout(() => b.classList.remove('show'), 3200);
+  const sw = b.querySelector('.swbat'); sw.hidden = !r.swbat; if (r.swbat) sw.innerHTML = `<b>SWBAT ${r.swbat}</b>${esc(SWBATS[r.swbat - 1])}`;
+  b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); clearTimeout(bannerTimer); bannerTimer = setTimeout(() => b.classList.remove('show'), r.swbat ? 7000 : 3200);
   if (r.hidden && !visited.has(rk)) toast(`Secret discovered: <b>${esc(r.name)}</b>`);
   visited.add(rk); save();
 }
 
 // Popup card: centered, see-through blurred background, media on top of the text
 function openPanel(html, size = '') {
-  modalOpen = true; document.exitPointerLock?.(); speechSynthesis?.cancel();
+  modalOpen = true; document.exitPointerLock?.();
   const p = $('#panel'); p.className = 'panel ' + size; p.innerHTML = html; p.scrollTop = 0;
   $('#modal').classList.add('show');
 }
 function closePanel(relock) {
-  if (!modalOpen) return; modalOpen = false; $('#modal').classList.remove('show'); speechSynthesis?.cancel(); if (audioEl) { audioEl.pause(); audioEl = null; }
+  if (!modalOpen) return; modalOpen = false; $('#modal').classList.remove('show');
   setTimeout(() => { if (!modalOpen) $('#panel').querySelectorAll('iframe,video').forEach((x) => x.remove()); }, 300);
   openEx = null;
   if (relock) lock(() => lookHint(true)); else lookHint(true);
@@ -1185,33 +1187,22 @@ function openExhibit(ex) {
   let extra = '';
   if (ex.tokenBoard) extra = `<div class="tokens">${TOKENS.map((t, i) => { const c = tokenClaims[t.id]; return `<div class="trow ${c ? 'got' : ''}"><b>${i + 1}</b><div><h4>${esc(t.name)}</h4><p>${c ? 'Collected first by <b>' + esc(c.name) + '</b>' : 'Not yet collected'}</p></div></div>`; }).join('')}</div>`;
   if (ex.team) extra = `<ul class="team">${(CFG.team || []).map((m) => `<li>${m.role ? `<span>${esc(m.role)}</span>` : ''}${esc(m.name)}</li>`).join('')}</ul>`;
-  if (ex.bibliography) extra = `<ol class="bib">${BIBLIOGRAPHY.map((b) => `<li>${esc(b)}</li>`).join('')}</ol>${creditsHTML()}`;
-  if (ex.quote) extra += `<blockquote>“${esc(ex.quote.text)}”<cite>— ${esc(ex.quote.who)}</cite></blockquote>`;
+  if (ex.bibliography) extra = `<ul class="bib mla">${BIBLIOGRAPHY.map((b) => `<li>${esc(b).replace(/\*([^*]+)\*/g, '<i>$1</i>')}</li>`).join('')}</ul><h3 class="bib-h">Media</h3><ul class="bib mla">${MEDIA_CREDITS.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>${creditsHTML()}`;
+  if (ex.quote) extra += `<blockquote>“${esc(ex.quote.text)}”<cite>- ${esc(ex.quote.who)}</cite></blockquote>`;
   if (ex.chart) extra += chartHTML(ex.chart);
   if (ex.list) extra += `<div class="listbox"><h4>${esc(ex.list.title)}</h4><ul>${ex.list.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  if (ex.fx) extra += `<div class="effacts"><h4>WWI Effact${ex.fx.length > 1 ? 's' : ''}</h4>${ex.fx.map((n) => `<p><b>#${n}</b>${esc(EFFACTS[n - 1])}</p>`).join('')}</div>`;
   if (ex.effects) extra += `<div class="effects"><div><h4>Intended</h4><ul>${ex.effects.intended.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="un"><h4>Unintended</h4><ul>${ex.effects.unintended.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
   const roomEx = EXHIBITS.filter((e) => e.room === ex.room && !(e.sign && !e.body)), idx = roomEx.indexOf(ex);
   openPanel(`${mediaHTML(ex)}
     <div class="m-top"><span class="kind">${esc(ex.kind || '')}</span>${eqs}<span class="pos">${esc(ROOMS[ex.room].num)}${roomEx.length > 1 ? ` · ${idx + 1} of ${roomEx.length}` : ''}</span></div>
     <h2>${esc(ex.title)}</h2>${ex.date ? `<div class="date">${esc(ex.date)}</div>` : ''}
-    <div class="m-text">${(ex.body || []).map((p) => `<p>${esc(p)}</p>`).join('')}${extra}${ex.source ? `<div class="src"><b>Source</b> ${esc(ex.source)}</div>` : ''}</div>
-    <div class="m-bar">${ex.body ? '<button id="listen"><span>▶</span> Listen</button>' : ''}<span class="hint">${closeHint()}</span></div>`, ex.bibliography ? 'wide' : '');
+    <div class="m-text">${ex.body ? `<ul class="pts">${ex.body.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}${extra}${ex.source ? `<div class="src"><b>Source</b> ${esc(ex.source)}</div>` : ''}</div>
+    <div class="m-bar"><span class="hint">${closeHint()}</span></div>`, ex.bibliography ? 'wide' : '');
   openEx = ex;
   const vid = $('#panel video'); if (vid) { vid.volume = 0.9; vid.onerror = () => { ex._hasVideo = false; vid.closest('.media').outerHTML = mediaHTML(ex); }; }
-  if ($('#listen')) $('#listen').onclick = () => listen(ex);
 }
-let audioEl = null;
-function listen(ex) {
-  const btn = $('#listen'), reset = () => btn && (btn.innerHTML = '<span>▶</span> Listen');
-  if (audioEl) { audioEl.pause(); audioEl = null; reset(); return; }
-  if (speechSynthesis?.speaking) { speechSynthesis.cancel(); reset(); return; }
-  btn.innerHTML = '<span>■</span> Stop';
-  if (ex.audio) { audioEl = new Audio(ex.audio); audioEl.play(); audioEl.onended = () => { audioEl = null; reset(); }; return; }
-  const u = new SpeechSynthesisUtterance(ex.title + '. ' + (ex.body || []).join(' ')); u.rate = 0.98;
-  const v = speechSynthesis.getVoices().find((v) => /en-US/.test(v.lang) && /Google|Natural|Samantha|Daniel/i.test(v.name)); if (v) u.voice = v;
-  u.onend = reset; speechSynthesis.speak(u);
-}
-// Pointer lock can fail (Chrome refuses a re-lock right after Esc, or without a gesture): fall back to the "click to look around" hint — a click never brings up the pause card; only Esc does
+// Pointer lock can fail (Chrome refuses a re-lock right after Esc, or without a gesture): fall back to the "click to look around" hint - a click never brings up the pause card; only Esc does
 let lockFail = null;
 function lock(onFail) { if (TOUCH) return; lockFail = onFail || (() => lookHint(true)); try { const p = renderer.domElement.requestPointerLock(); p?.catch?.(() => lockFail?.()); } catch (e) { lockFail(); } }
 document.addEventListener('pointerlockerror', () => lockFail?.());
@@ -1239,7 +1230,7 @@ function updateSound() {
   if (R === 'speak') { jazz = 0.55; cut = 16000; crackle = 0.1; }
   if (R === 'nook') { jazz = 0.05; cut = 450; }
   if (gameMode) { proj = 0.3; jazz *= 0.6; }
-  const pv = modalOpen && $('#panel video'), duck = (pv && !pv.paused) ? 0.1 : (speechSynthesis?.speaking || audioEl) ? 0.3 : modalOpen ? 0.7 : 1;
+  const pv = modalOpen && $('#panel video'), duck = (pv && !pv.paused) ? 0.1 : modalOpen ? 0.7 : 1;
   const set = (k, v) => SND.tracks[k]?.gain.gain.setTargetAtTime(v * duck, now, 0.35);
   set('jazz', jazz); set('crackle', crackle); set('room', room); set('proj', proj);
   SND.filter?.frequency.setTargetAtTime(cut, now, 0.4);
@@ -1300,7 +1291,7 @@ addEventListener('keydown', (e) => {
   if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
   if (!joined) return;
   if (e.code === 'KeyM' && !e.repeat) toggleSound();
-  // paused: Esc does nothing — only a click unpauses (and re-locks the mouse)
+  // paused: Esc does nothing - only a click unpauses (and re-locks the mouse)
   if (!modalOpen && $('#pause').classList.contains('show') && e.code === 'Escape') { e.preventDefault(); return; }
   // Esc closes a popup and goes straight back to mouse-look (the popup unlocked the mouse itself, so the browser lets us re-lock)
   if (modalOpen) {

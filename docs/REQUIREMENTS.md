@@ -1,28 +1,29 @@
-# Requirements & backlog — The Roaring Society 3D museum
+# Requirements & backlog - The Roaring Society 3D museum
 
 Status as of Oct 7, 2026 (owner feedback items 1–8 built). **Due: about Oct 14, 2026** (7 days from kickoff).
 Everything under "Done" is built and tested (headless Chromium + swiftshader). "To do" is what's left for the owner.
 
 ## Done
 - First-person Three.js museum, WASD/arrows + mouse look (pointer lock), click to open exhibits, Esc or click-outside to close (mouse re-locks).
-- Linear layout: Overview → Room 1 Great Migration → Room 2 Red Scare & Nativism → Room 3 Birth of the ACLU → Room 4 Gitlow v. New York → Room 5 Prohibition → Reference Room.
-  Secret rooms: the Hideout (off Room 2's north wall — a hidden radical print shop with 4 exhibits) and the Speakeasy (through the doorway on Room 5's south wall); both always on the map.
+- Linear layout: Overview → Room 1 Great Migration → Room 2 Birth of the ACLU → Room 3 Red Scare & Nativism → Room 4 Gitlow v. New York → Room 5 Prohibition → Reference Room.
+  Secret rooms: the Hideout (off Room 3's north wall - a hidden radical print shop with 4 exhibits) and the Speakeasy (through the doorway on Room 5's south wall); both always on the map.
 - 11 m ceilings, art deco walls (wainscot, gold rails, chevron frieze), clerestory arched windows, chandeliers, columns, runners, benches.
-- Dark, warm ambience (restored per owner: "dark theme from before, just not pitch black — keep it viewable").
+- Dark, warm ambience (restored per owner: "dark theme from before, just not pitch black - keep it viewable").
 - Lightweight renderer for school Chromebooks: no post-processing, no shadows, pixel ratio ≤ 1, one point light per room + hemisphere + HDRI environment (dimmed). **No graphics-quality setting** (owner's call).
-- Popups: centered card, eases in, media on top of the text, see-through blurred dark background, fades out on click-outside.
+- Popups: centered card, eases in, image + caption on the left on wide screens (on top on narrow ones), text as 5–7 bullet points, see-through blurred dark background, fades out on click-outside.
 - Labeled minimap that follows the player (no map button, no expand). Secret rooms appear on the map once visited.
 - Bean avatars (capsule + eyes + cheeks + 1920s hat + color + name tag). Join screen: title, live 3D bean preview with an edit button (expands color + hat), name box with a grey "Name" placeholder; a controls card ("Got it" or click off) appears after Enter.
 - Firebase (optional): anonymous auth, live presence (other beans move around), token claims with first-finder transaction, security rules.
 - Game mode (G): the scene goes sepia through a shader patch; 5 coins (one per room) appear in orange/gold, unaffected by sepia. Click a coin → that room's question → correct answer collects it, wrong answer locks it for 10 s. Token Board in the Overview room (live).
 - Poppins (sans) + Playfair Display (serif) + Special Elite (typewriter), all self-hosted.
 - Join card no longer gets inner scrollbars or jumps when clicked.
-- **Real media, bundled locally:** 46 public-domain images in `assets/img/` (≤1280 px, ~9 MB), `js/images.js` maps Commons names to local files. 3 public-domain film clips in `assets/video/` (Rev. Solomon Sir Jones films 1924–28, Sacco–Vanzetti funeral 1927, 1923 "Hooch Raid" newsreel); no clean PD Scopes footage exists online, so Room 3 uses photos and the audio loops in `assets/audio/` (sources in `assets/media-manifest.json`). Nothing loads from other sites.
+- **Real media, bundled locally:** 46 public-domain images in `assets/img/` (≤1280 px, ~9 MB), `js/images.js` maps Commons names to local files. 3 public-domain film clips in `assets/video/` (Rev. Solomon Sir Jones films 1924–28, Sacco–Vanzetti funeral 1927, 1923 "Hooch Raid" newsreel); no clean PD Scopes footage exists online, so Room 2 uses photos and the audio loops in `assets/audio/` (sources in `assets/media-manifest.json`). Nothing loads from other sites.
 - **Wall frames = portraits, cartoons, photos/paintings and films only.** Every text-on-parchment frame is gone: law excerpts and court quotes are quote blocks in popups, the census and immigration charts are inside the Arrival and 1924 Act popups, effects/lists are popup boxes. New: Ida B. Wells, Du Bois, anti-Klan cartoon, Hoover, Goldman, the 1921 funnel cartoon, "Close the Gate", Baldwin (1923), Darrow, Scopes, Bryan, Scopes & Rappleyea, the Marcus and Kirby Scopes cartoons, Satterfield's "Bolsheviks of the Garden", Sanford, Brandeis, the 1923 Court, Wheeler, "The Last Lap", "Too Many Holes to Watch", Izzy & Moe, the 1929 bootlegger cartoon.
-- **Overview = signage** (lit navy/gold boards, not framed art). **Bibliography = click the Reference Room card catalog** (also lists every image and film credit).
+- **Overview = signage** (lit navy/gold boards, not framed art). **Bibliography = click the Reference Room card catalog** (the only one; MLA Works Cited, also lists every image and film credit).
+- **SWBATs + Effacts:** rooms follow Team C's five SWBATs in order and each entry banner names its SWBAT; every exhibit popup shows the WWI "Effacts" it illustrates.
 - **One centerpiece per room**, procedural and clickable with a lectern placard: Illinois Central locomotive + tender + migrants' luggage with a Chicago Defender (R1), USAT *Buford* model in a glass case (R2), Scales of Justice on law books with the First Amendment scroll, beam gently balancing (R3), 1919 platen press printing the Left Wing Manifesto, flywheel turning (R4), copper pot still with worm coil, firebox, barrels and jugs (R5). The old soapbox/megaphone props are removed.
 - **Glowing edges on everything clickable:** 9-slice glow ring on frames, signs and the card catalog; inverted-hull outline on centerpieces. Gentle pulse, brighter under the crosshair, hidden in Game mode.
-- **Sound:** PD jazz 78 + crackle + room tone from "Enter the museum"; muffled and louder near Room 5's south doorway, loud in the Speakeasy, ducked while a popup film or Listen is playing, projector clatter in Game mode. **M** (or the ♪ pill / pause card) toggles; the choice is remembered.
+- **Sound:** PD jazz 78 + crackle + room tone from "Enter the museum"; muffled and louder near Room 5's south doorway, loud in the Speakeasy, ducked while a popup film is playing, projector clatter in Game mode. **M** (or the ♪ pill / pause card) toggles; the choice is remembered.
 - **Token questions:** five "Why…?/How…?" questions, 4 options each, correct letters C, A, D, B, C.
 - **Game mode film look:** grain, vertical scratches, flicker, dust specks and heavy vignette in the shader patch (`FTIME`/`FRES` uniforms), plus a CSS frame jitter / gate weave. Coins stay clean.
 - **Keys:** Q and Shift do nothing. Esc closes a popup and re-locks the mouse; Esc pauses; only a click unpauses ("Click off to keep exploring"), never Esc.
@@ -33,15 +34,15 @@ Everything under "Done" is built and tested (headless Chromium + swiftshader). "
 
 ### Ship it (owner)
 - Create the Firebase project (README steps), paste the config into `js/config.js`, then `firebase deploy`. Test multiplayer with 2+ browsers and confirm the token first-finder logic.
-- Fill in team names in `js/config.js`. Optional: record student narration MP3s and set `audio:` on exhibits (the requirement asks for "student narration").
+- Fill in team names in `js/config.js`.
 - Check that it runs smoothly on a school Chromebook (centerpieces + up to one playing wall film per room are the new load).
 
 ## Verified Wikimedia Commons files (public domain)
 Already used: see `js/images.js`. Verified extras:
-- `Ku Klux Klan marching down Pennsylvania Ave., Washington, D.C LCCN2016888117.jpg` (1926, huge — use a thumbnail)
+- `Ku Klux Klan marching down Pennsylvania Ave., Washington, D.C LCCN2016888117.jpg` (1926, huge - use a thumbnail)
 - `Alexander Mitchell Palmer.jpg` (1919) · `Buford-ustransport.jpg` (1915, the "Soviet Ark" ship)
 - `Illus. for article "an alien anti-dumping bill" in The Literary Digest, May 7, 1921, p. 13, reprinting a cartoon by Hallhan for Providence Evening Bulletin, showing funnel bridging Atlantic LCCN2007680185.jpg` (1921 quota cartoon)
 - `Al Capone in 1930.jpg` · `After End of Prohibition New York Times 1933 3.jpg` · `21st Amendment Pg1of1 AC.jpg`
 - `Woman's Christian Temperance Union Cartoon.jpg` · `Wayne Bidwell Wheeler, half-length portrait.png`
 - `CHICAGO DEFENDER.jpg` (1922 clipping) · `Boll weevil.jpg`
-- `Black sharecropper picking cotton, Chatham County, North Carolina, 8a40861.jpg` (1939 — outside the period, use with care)
+- `Black sharecropper picking cotton, Chatham County, North Carolina, 8a40861.jpg` (1939 - outside the period, use with care)

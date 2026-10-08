@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  EDIT ME — settings for The Roaring Society museum
+//  EDIT ME - settings for The Roaring Society museum
 // ─────────────────────────────────────────────────────────────
 window.MUSEUM_CONFIG = {
   // 1) Paste your Firebase web config here (Firebase console → Project settings → Your apps → Web).
