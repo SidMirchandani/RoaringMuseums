@@ -136,10 +136,10 @@ export const EXHIBITS = [
     list: { title: 'Key dates', items: ['1915 - The Ku Klux Klan is refounded at Stone Mountain, Georgia', '1917 - The U.S. enters World War I; the Great Migration accelerates', '1919 - Red Summer race riots; Palmer Raids begin; Schenck v. United States; Volstead Act', '1920 - Prohibition takes effect (Jan. 17); the ACLU is founded (Jan. 19)', '1921 - Tulsa massacre; Emergency Quota Act', '1924 - Immigration Act (Johnson–Reed)', '1925 - Gitlow v. New York (June 8); Scopes trial (July)', '1927 - Sacco and Vanzetti executed', '1933 - The 21st Amendment repeals Prohibition'] } },
 
   { id: 'howto', room: 'lobby', at: [2, 15, 'S'], kind: 'Visitor guide', title: 'How to Explore',
-    sign: { heading: 'Visitor Guide', lines: ['W A S D / arrows - walk', 'Mouse - look around', 'Click - open anything that glows', 'Esc - close', 'M - music on / off', '', 'G - GAME MODE', 'Five gold tokens, one per room.'] },
+    sign: { heading: 'Visitor Guide', lines: ['W A S D / arrows - walk', 'Mouse - look around', 'Click - open anything that glows', '× or click outside - close', 'M - music on / off', '', 'G - GAME MODE', 'Five gold tokens, one per room.'] },
     body: [
       'Everything that glows can be clicked: portraits, cartoons and films on the walls, and each room\'s centerpiece.',
-      'Every exhibit has a short reading, its WWI Effacts and a source. Close it with the × button, Esc, or a click outside.',
+      'Every exhibit has a short reading, its WWI Effacts and a source. Close it with the × button or a click outside.',
       'Each room\'s entry banner names the SWBAT it covers.',
       'Other visitors appear as beans in hats; the minimap labels every room.',
       'Press M to turn the music on or off.',
@@ -863,7 +863,7 @@ export const BIBLIOGRAPHY = [
   '"Crime 1920-1940." *Historic Events for Students: The Great Depression*, edited by Richard C. Hanes and Sharon M. Hanes, vol. 1, Gale, 2002, pp. 123-145. *Gale In Context: World History*, link.gale.com/apps/doc/CX3424800018/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=20a0ca46. Accessed 7 Oct. 2026.',
   'Du Bois, W. E. B. "Returning Soldiers." *The Crisis*, vol. 18, no. 1, May 1919, pp. 13-14.',
   'Emergency Quota Act. Pub. L. 67-5, 42 Stat. 5, 19 May 1921.',
-  'Henretta, James A., et al. *America\'s History*. AP ed., Bedford/St. Martin\'s.',
+  'Henretta, James A., et al. *America\'s History*. 8th ed., Bedford/St. Martin\'s, 2014.',
   'Immigration Act of 1924. Pub. L. 68-139, 43 Stat. 153, 26 May 1924.',
   '"Impact of WW1 on America." *American Historama*, www.american-historama.org/1913-1928-ww1-prohibition-era/impact-ww1-on-america.htm.',
   'National Prohibition Act. Pub. L. 66-66, 41 Stat. 305, 28 Oct. 1919.',

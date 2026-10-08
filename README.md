@@ -27,7 +27,7 @@ interactive, self-guided piece: walk the rooms, click artifacts, find secret roo
 
 Each room's entry banner names the Team C SWBAT it covers. Every exhibit popup also shows the WWI "Effacts" (class handout) it illustrates.
 
-**Controls:** WASD / arrows to move · mouse to look · click anything that glows · Esc (or click outside) to close · **G** Game mode · **M** music on/off · Esc to pause (click to unpause).
+**Controls:** WASD / arrows to move · mouse to look · click anything that glows · × (or click outside) to close a popup · **G** Game mode · **M** music on/off · Esc to pause (click to unpause).
 
 **On a phone or tablet:** landscape only. Left thumb stick to walk, drag to look, tap anything that glows, tap outside a popup to close it; **G** and **♪** buttons on the right.
 

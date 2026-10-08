@@ -266,7 +266,7 @@ body.touch #stage canvas{touch-action:none}
 @media (orientation:portrait){body.touch #rotate{display:grid}}
 @media (max-width:760px){#hint{display:none}#minimap{width:160px;height:160px}.effects{grid-template-columns:1fr}}
 </style>
-<script src="js/config.js?v=1.8"></script>
+<script src="js/config.js?v=1.10"></script>
 <script src="vendor/firebase/firebase-app-compat.js"></script>
 <script src="vendor/firebase/firebase-auth-compat.js"></script>
 <script src="vendor/firebase/firebase-database-compat.js"></script>
@@ -303,7 +303,7 @@ body.touch #stage canvas{touch-action:none}
 
 <div id="controls"><div class="card deco">
   <h2>How to explore</h2>
-  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open anything that glows</td></tr><tr><td><kbd>Esc</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td>Music on / off</td></tr><tr><td><kbd>Esc</kbd></td><td>Pause</td></tr></table>
+  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open anything that glows</td></tr><tr><td><kbd>×</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td>Music on / off</td></tr><tr><td><kbd>Esc</kbd></td><td>Pause</td></tr></table>
   <button class="enter" type="button" id="got-it">Got it</button>
 </div></div>
 
@@ -313,7 +313,7 @@ body.touch #stage canvas{touch-action:none}
   <div id="crosshair"></div>
   <div id="prompt"></div>
   <div id="banner"><small>Room</small><h1>Room</h1><div class="rule"></div><em></em><p class="swbat" hidden></p></div>
-  <div id="hint"><kbd>WASD</kbd>move · <kbd>Click</kbd>open · <kbd>Esc</kbd>close · <kbd>G</kbd>game mode <span id="gm">● ON</span> · <kbd>M</kbd>music · <kbd>Esc</kbd>pause</div>
+  <div id="hint"><kbd>WASD</kbd>move · <kbd>Click</kbd>open · <kbd>×</kbd>close · <kbd>G</kbd>game mode <span id="gm">● ON</span> · <kbd>M</kbd>music · <kbd>Esc</kbd>pause</div>
   <div id="joy"><i></i></div>
   <div id="tbtns"><button type="button" id="t-game" aria-label="Game mode">G</button><button type="button" id="t-snd" aria-label="Music">♪</button></div>
   <div class="mapcard"><canvas id="minimap" width="400" height="400" aria-label="Map"></canvas></div>
@@ -325,11 +325,11 @@ body.touch #stage canvas{touch-action:none}
 
 <div id="pause"><div class="card deco">
   <h2>Paused</h2><div class="go">Click off to keep exploring</div>
-  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open an exhibit</td></tr><tr><td><kbd>Esc</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td><span id="pause-snd" style="cursor:pointer;text-decoration:underline dotted">Music on / off</span></td></tr></table>
+  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open an exhibit</td></tr><tr><td><kbd>×</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td><span id="pause-snd" style="cursor:pointer;text-decoration:underline dotted">Music on / off</span></td></tr></table>
 </div></div>
 
-<div id="modal"><div class="pwrap"><div id="panel" class="panel"></div><button id="pclose" aria-label="Close" title="Close (Esc)">×</button></div></div>
+<div id="modal"><div class="pwrap"><div id="panel" class="panel"></div><button id="pclose" aria-label="Close" title="Close">×</button></div></div>
 
-<script type="module" src="js/main.js?v=1.8"></script>
+<script type="module" src="js/main.js?v=1.10"></script>
 </body>
 </html>

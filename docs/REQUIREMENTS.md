@@ -4,7 +4,7 @@ Status as of Oct 7, 2026 (owner feedback items 1–8 built). **Due: about Oct 14
 Everything under "Done" is built and tested (headless Chromium + swiftshader). "To do" is what's left for the owner.
 
 ## Done
-- First-person Three.js museum, WASD/arrows + mouse look (pointer lock), click to open exhibits, Esc or click-outside to close (mouse re-locks).
+- First-person Three.js museum, WASD/arrows + mouse look (pointer lock), click to open exhibits, × or click-outside to close (mouse re-locks); Esc never closes a popup.
 - Linear layout: Overview → Room 1 Great Migration → Room 2 Red Scare & Nativism → Room 3 Birth of the ACLU → Room 4 Gitlow v. New York → Room 5 Prohibition → Reference Room.
   Secret rooms: the Hideout (off Room 2's north wall - a hidden radical print shop with 4 exhibits) and the Speakeasy (through the doorway on Room 5's south wall); both always on the map.
 - 11 m ceilings, art deco walls (wainscot, gold rails, chevron frieze), clerestory arched windows, chandeliers, columns, runners, benches.
@@ -26,7 +26,7 @@ Everything under "Done" is built and tested (headless Chromium + swiftshader). "
 - **Sound:** PD jazz 78 + crackle + room tone from "Enter the museum"; muffled and louder near Room 5's south doorway, loud in the Speakeasy, ducked while a popup film is playing, projector clatter in Game mode. **M** (or the ♪ pill / pause card) toggles; the choice is remembered.
 - **Token questions:** five "Why…?/How…?" questions, 4 options each, correct letters C, A, D, B, C.
 - **Game mode film look:** grain, vertical scratches, flicker, dust specks and heavy vignette in the shader patch (`FTIME`/`FRES` uniforms), plus a CSS frame jitter / gate weave. Coins stay clean.
-- **Keys:** Q and Shift do nothing. Esc closes a popup and re-locks the mouse; Esc pauses; only a click unpauses ("Click off to keep exploring"), never Esc.
+- **Keys:** Q and Shift do nothing. Esc never closes a popup (× or click outside does, and re-locks the mouse); Esc pauses; only a click unpauses ("Click off to keep exploring"), never Esc.
 - **Dimmer, muted ambience** (lower exposure and lights, desaturated walls/ceiling/windows/benches); glow borders unchanged. Popups have no Prev/Next. Permanent bottom credit line with the team names (also on the Team C sign, names in js/config.js).
 - **Phone-friendly, landscape only:** rotate screen in portrait, fullscreen + landscape lock on Enter (Android), thumb stick + drag-to-look + tap-to-open, G / ♪ buttons, compact join card, HUD and side-by-side popups on short screens. Join title no longer overflows the card.
 

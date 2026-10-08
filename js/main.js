@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js?v=1.8';
-import { IMAGES } from './images.js?v=1.8';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js?v=1.10';
+import { IMAGES } from './images.js?v=1.10';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -14,7 +14,7 @@ function enableTouch() {
   $('#controls table').innerHTML = '<tr><td>Left thumb stick</td><td>Walk</td></tr><tr><td>Drag the screen</td><td>Look around</td></tr><tr><td>Tap</td><td>Open anything that glows</td></tr><tr><td>Tap outside</td><td>Close it</td></tr><tr><td><kbd>G</kbd> button</td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>♪</kbd> button</td><td>Music on / off</td></tr>';
 }
 addEventListener('touchstart', enableTouch, { once: true, passive: true });
-const closeHint = () => TOUCH ? 'Tap outside to close' : 'Esc · or click outside';
+const closeHint = () => TOUCH ? 'Tap outside to close' : '× · or click outside';
 const $ = (s) => document.querySelector(s);
 const SANS = '"Poppins", system-ui, sans-serif';
 const SERIF = '"Playfair Display", Georgia, serif';
@@ -1293,9 +1293,9 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyM' && !e.repeat) toggleSound();
   // paused: Esc does nothing - only a click unpauses (and re-locks the mouse)
   if (!modalOpen && $('#pause').classList.contains('show') && e.code === 'Escape') { e.preventDefault(); return; }
-  // Esc closes a popup and goes straight back to mouse-look (the popup unlocked the mouse itself, so the browser lets us re-lock)
+  // Esc never closes a popup (only × or a click outside does), and never pauses while one is open
   if (modalOpen) {
-    if (e.code === 'Escape') { e.preventDefault(); closePanel(true); }
+    if (e.code === 'Escape') e.preventDefault();
     return;
   }
   keys[e.code] = true;
