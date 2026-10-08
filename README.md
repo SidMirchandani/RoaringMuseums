@@ -4,8 +4,8 @@ A first-person, multiplayer 3D museum of 1920s American society, built for the U
 Team C's topic is **The Roaring Society** (Savvas 12.6 / AP Henretta ch. 21): the Great Migration and racial violence, the Red Scare and
 immigration restriction, the birth of the ACLU, *Gitlow v. New York*, and the intended and unintended effects of Prohibition.
 
-The team's **main teaching content lives in a Canva presentation** (embedded on a kiosk in the Overview room). This museum is the
-interactive, self-guided experience around it: walk the rooms, click artifacts, find secret rooms, and play Game mode.
+This museum is one part of Team C's presentation — the
+interactive, self-guided piece: walk the rooms, click artifacts, find secret rooms, and play Game mode.
 
 > **Picking this up in Claude Code?** Read `CLAUDE.md`, then `docs/REQUIREMENTS.md` (the prioritized to-do list), then `docs/ASSIGNMENT.md`.
 
@@ -15,21 +15,21 @@ interactive, self-guided experience around it: walk the rooms, click artifacts, 
 
 | Area | What visitors see |
 |---|---|
-| **Overview** (start) | Signage boards (welcome, timeline, visitor guide, essential questions, team credits), a live Token Board, and the Canva kiosk |
+| **Overview** (start) | Signage boards (welcome, timeline, visitor guide, essential questions, team credits), a live Token Board, and a gramophone (click to play / stop the music) |
 | **Room 1 — The Great Migration** | Centerpiece: Illinois Central locomotive. Push/pull, Ida B. Wells, Du Bois, census chart, Red Summer, Tulsa, the Klan (photo + cartoon), Rev. Solomon Sir Jones film |
 | **Room 2 — The Red Scare & Nativism** | Centerpiece: the USAT *Buford* ("Soviet Ark") in a glass case. Strikes, Palmer, Hoover, Goldman, Sacco & Vanzetti (+ 1927 funeral film), quota cartoons, immigration chart |
 | **Room 3 — Birth of the ACLU** | Centerpiece: Scales of Justice on law books with the Bill of Rights. Baldwin, Eastman, Darrow, Scopes, Bryan, Scopes & Rappleyea, two Scopes cartoons |
 | **Room 4 — Gitlow v. New York** | Centerpiece: 1919 platen press printing the Left Wing Manifesto. Gitlow, Schenck, Red Scare cartoon, Sanford, Holmes, Brandeis, the 1923 Court |
 | **Room 5 — Prohibition** | Centerpiece: copper moonshine still. Dry crusade, Wheeler, Volstead, raid film, speakeasy painting, Capone, cartoons, intended vs. unintended effects, repeal |
-| **Reference Room** (end) | Click the bookshelf for the full bibliography + image/film credits |
-| **Secret: The Hideout** | Off Room 2's north wall |
-| **Secret: The Speakeasy** | Click the bookcase on Room 5's south wall |
+| **Reference Room** (end) | Click the card catalog for the full bibliography + image/film credits |
+| **Secret: The Hideout** | Off Room 2's north wall: a hidden radical print shop (mimeograph, raid front page, Goldman & Berkman pamphlet, Ellis Island photo) |
+| **Secret: The Speakeasy** | Through the doorway on Room 5's south wall |
 
-**Controls:** WASD / arrows to move · mouse to look · click anything that glows · Q / Esc / Shift (or click outside) to close · **G** Game mode · **M** music on/off · Esc to pause (Q / Shift / Esc to unpause).
+**Controls:** WASD / arrows to move · mouse to look · click anything that glows · Esc (or click outside) to close · **G** Game mode · **M** music on/off · Esc to pause (click to unpause).
 
 **On a phone or tablet:** landscape only. Left thumb stick to walk, drag to look, tap anything that glows, tap outside a popup to close it; **G** and **♪** buttons on the right.
 
-**Sound:** a public-domain 1920s jazz 78 plays quietly with record crackle and room tone (starts on "Enter the museum"). It's muffled behind Room 5's bookcase and loud in the Speakeasy; Game mode adds projector clatter.
+**Sound:** a public-domain 1920s jazz 78 plays quietly with record crackle and room tone (starts on "Enter the museum"). It's muffled near Room 5's south doorway and loud in the Speakeasy; Game mode adds projector clatter.
 
 **Game mode:** the museum turns into an old film (sepia, grain, scratches, flicker, frame jitter, heavy vignette) and five gold tokens appear, one per room.
 Click one, answer that room's "why/how" question (4 choices), and it's yours. Firebase records the **first** person to collect each token (prizes are awarded later). A wrong answer locks the token for 10 s.
@@ -47,7 +47,7 @@ ES modules need a web server (double-clicking `index.html` won't work):
 
 ```bash
 cd roaring-society
-python -m http.server 8000        # Windows: python, macOS/Linux: python3
+python serve.py                   # no-cache server on :8000 (Windows: python, macOS/Linux: python3)
 # open http://localhost:8000
 ```
 
@@ -76,7 +76,7 @@ Debug helpers in the browser console: `__museum.at(x, z, yaw, pitch)`, `__museum
 
 ```
 index.html              page shell, HUD, join screen, popup card, all CSS
-js/config.js            ← EDIT: Firebase config, Canva link, team names, optional allowed-names list
+js/config.js            ← EDIT: Firebase config, team names, optional allowed-names list
 js/content.js           ← EDIT: rooms, doors, exhibits (text, sources, wall positions), tokens + questions, bibliography
 js/images.js            Commons file name → local copy in assets/img/ (all media is bundled; nothing loads from other sites)
 js/main.js              engine: world building, materials, exhibits, avatars, Firebase, popups, minimap, game mode
@@ -117,5 +117,5 @@ no quiz questions on exhibits (questions live on Game-mode tokens) · bean avata
 
 ## Credits & licenses
 Archival images: Wikimedia Commons (public domain; Library of Congress, National Archives, Smithsonian, National Portrait Gallery, 1918–1929 newspapers). Films and music: public domain (see assets/media-manifest.json). Floor textures: three.js examples (MIT).
-HDRI: Poly Haven "lobby" (CC0) via pmndrs/assets. Fonts: Poppins, Playfair Display, Special Elite (SIL OFL). Three.js (MIT). Firebase SDK (Apache-2.0).
+HDRI: Poly Haven "lobby" (CC0) via pmndrs/assets. Wall textures: Poly Haven "Floral Jacquard" (damask wallpaper) and "White Stucco" (CC0). Fonts: Poppins, Playfair Display, Special Elite (SIL OFL). Three.js (MIT). Firebase SDK (Apache-2.0).
 Built by Team C with help from Claude.

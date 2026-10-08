@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "museum", "runtimeExecutable": "C:/Users/Siddharth/AppData/Local/Programs/Python/Python312/python.exe", "runtimeArgs": ["-m", "http.server", "8000"], "port": 8000 }
+    { "name": "museum", "runtimeExecutable": "C:/Users/Siddharth/AppData/Local/Programs/Python/Python312/python.exe", "runtimeArgs": ["serve.py", "8000"], "port": 8000 }
   ]
 }

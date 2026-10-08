@@ -1,6 +1,9 @@
 // Public-domain images from Wikimedia Commons, bundled locally (Commons file name → local copy, max 1280px).
 // Add one: download the file into assets/img/ and add a line here. The Commons name is kept for citations.
 export const IMAGES = {
+ "The Evening World November 8 1919.jpg": "assets/img/the-evening-world-november-8-1919.jpg",
+ "Radicals awaiting deportation.jpg": "assets/img/radicals-awaiting-deportation.jpg",
+ "Alexander Berkman and Emma Goldman - Deportation, Its Meaning and Menance - 1919.djvu": "assets/img/berkman-goldman-deportation-its-meaning-and-menace-1919.jpg",
  "Boll weevil.jpg": "assets/img/boll-weevil.jpg",
  "Chicago Defender 1926 Cartoon Harding Coolidge African Americans want Civil Rights.jpg": "assets/img/chicago-defender-1926-cartoon-harding-coolidge-african-ameri.jpg",
  "Great migration.jpg": "assets/img/great-migration.jpg",

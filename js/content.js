@@ -12,8 +12,8 @@
 //   list: {title, items[]}   → bulleted box inside the popup
 //   effects:{intended[], unintended[]} → two-column box inside the popup
 //   quote:{text, who}        → quote block inside the popup (law excerpts, court opinions)
-//   centerpiece: 'train' | 'ark' | 'scales' | 'press' | 'still' → the 3D object in the middle of the room
-//   body: paragraphs (keep short — the deep teaching is in the Canva deck)
+//   centerpiece: 'train' | 'ark' | 'scales' | 'press' | 'still' | 'mimeo' → the 3D object in the middle of the room
+//   body: paragraphs (keep short)
 //   source: citation string (also collected in the Reference Room)
 //   audio: optional "assets/audio/xyz.mp3" — your recorded narration.
 //          If missing, the Listen button uses the browser's voice.
@@ -42,12 +42,11 @@ export const DOORS = [
   { tiles: [[54, 11], [55, 11]], signs: [[53, 11, 'E', 'Room 5 · Prohibition →'], [56, 11, 'W', '← Room 4']] },
   { tiles: [[65, 11], [66, 11]], signs: [[64, 11, 'E', 'Reference Room →'], [67, 11, 'W', '← Room 5']] },
   { tiles: [[27, 6], [27, 5]], signs: [] },
-  { tiles: [[60, 17]], signs: [] },
+  { tiles: [[60, 16], [60, 17]], signs: [] },
 ];
 
-// furniture tiles that block movement (bookshelves in References, bar in the Speakeasy)
-export const SOLIDS = [[73, 8], [73, 9], [73, 10], [73, 11], [73, 12], [73, 13], [73, 14], [58, 21], [59, 21], [60, 21], [61, 21], [62, 21]];
-export const SECRET = [60, 16]; // bookcase door: Room 5 → Speakeasy
+// furniture tiles that block movement (card catalog in References, bar in the Speakeasy)
+export const SOLIDS = [[73, 11], [58, 21], [59, 21], [60, 21], [61, 21], [62, 21]];
 
 // GAME MODE tokens — one per room. Visible only in Game mode (press G).
 // Click a token, answer its room's question correctly, and it's yours. Firebase records the FIRST finder.
@@ -82,7 +81,7 @@ export const EXHIBITS = [
     sign: { heading: 'The Roaring Society', sub: '1915 – 1933', lines: ['Jazz, cars and stock tips —', 'and also fear, violence, and a fight', 'over who counts as American.', '', 'Five rooms, in order. Begin through the east door →'] },
     body: ['The 1920s roared — but not for everyone. After World War I, Americans argued fiercely over who belonged, what could be said, and what could be sold. This museum follows that fight through five rooms.',
       'Walk straight through: Overview → Room 1 Great Migration → Room 2 Red Scare → Room 3 ACLU → Room 4 Gitlow v. New York → Room 5 Prohibition → Reference Room, where every source we used is listed.',
-      'Start with our presentation on the kiosk in the middle of this room. It is the main lesson; the rooms let you explore the evidence.'] },
+      'Click anything that glows to read the evidence. The gramophone in the middle of this room plays (or stops) the music.'] },
 
   { id: 'timeline', room: 'lobby', at: [2, 7, 'N'], kind: 'Timeline', title: 'A Decade of Fear and Reform',
     sign: { heading: 'Timeline', lines: ['1915  Klan refounded', '1917  U.S. enters World War I', '1919  Red Summer · Palmer Raids', '         Schenck · Volstead Act', '1920  Prohibition · ACLU founded', '1921  Tulsa · Emergency Quota Act', '1924  Immigration Act', '1925  Gitlow · Scopes trial', '1927  Sacco & Vanzetti executed', '1933  21st Amendment'] },
@@ -109,7 +108,7 @@ export const EXHIBITS = [
 
   { id: 'tokens', room: 'lobby', at: [1, 11, 'W'], kind: 'Live', title: 'Token Board', tokenBoard: true,
     body: ['Press G for Game mode and five gold tokens appear — one in each room. Click one and answer that room\'s question to collect it. The first visitor to collect each token is recorded here, live, for everyone to see.',
-      'Clues: some doors in the 1920s looked like furniture, and radicals hid their pamphlets out of sight.'] },
+      'Clues: two secret back rooms sit just off the main hall — one off Room 2, one off Room 5. Both are on the map.'] },
 
   // ───────────── ROOM 1 · GREAT MIGRATION ─────────────
   { id: 'train', room: 'w1', centerpiece: 'train', kind: 'Object', eq: ['A2'], title: 'The Chicago Train', date: '1916–1930',
@@ -278,6 +277,35 @@ export const EXHIBITS = [
       'Cartoons like this linked immigrants with radicals and violence, even though almost all immigrants were neither. Radical groups really did print newspapers and pamphlets in secret — possessing "subversive literature" could get an immigrant arrested and deported.',
       'Rumor has it there is a hideout somewhere off this very room. Look along the north wall.'],
     source: 'Chicago Tribune, 1919; Wikimedia Commons (public domain).' },
+
+  // ───────────── SECRET · THE HIDEOUT (off Room 2's north wall): a radical print shop ─────────────
+  { id: 'mimeo', room: 'nook', centerpiece: 'mimeo', kind: 'Object', eq: ['A1'], title: 'The Hidden Press', date: '1918–1920',
+    body: ['Radicals could not buy newspaper ads, so they made their own. A stencil copier like this mimeograph could turn out thousands of leaflets in a back room, cheaply and quietly.',
+      'In August 1918, Jacob Abrams and four other Russian-born immigrants threw leaflets from a New York loft window, protesting U.S. troops in Russia. One read "Workers — Wake Up!!" They were sentenced to as much as 20 years in prison under the Sedition Act.',
+      'The Supreme Court upheld their convictions in Abrams v. United States (1919). Justice Holmes dissented — and his idea that truth should win in open debate became the heart of the ACLU\'s fight, and of the Gitlow case.'],
+    quote: { text: 'The best test of truth is the power of the thought to get itself accepted in the competition of the market.', who: 'Justice Oliver Wendell Holmes, dissenting in Abrams v. United States (1919)' },
+    source: 'Abrams v. United States, 250 U.S. 616 (1919) (Holmes, J., dissenting).' },
+
+  { id: 'raids', room: 'nook', at: [27, 2, 'N'], kind: 'Primary source · newspaper', eq: ['A1', 'A2'], title: '"Deportation for All Radicals"', date: 'November 8, 1919',
+    img: 'The Evening World November 8 1919.jpg',
+    caption: 'The Evening World (New York), November 8, 1919.',
+    body: ['On the night of November 7, 1919 — the second anniversary of the Russian Revolution — federal agents raided the Union of Russian Workers in a dozen cities. This was the next day\'s front page.',
+      'Agents carted away piles of pamphlets and newspapers as "evidence." In January 1920 a second, larger wave of raids arrested thousands more. Owning the wrong literature, or belonging to the wrong group, was often the only charge.'],
+    source: 'The Evening World, 8 Nov. 1919; Wikimedia Commons (public domain).' },
+
+  { id: 'manifesto', room: 'nook', at: [26, 2, 'W'], kind: 'Primary source · pamphlet', eq: ['A1'], title: '"Deportation: Its Meaning and Menace"', date: 'December 1919',
+    img: 'Alexander Berkman and Emma Goldman - Deportation, Its Meaning and Menance - 1919.djvu',
+    caption: 'Pamphlet by Alexander Berkman and Emma Goldman, Ellis Island, December 1919.',
+    body: ['Anarchists Emma Goldman and Alexander Berkman wrote this "last message to the people of America" while they were held at Ellis Island. Days later they were deported to Russia on the Buford — the "Soviet Ark" in Room 2.',
+      'They argued that deporting people for their ideas threatened every American\'s freedom of speech. Pamphlets like this one were exactly what agents seized in the raids.'],
+    source: 'Berkman, Alexander, and Emma Goldman. Deportation: Its Meaning and Menace, 1919; Wikimedia Commons (public domain).' },
+
+  { id: 'ellis', room: 'nook', at: [28, 2, 'E'], kind: 'Photograph', eq: ['A1', 'A2'], title: 'Waiting at Ellis Island', date: 'January 3, 1920',
+    img: 'Radicals awaiting deportation.jpg',
+    caption: 'People arrested in the January 1920 raids wait at Ellis Island for deportation hearings.',
+    body: ['This photo was taken the day after the raids of January 2, 1920. The people on these benches were held at Ellis Island — where many of them had first entered America — until officials decided whether to deport them.',
+      'Far fewer were deported than arrested. Assistant Secretary of Labor Louis Post reviewed the cases and cancelled most of the deportation orders, finding that many arrests had no legal basis. About 550 people were deported.'],
+    source: 'Photograph, 3 Jan. 1920; Wikimedia Commons (public domain).' },
 
   // ───────────── ROOM 3 · ACLU ─────────────
   { id: 'scales', room: 'w3', centerpiece: 'scales', kind: 'Object', eq: ['A1', 'A2'], title: 'The Scales of Justice', date: '1920',
@@ -466,7 +494,7 @@ export const EXHIBITS = [
     caption: 'Speakeasy by Guy Pène du Bois, 1925.',
     body: ['Illegal bars called speakeasies — because you had to speak softly, or give a password, to get in — spread everywhere. New York City alone had an estimated 30,000 or more.',
       'Speakeasies changed social life. Unlike the old men-only saloons, they welcomed women, and they became stages for jazz.',
-      'Many hid behind ordinary fronts: a store, a garage… even a bookcase. Look closely at the walls of this room.'],
+      'Many hid behind ordinary fronts: a store, a garage, a basement. There is one just off this room — look for a doorway on the south wall.'],
     source: 'Glencoe American Issues 21.7; Guy Pène du Bois via Wikimedia Commons (public domain).' },
 
   { id: 'capone', room: 'w5', at: [57, 15, 'S'], kind: 'Photograph', eq: ['A1'], title: 'Al Capone and Organized Crime', date: '1925–1931',
@@ -511,7 +539,7 @@ export const EXHIBITS = [
 
   // ───────────── REFERENCE ROOM ─────────────
   { id: 'works', room: 'ref', at: [70, 7, 'N'], kind: 'Bibliography', title: 'Works Cited', bibliography: true,
-    sign: { heading: 'Works Cited', lines: ['Every book, article, court case', 'and archive we used is on the', 'shelves to your right.', '', 'Click the bookshelf to open', 'the full bibliography.'] } },
+    sign: { heading: 'Works Cited', lines: ['Every book, article, court case', 'and archive we used is filed in', 'the card catalog to your right.', '', 'Click the card catalog to open', 'the full bibliography.'] } },
 ];
 
 export const BIBLIOGRAPHY = [
@@ -526,6 +554,8 @@ export const BIBLIOGRAPHY = [
   'Du Bois, W.E.B. "Returning Soldiers." The Crisis, vol. 18, May 1919.',
   'Gitlow v. New York, 268 U.S. 652 (1925).',
   'Schenck v. United States, 249 U.S. 47 (1919).',
+  'Abrams v. United States, 250 U.S. 616 (1919).',
+  'Berkman, Alexander, and Emma Goldman. Deportation: Its Meaning and Menace. Ellis Island, New York, 1919.',
   'Whitney v. California, 274 U.S. 357 (1927).',
   'Brandenburg v. Ohio, 395 U.S. 444 (1969).',
   'Emergency Quota Act of 1921; Immigration Act of 1924; National Prohibition (Volstead) Act of 1919; Tennessee Butler Act of 1925; U.S. Constitution, Amendments XIV, XVIII, XXI.',
@@ -534,5 +564,5 @@ export const BIBLIOGRAPHY = [
   'Annual Reports of the Commissioner General of Immigration, 1921–1926.',
   'Images: Library of Congress, National Archives, Smithsonian Institution, National Portrait Gallery and newspapers of 1918–1929 (all public domain), via Wikimedia Commons. Full list below.',
   'Films and music: public-domain newsreels and 78 rpm records (published 1930 or earlier / recorded 1925 or earlier) via the Internet Archive and Library of Congress.',
-  '3D textures: three.js example textures (MIT); lighting environment from Poly Haven (CC0) via pmndrs/assets.',
+  '3D textures: three.js example textures (MIT); damask wallpaper ("Floral Jacquard") and stucco from Poly Haven (CC0); lighting environment from Poly Haven (CC0) via pmndrs/assets.',
 ];

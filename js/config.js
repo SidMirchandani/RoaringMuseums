@@ -12,10 +12,7 @@ window.MUSEUM_CONFIG = {
     appId: '',
   },
 
-  // 2) Link to your Canva presentation (opened from the kiosk in the lobby).
-  canvaUrl: '',
-
-  // 3) Team C names for the credits wall.
+  // 2) Team C names for the credits wall.
   //    Add a role (Captain, Tech Geek, Researcher, Secretary) to each person if you want it shown.
   team: [
     { role: '', name: 'Manroop Khabra' },

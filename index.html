@@ -101,9 +101,8 @@ kbd{display:inline-block;border:1px solid rgba(212,173,85,.55);border-radius:4px
 #prompt{position:absolute;left:50%;top:calc(50% + 32px);transform:translate(-50%,6px);opacity:0;transition:all .15s;padding:6px 14px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.5);border-radius:8px;font-size:14px;white-space:nowrap;max-width:80vw;overflow:hidden;text-overflow:ellipsis}
 #prompt.show{opacity:1;transform:translate(-50%,0)}
 #prompt b{color:var(--gold2);letter-spacing:2px;font-size:11px;text-transform:uppercase;margin-right:8px;font-weight:600}
-.mapcard{position:absolute;right:16px;bottom:30px;padding:8px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.5);border-radius:12px}
-.mapcard .t{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;font-weight:600;padding:0 4px 6px}
-#minimap{display:block;width:300px;height:170px;border-radius:8px;background:rgba(0,0,0,.25)}
+.mapcard{position:absolute;right:18px;bottom:34px;border-radius:50%;box-shadow:0 6px 24px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4)}
+#minimap{display:block;width:210px;height:210px;border-radius:50%}
 #hint{position:absolute;left:16px;bottom:30px;font-size:12px;color:rgba(246,236,210,.8);line-height:1.9;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 #banner{position:absolute;left:50%;top:14%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .8s,transform .8s;pointer-events:none;padding:18px 48px;border-radius:16px;background:rgba(14,16,24,.5);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.45)}
 #banner.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
@@ -221,7 +220,7 @@ code{font-family:monospace;color:var(--gold2)}
   #custom.open{margin:2px 0 4px}#name{margin-top:4px;padding:7px 12px;font-size:15px}#name-err{min-height:10px;font-size:11px}.enter{margin-top:4px;padding:10px}#join-online{margin-top:6px;font-size:11px}
   #controls .card{padding:14px 22px 12px}#controls h2{font-size:22px;margin-bottom:4px}#controls table{font-size:12.5px;border-spacing:10px 3px}#controls .enter{margin-top:8px}
   .chip{top:8px;left:8px;padding:5px 10px;font-size:12px}.pills{top:8px;right:8px;gap:5px}.pill{padding:5px 9px;font-size:11px}
-  body #minimap{width:170px;height:96px}body .mapcard{right:8px;bottom:22px;padding:4px}.mapcard .t{display:none}
+  body #minimap{width:118px;height:118px}body .mapcard{right:8px;bottom:22px}
   #banner{padding:10px 28px;top:16%}#banner h1{font-size:30px}#banner em{font-size:15px}
   .panel{max-height:calc(100vh - 44px);width:min(860px,calc(100vw - 110px));padding:14px 18px 10px}.m-text p{font-size:14px;line-height:1.55}.panel h2{font-size:24px}
   .panel:has(> .media){display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:18px;align-items:start}
@@ -244,7 +243,7 @@ body.touch #stage canvas{touch-action:none}
 #rotate h2{font-family:"Playfair Display";font-size:26px;margin-bottom:6px}#rotate p{color:var(--muted);font-size:14px}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait){body.touch #rotate{display:grid}}
-@media (max-width:760px){#hint{display:none}#minimap{width:220px;height:130px}.effects{grid-template-columns:1fr}}
+@media (max-width:760px){#hint{display:none}#minimap{width:160px;height:160px}.effects{grid-template-columns:1fr}}
 </style>
 <script src="js/config.js"></script>
 <script src="vendor/firebase/firebase-app-compat.js"></script>
@@ -283,7 +282,7 @@ body.touch #stage canvas{touch-action:none}
 
 <div id="controls"><div class="card deco">
   <h2>How to explore</h2>
-  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open anything that glows</td></tr><tr><td><kbd>Q</kbd> <kbd>Esc</kbd> <kbd>Shift</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode — find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td>Music on / off</td></tr><tr><td><kbd>Esc</kbd></td><td>Pause</td></tr></table>
+  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open anything that glows</td></tr><tr><td><kbd>Esc</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode — find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td>Music on / off</td></tr><tr><td><kbd>Esc</kbd></td><td>Pause</td></tr></table>
   <button class="enter" type="button" id="got-it">Got it</button>
 </div></div>
 
@@ -293,10 +292,10 @@ body.touch #stage canvas{touch-action:none}
   <div id="crosshair"></div>
   <div id="prompt"></div>
   <div id="banner"><small>Room</small><h1>Room</h1><div class="rule"></div><em></em></div>
-  <div id="hint"><kbd>WASD</kbd>move · <kbd>Click</kbd>open · <kbd>Q</kbd>close · <kbd>G</kbd>game mode <span id="gm">● ON</span> · <kbd>M</kbd>music · <kbd>Esc</kbd>pause</div>
+  <div id="hint"><kbd>WASD</kbd>move · <kbd>Click</kbd>open · <kbd>Esc</kbd>close · <kbd>G</kbd>game mode <span id="gm">● ON</span> · <kbd>M</kbd>music · <kbd>Esc</kbd>pause</div>
   <div id="joy"><i></i></div>
   <div id="tbtns"><button type="button" id="t-game" aria-label="Game mode">G</button><button type="button" id="t-snd" aria-label="Music">♪</button></div>
-  <div class="mapcard"><div class="t"><span>Museum map</span><span>N ↑</span></div><canvas id="minimap" width="600" height="340"></canvas></div>
+  <div class="mapcard"><canvas id="minimap" width="400" height="400" aria-label="Map"></canvas></div>
 </div>
 <div id="rotate"><div><svg viewBox="0 0 24 24" fill="none" stroke="#d4ad55" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><h2>Turn your phone sideways</h2><p>The Roaring Society works in landscape.</p></div></div>
 <div id="lookhint"><b>Drag</b>to look around · click to lock the mouse · W A S D walks</div>
@@ -304,8 +303,8 @@ body.touch #stage canvas{touch-action:none}
 <div id="tokencard" class="deco"><div class="coin">20</div><small>TOKEN COLLECTED</small><h2>Token</h2><p></p></div>
 
 <div id="pause"><div class="card deco">
-  <h2>Paused</h2><div class="go">Click, or press Q · Shift · Esc, to keep exploring</div>
-  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open an exhibit</td></tr><tr><td><kbd>Q</kbd> <kbd>Esc</kbd> <kbd>Shift</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode — find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td><span id="pause-snd" style="cursor:pointer;text-decoration:underline dotted">Music on / off</span></td></tr></table>
+  <h2>Paused</h2><div class="go">Click off to keep exploring</div>
+  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open an exhibit</td></tr><tr><td><kbd>Esc</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode — find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td><span id="pause-snd" style="cursor:pointer;text-decoration:underline dotted">Music on / off</span></td></tr></table>
 </div></div>
 
 <div id="modal"><div id="panel" class="panel"></div></div>

@@ -4,9 +4,9 @@ Status as of Oct 7, 2026 (owner feedback items 1–8 built). **Due: about Oct 14
 Everything under "Done" is built and tested (headless Chromium + swiftshader). "To do" is what's left for the owner.
 
 ## Done
-- First-person Three.js museum, WASD/arrows + mouse look (pointer lock), click to open exhibits, Q/Esc/Shift or click-outside to close.
+- First-person Three.js museum, WASD/arrows + mouse look (pointer lock), click to open exhibits, Esc or click-outside to close (mouse re-locks).
 - Linear layout: Overview → Room 1 Great Migration → Room 2 Red Scare & Nativism → Room 3 Birth of the ACLU → Room 4 Gitlow v. New York → Room 5 Prohibition → Reference Room.
-  Secret rooms: the Hideout (off Room 2's north wall) and the Speakeasy (click the bookcase on Room 5's south wall).
+  Secret rooms: the Hideout (off Room 2's north wall — a hidden radical print shop with 4 exhibits) and the Speakeasy (through the doorway on Room 5's south wall); both always on the map.
 - 11 m ceilings, art deco walls (wainscot, gold rails, chevron frieze), clerestory arched windows, chandeliers, columns, runners, benches.
 - Dark, warm ambience (restored per owner: "dark theme from before, just not pitch black — keep it viewable").
 - Lightweight renderer for school Chromebooks: no post-processing, no shadows, pixel ratio ≤ 1, one point light per room + hemisphere + HDRI environment (dimmed). **No graphics-quality setting** (owner's call).
@@ -19,13 +19,13 @@ Everything under "Done" is built and tested (headless Chromium + swiftshader). "
 - Join card no longer gets inner scrollbars or jumps when clicked.
 - **Real media, bundled locally:** 46 public-domain images in `assets/img/` (≤1280 px, ~9 MB), `js/images.js` maps Commons names to local files. 3 public-domain film clips in `assets/video/` (Rev. Solomon Sir Jones films 1924–28, Sacco–Vanzetti funeral 1927, 1923 "Hooch Raid" newsreel); no clean PD Scopes footage exists online, so Room 3 uses photos and the audio loops in `assets/audio/` (sources in `assets/media-manifest.json`). Nothing loads from other sites.
 - **Wall frames = portraits, cartoons, photos/paintings and films only.** Every text-on-parchment frame is gone: law excerpts and court quotes are quote blocks in popups, the census and immigration charts are inside the Arrival and 1924 Act popups, effects/lists are popup boxes. New: Ida B. Wells, Du Bois, anti-Klan cartoon, Hoover, Goldman, the 1921 funnel cartoon, "Close the Gate", Baldwin (1923), Darrow, Scopes, Bryan, Scopes & Rappleyea, the Marcus and Kirby Scopes cartoons, Satterfield's "Bolsheviks of the Garden", Sanford, Brandeis, the 1923 Court, Wheeler, "The Last Lap", "Too Many Holes to Watch", Izzy & Moe, the 1929 bootlegger cartoon.
-- **Overview = signage** (lit navy/gold boards, not framed art). **Bibliography = click the Reference Room bookshelf** (also lists every image and film credit).
+- **Overview = signage** (lit navy/gold boards, not framed art). **Bibliography = click the Reference Room card catalog** (also lists every image and film credit).
 - **One centerpiece per room**, procedural and clickable with a lectern placard: Illinois Central locomotive + tender + migrants' luggage with a Chicago Defender (R1), USAT *Buford* model in a glass case (R2), Scales of Justice on law books with the First Amendment scroll, beam gently balancing (R3), 1919 platen press printing the Left Wing Manifesto, flywheel turning (R4), copper pot still with worm coil, firebox, barrels and jugs (R5). The old soapbox/megaphone props are removed.
-- **Glowing edges on everything clickable:** 9-slice glow ring on frames, signs, the kiosk and the bookshelf; inverted-hull outline on centerpieces. Gentle pulse, brighter under the crosshair, hidden in Game mode. The secret bookcase glows only on hover.
-- **Sound:** PD jazz 78 + crackle + room tone from "Enter the museum"; muffled and louder near Room 5's bookcase, loud in the Speakeasy, ducked while a popup film or Listen is playing, projector clatter in Game mode. **M** (or the ♪ pill / pause card) toggles; the choice is remembered.
+- **Glowing edges on everything clickable:** 9-slice glow ring on frames, signs and the card catalog; inverted-hull outline on centerpieces. Gentle pulse, brighter under the crosshair, hidden in Game mode.
+- **Sound:** PD jazz 78 + crackle + room tone from "Enter the museum"; muffled and louder near Room 5's south doorway, loud in the Speakeasy, ducked while a popup film or Listen is playing, projector clatter in Game mode. **M** (or the ♪ pill / pause card) toggles; the choice is remembered.
 - **Token questions:** five "Why…?/How…?" questions, 4 options each, correct letters C, A, D, B, C.
 - **Game mode film look:** grain, vertical scratches, flicker, dust specks and heavy vignette in the shader patch (`FTIME`/`FRES` uniforms), plus a CSS frame jitter / gate weave. Coins stay clean.
-- **Pause keys:** Esc, Q or Shift unpause. Q/Shift re-lock the mouse; Esc (and closing a popup with Esc) shows "Click to look around" while WASD keeps working.
+- **Keys:** Q and Shift do nothing. Esc closes a popup and re-locks the mouse; Esc pauses; only a click unpauses ("Click off to keep exploring"), never Esc.
 - **Dimmer, muted ambience** (lower exposure and lights, desaturated walls/ceiling/windows/benches); glow borders unchanged. Popups have no Prev/Next. Permanent bottom credit line with the team names (also on the Team C sign, names in js/config.js).
 - **Phone-friendly, landscape only:** rotate screen in portrait, fullscreen + landscape lock on Enter (Android), thumb stick + drag-to-look + tap-to-open, G / ♪ buttons, compact join card, HUD and side-by-side popups on short screens. Join title no longer overflows the card.
 
@@ -33,7 +33,7 @@ Everything under "Done" is built and tested (headless Chromium + swiftshader). "
 
 ### Ship it (owner)
 - Create the Firebase project (README steps), paste the config into `js/config.js`, then `firebase deploy`. Test multiplayer with 2+ browsers and confirm the token first-finder logic.
-- Fill in team names and the Canva link in `js/config.js`. Optional: record student narration MP3s and set `audio:` on exhibits (the requirement asks for "student narration").
+- Fill in team names in `js/config.js`. Optional: record student narration MP3s and set `audio:` on exhibits (the requirement asks for "student narration").
 - Check that it runs smoothly on a school Chromebook (centerpieces + up to one playing wall film per room are the new load).
 
 ## Verified Wikimedia Commons files (public domain)
