@@ -60,6 +60,7 @@ N wall (x0+1, x0+4, x0+7, y0), S wall (same x, y1), W/E walls at y 8 and 14.
 Headless Playwright with `--use-angle=swiftshader` works but renders slowly (use 960×540 and long screenshot timeouts).
 
 ## Constraints learned the hard way
+- Browsers cache rarely-changed scripts (e.g. `js/images.js`) heuristically and kept serving a stale copy, so new Hideout images showed as empty frames. Local scripts are loaded with a `?v=<label>` query (index.html: config.js, main.js; main.js: content.js, images.js). **Bump it to the new version label on every push** so every visitor fetches fresh code.
 - claude.ai artifact previews block external images, iframes (YouTube) and non-allowlisted CDNs → **bundle all media locally** in `assets/`.
 - Artifact hosting serves only standard web types (no .exr/.hdr) → HDRI is embedded as a base64 JS module.
 - Owner communicates tersely; wants real, polished results. Test visually (screenshots) before claiming something works.
