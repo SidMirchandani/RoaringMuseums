@@ -1,0 +1,62 @@
+# CLAUDE.md — The Roaring Society (Team C, U.S. History II "Roaring 20s Museums")
+
+## Read first
+- `README.md` — full project context and how to run/deploy.
+- `docs/REQUIREMENTS.md` — what's done and the **prioritized to-do list from the owner's latest feedback**. Start there.
+- `docs/ASSIGNMENT.md` — the teacher's assignment (Team C objectives, EQs, rubric-ish requirements).
+
+## What this is
+A browser-based first-person 3D museum about 1920s American society (Team C topic: "The Roaring Society", Savvas 12.6 / AP ch. 21).
+Static site: plain HTML + ES modules, no build step. Three.js r160 is vendored in `vendor/three/`. Firebase compat SDK v10 vendored in `vendor/firebase/`.
+Deployed with Firebase Hosting; multiplayer presence + token claims in Firebase Realtime Database (anonymous auth).
+
+## Assignment requirements it must keep meeting
+- Self-teaching + self-troubleshooting with built-in navigation (minimap, signs, visitor guide, pause screen).
+- Archival video/audio/artifacts, primary + secondary sources, student narration (`audio` field per exhibit), citations (Reference Room).
+- At least 5 representations of the focus; answer ≥2 Essential Questions (tagged A1/A2/D2 on exhibits).
+- Team C objectives: Great Migration push/pull + racial tension (quantitative data), birth of the ACLU,
+  Red Scare/xenophobia → immigration restriction, Gitlow v. New York, intended/unintended effects of Prohibition.
+- The main lecture content lives in the team's Canva deck (embedded via kiosk in the Overview room); the museum is the interactive part.
+
+## Owner's design decisions (keep these)
+- Sans-serif font is **Poppins**; display serif is Playfair Display; typed documents use Special Elite. All self-hosted in `assets/fonts/`.
+- **Graphics are always lightweight** (school Chromebooks): no post-processing, no shadows, pixel ratio ≤ 1, ~1 point light per room + hemisphere + HDRI environment. Do NOT add a graphics-quality option.
+- **Dim, warm ambience** — muted, low-saturation dark wall colors (owner: "dimmer, less colorful"), warm chandelier light, dim glowing clerestory windows. Not pitch black: everything must stay clearly viewable. (Owner tried a bright version and preferred the dark one.) Exhibits glow (emissive + additive halo).
+- Ceilings are 11 m tall (`WH`), clerestory windows on the upper wall band.
+- Linear layout, left → right: Overview → Room 1 Great Migration → Room 2 Red Scare → Room 3 ACLU → Room 4 Gitlow → Room 5 Prohibition → Reference Room.
+  Secret rooms: "Hideout" (north of Room 2) and "Speakeasy" (behind a clickable bookcase on Room 5's south wall).
+- A credit line is always fixed at the bottom of every screen: "11-2 Team C - Manroop Khabra, Aarav Kumar, Siddharth Mirchandani, Malvika Mishra" (index.html #credit).
+- Popups: no Prev/Next buttons. Centered card (not full screen), fades/scales in, media (image/video) ALWAYS on top of the text, see-through blurred dark background,
+  closes on Q / Esc / Shift or clicking anywhere outside the card.
+- Minimap: labeled rooms, follows the player. No map button, no expand.
+- Wall frames hold only portraits, political cartoons, photos/paintings and films (muted looping `VideoTexture`, sound in the popup). Text evidence (law excerpts, court quotes, charts, effects) lives inside popups. Overview info is signage, not framed art. Bibliography = click the Reference Room bookshelf.
+- One detailed procedural centerpiece per room (train, Soviet Ark in a glass case, Scales of Justice, platen press, moonshine still), clickable with a lectern placard.
+- Everything clickable has a glowing edge (9-slice ring on wall pieces, inverted hull on 3D objects), brighter under the crosshair; hidden in Game mode. The secret bookcase glows only on hover.
+- Sound: quiet PD jazz 78 + crackle + room tone from "Enter"; muffled behind Room 5's bookcase, loud in the Speakeasy, projector clatter in Game mode. **M** toggles.
+- Paused: Esc / Q / Shift unpause (Q/Shift re-lock; Esc shows "click to look around" and keyboard walking still works).
+- No quiz questions on exhibit popups. **Game mode (G)**: whole scene turns sepia/film (shader patch via `SEPIA` uniform in `patchMaterial`, plus CSS grain overlay);
+  plus grain, scratches, flicker, vignette (`FTIME`/`FRES` uniforms) and a CSS frame jitter; only the 5 tokens (one per room) stay colored orange/yellow and become visible + clickable. Clicking a token asks that room's 4-option why/how question (correct letter varies);
+  correct → collected (Firebase transaction records the first collector), wrong → 10 s lockout.
+- Players are bean capsules with eyes and a chosen 1920s hat + color + name tag. Join card: title → bean preview with an edit (pencil) button that expands color + hat pickers → name box with a grey "Name" placeholder (no label) → Enter. After Enter, a quick controls card ("Got it", or click off it) appears before the mouse locks.
+
+## Files
+- `js/content.js` — ROOMS (grid rects), DOORS, SOLIDS, SECRET, TOKENS (+questions), EXHIBITS (text, sources, wall positions `[tileX, tileY, side]`), BIBLIOGRAPHY.
+- `js/images.js` — Commons file name → local copy in `assets/img/` (≤1280 px JPEG). To add an image: download it into `assets/img/` and add a line. Nothing loads from other sites.
+- `assets/video/`, `assets/audio/` — public-domain newsreel clips (480p MP4) and the jazz record / crackle / room tone / projector loops; sources in `assets/media-manifest.json`.
+- `js/main.js` — engine: grid → merged floor/wall/ceiling geometry, procedural canvas textures, exhibits, avatars, Firebase, HUD, popups, game mode.
+- `js/lobby.exr.js` — HDRI as a base64 data URL (artifact hosting can't serve .exr).
+- `js/config.js` — Firebase config, Canva URL, team names, optional allowed-names list.
+- `database.rules.json`, `firebase.json` — deploy with `firebase deploy`.
+
+## Grid
+Tile = 3 m. Grid 75 × 24. Rooms are 9×9 tiles at y 7–15; doors are 2-tile corridors at y = 11. Wall exhibit spots per room:
+N wall (x0+1, x0+4, x0+7, y0), S wall (same x, y1), W/E walls at y 8 and 14.
+
+## Testing
+`python3 -m http.server 8000` then open the page. `window.__museum` exposes `at(x,z,yaw,pitch)`, `teleport(roomKey)`, `setGameMode(bool)`, `openExhibit(ex)`, `joinAs(name)` for quick checks.
+Headless Playwright with `--use-angle=swiftshader` works but renders slowly (use 960×540 and long screenshot timeouts).
+
+## Constraints learned the hard way
+- claude.ai artifact previews block external images, iframes (YouTube) and non-allowlisted CDNs → **bundle all media locally** in `assets/`.
+- Artifact hosting serves only standard web types (no .exr/.hdr) → HDRI is embedded as a base64 JS module.
+- Owner communicates tersely; wants real, polished results. Test visually (screenshots) before claiming something works.

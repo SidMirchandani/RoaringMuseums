@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "players": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "!newData.exists() || (newData.hasChildren(['name','x','z']) && newData.child('name').isString() && newData.child('name').val().length <= 14)"
+      }
+    },
+    "tokens": {
+      ".read": true,
+      "$tid": {
+        ".write": "auth != null && !data.exists() && $tid.matches(/^t[1-5]$/)",
+        ".validate": "newData.child('uid').val() === auth.uid && newData.child('name').isString()"
+      }
+    },
+    "finds": {
+      ".read": true,
+      "$tid": { "$uid": { ".write": "auth != null && auth.uid === $uid && !data.exists()" } }
+    }
+  }
+}

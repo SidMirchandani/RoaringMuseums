@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Roaring Society</title>
+<style>
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/playfair-display-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:500;font-display:swap;src:url(assets/fonts/playfair-display-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/poppins-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/poppins-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Special Elite";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/special-elite-latin-400-normal.woff2) format("woff2")}
+:root{--gold:#d4ad55;--gold2:#f6e2a0;--cream:#f6ecd2;--muted:#b9ab88;--red:#d9604a;--green:#7cc46a;--glass:rgba(14,16,24,.58)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1a1714;color:var(--cream);font-family:"Poppins",system-ui,sans-serif}
+#stage canvas{display:block;width:100vw;height:100vh}
+button{font-family:inherit;cursor:pointer}
+.deco{position:relative;border:1px solid rgba(212,173,85,.6);outline:1px solid rgba(212,173,85,.22);outline-offset:6px}
+.deco:before,.deco:after{content:"";position:absolute;width:24px;height:24px;border:2px solid var(--gold);pointer-events:none}
+.deco:before{top:-8px;left:-8px;border-right:none;border-bottom:none}
+.deco:after{bottom:-8px;right:-8px;border-left:none;border-top:none}
+.fan{display:block;margin:0 auto 10px;width:110px;height:55px}
+kbd{display:inline-block;border:1px solid rgba(212,173,85,.55);border-radius:4px;padding:1px 6px;margin-right:4px;font-family:inherit;color:var(--cream);font-size:11px}
+
+#credit{position:fixed;left:0;right:0;bottom:0;z-index:60;pointer-events:none;text-align:center;padding:5px 12px 6px;font-size:12px;letter-spacing:.5px;color:rgba(246,236,210,.85);background:linear-gradient(transparent,rgba(8,7,6,.55));text-shadow:0 1px 3px rgba(0,0,0,.8)}
+
+/* loading */
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#2a2f3c 0%,#0e0f13 75%);z-index:50;transition:opacity 1s}
+#loading.gone{opacity:0;pointer-events:none}
+#loading .box{text-align:center}
+#loading h1{font-family:"Playfair Display",serif;font-size:42px;color:var(--gold2)}
+#loading p{color:var(--muted);letter-spacing:6px;font-size:12px;margin-top:8px;text-transform:uppercase}
+#loadbar{width:260px;height:2px;background:rgba(212,173,85,.2);margin:28px auto 0}
+#loadbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+
+/* join */
+#join{position:fixed;inset:0;display:flex;padding:16px;overflow-y:auto;z-index:40;background:rgba(10,10,14,.45);backdrop-filter:blur(6px);transition:opacity .8s,visibility .8s}
+#join.gone{opacity:0;visibility:hidden}
+#join .card{margin:auto;flex:none;width:min(440px,100%);padding:28px 36px 22px;text-align:center;background:var(--glass);backdrop-filter:blur(14px)}
+#join small{display:block;letter-spacing:6px;color:var(--gold);font-size:11px;text-transform:uppercase;font-weight:500}
+#join h1{font-family:"Playfair Display",serif;font-size:clamp(28px,7vw,50px);white-space:nowrap;line-height:1.05;margin:8px 0 6px}
+#join h1 em{color:var(--gold2)}
+.bean{position:relative;width:150px;height:188px;margin:10px auto 4px}
+#preview{width:150px;height:188px;display:block}
+#edit-bean{position:absolute;right:6px;bottom:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(14,16,24,.75);border:1px solid rgba(212,173,85,.7);color:var(--gold2);transition:background .2s,transform .2s}
+#edit-bean:hover{background:rgba(212,173,85,.25);transform:scale(1.06)}
+#edit-bean.on{background:var(--gold);color:#1a1206}
+#edit-bean svg{width:16px;height:16px}
+#custom{display:flex;flex-direction:column;gap:10px;align-items:center;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .3s,margin .35s}
+#custom.open{max-height:140px;opacity:1;margin:6px 0 10px}
+.crow{display:flex;align-items:center;gap:10px}
+.crow>span{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:500;width:44px;text-align:right}
+#name{width:100%;margin-top:8px;text-align:center;background:rgba(0,0,0,.3);border:1px solid rgba(212,173,85,.5);border-radius:6px;color:var(--cream);padding:10px 12px;font:500 17px "Poppins";outline:none}
+#name:focus{border-color:var(--gold2)}
+#name::placeholder{color:rgba(185,171,136,.5);font-weight:400}
+#name-err{color:#f09a7a;font-size:12px;min-height:16px;margin-top:2px}
+#swatches{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;padding:3px}
+#swatches button{width:24px;height:24px;border-radius:50%;background:var(--c);border:2px solid transparent;outline:1px solid rgba(255,255,255,.18)}
+#swatches button.on{border-color:var(--cream);transform:scale(1.15)}
+#hats{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#hats button{background:transparent;border:1px solid rgba(212,173,85,.35);border-radius:6px;color:var(--muted);padding:4px 10px;font-size:12.5px}
+#hats button.on{border-color:var(--gold);color:var(--cream);background:rgba(212,173,85,.16)}
+.enter{margin-top:12px;width:100%;padding:14px;border-radius:6px;background:linear-gradient(180deg,#e9c97a,#b8903a);border:none;color:#1a1206;font:600 14px "Poppins";letter-spacing:4px;text-transform:uppercase}
+.enter:hover{filter:brightness(1.08)}
+#join-online{margin-top:12px;font-size:12px;color:rgba(185,171,136,.7)}
+#controls{position:fixed;inset:0;display:grid;place-items:center;z-index:45;background:rgba(5,6,9,.35);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#controls.show{opacity:1;visibility:visible}
+#controls .card{padding:24px 32px 20px;text-align:center;width:min(420px,90vw);background:var(--glass);backdrop-filter:blur(14px);transform:scale(.94);transition:transform .3s cubic-bezier(.2,1,.3,1)}
+#controls.show .card{transform:none}
+#controls h2{font-family:"Playfair Display";font-size:28px;margin-bottom:12px}
+#controls table{margin:0 auto;font-size:13.5px;border-spacing:10px 7px;text-align:left}
+#controls td:first-child{text-align:right;color:var(--muted)}
+#controls .enter{margin-top:14px}
+
+/* hud */
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;z-index:10}
+#hud.show{opacity:1}
+.chip{position:absolute;top:16px;left:16px;padding:8px 14px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.45);border-radius:8px;font:500 14px "Poppins"}
+#room-chip span{color:var(--gold);margin-right:10px;letter-spacing:2px;font-size:11px;text-transform:uppercase;font-weight:600}
+.pills{position:absolute;top:16px;right:16px;display:flex;gap:8px}
+.pill{padding:7px 12px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.35);border-radius:8px;font-size:12.5px}
+.pill b{color:var(--gold2);font-weight:600}
+#snd{pointer-events:auto;cursor:pointer}
+#snd:hover{border-color:var(--gold)}
+#lookhint{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);padding:9px 18px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.55);border-radius:8px;font-size:14px;z-index:12;pointer-events:none;opacity:0;transition:opacity .3s}
+#lookhint.show{opacity:1}
+#lookhint b{color:var(--gold2);letter-spacing:2px;font-size:11px;text-transform:uppercase;margin-right:8px;font-weight:600}
+#online:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 8px var(--green)}
+#crosshair{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.9);transition:all .15s;box-shadow:0 0 4px rgba(0,0,0,.6)}
+#crosshair.on{width:26px;height:26px;margin:-13px;background:transparent;border:2px solid var(--gold2)}
+#prompt{position:absolute;left:50%;top:calc(50% + 32px);transform:translate(-50%,6px);opacity:0;transition:all .15s;padding:6px 14px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.5);border-radius:8px;font-size:14px;white-space:nowrap;max-width:80vw;overflow:hidden;text-overflow:ellipsis}
+#prompt.show{opacity:1;transform:translate(-50%,0)}
+#prompt b{color:var(--gold2);letter-spacing:2px;font-size:11px;text-transform:uppercase;margin-right:8px;font-weight:600}
+.mapcard{position:absolute;right:16px;bottom:30px;padding:8px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.5);border-radius:12px}
+.mapcard .t{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;font-weight:600;padding:0 4px 6px}
+#minimap{display:block;width:300px;height:170px;border-radius:8px;background:rgba(0,0,0,.25)}
+#hint{position:absolute;left:16px;bottom:30px;font-size:12px;color:rgba(246,236,210,.8);line-height:1.9;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#banner{position:absolute;left:50%;top:14%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .8s,transform .8s;pointer-events:none;padding:18px 48px;border-radius:16px;background:rgba(14,16,24,.5);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.45)}
+#banner.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+#banner small{letter-spacing:7px;color:var(--gold2);font-size:12px;text-transform:uppercase;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+#banner h1{font-family:"Playfair Display",serif;font-size:clamp(30px,5vw,58px);color:#fff;margin:4px 0;white-space:nowrap}
+#banner em{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold2);font-size:19px;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+#banner .rule{width:220px;height:1px;margin:10px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#toasts{position:fixed;top:64px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:30;pointer-events:none}
+.toast{padding:9px 18px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.5);border-radius:8px;font-size:13.5px;animation:tin .4s;transition:opacity .5s,transform .5s}
+.toast.out{opacity:0;transform:translateY(-8px)}
+.toast b{color:var(--gold2)}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+#tokencard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;transition:all .5s cubic-bezier(.2,1.4,.4,1);z-index:31;text-align:center;padding:28px 36px;width:min(420px,90vw);background:var(--glass);backdrop-filter:blur(14px)}
+#tokencard.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.coin,.coin-big{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;background:radial-gradient(circle at 35% 30%,#ffe7a0,#f0b43a 45%,#b8761c);display:grid;place-items:center;font:700 26px "Playfair Display";color:#6a3e08;border:3px solid #c98420}
+#tokencard small{letter-spacing:5px;color:var(--gold);font-size:11px;font-weight:600}
+#tokencard h2{font-family:"Playfair Display";font-size:28px;margin:6px 0 10px}
+#tokencard p{line-height:1.55;font-size:14.5px}
+#tokencard b{color:var(--gold2)}
+
+/* game mode: old-film overlay (the 3D scene itself goes sepia in the shaders; coins stay gold) */
+#film{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity 1.2s;background:radial-gradient(ellipse at center,transparent 55%,rgba(30,20,8,.55) 100%)}
+#film:after{content:"";position:absolute;inset:-50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");opacity:.12;animation:grain .5s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+body.game #film{opacity:1}
+#gm{display:none}
+body.game #gm{display:inline-block;color:#f0b43a}
+
+/* pause */
+#pause{position:fixed;inset:0;display:none;place-items:center;background:rgba(5,6,9,.35);z-index:20;cursor:pointer}
+#pause.show{display:grid}
+#pause .card{padding:26px 34px;text-align:center;width:min(460px,90vw);background:var(--glass);backdrop-filter:blur(14px)}
+#pause h2{font-family:"Playfair Display";font-size:30px}
+#pause .go{color:var(--gold2);letter-spacing:4px;font-size:11.5px;margin:6px 0 16px;text-transform:uppercase;font-weight:600}
+#pause table{margin:0 auto;font-size:13.5px;border-spacing:10px 6px;text-align:left}
+#pause td:first-child{text-align:right;color:var(--muted)}
+
+/* popup card */
+#modal{position:fixed;inset:0;display:grid;place-items:center;z-index:25;visibility:hidden;opacity:0;transition:opacity .28s ease,visibility .28s;background:rgba(0,0,0,.12)}
+#modal.show{visibility:visible;opacity:1}
+.panel{width:min(720px,calc(100vw - 32px));max-height:min(84vh,860px);overflow:auto;padding:22px 26px 16px;border-radius:14px;background:rgba(14,16,24,.55);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(212,173,85,.55);box-shadow:0 30px 80px rgba(0,0,0,.45);transform:translateY(14px) scale(.94);transition:transform .32s cubic-bezier(.2,1,.3,1)}
+.panel.narrow{width:min(520px,calc(100vw - 32px))}
+.panel.wide{width:min(960px,calc(100vw - 32px))}
+#modal.show .panel{transform:none}
+.panel::-webkit-scrollbar{width:8px}.panel::-webkit-scrollbar-thumb{background:rgba(212,173,85,.4);border-radius:4px}
+.media{margin:0 0 16px}
+.media img,.media video{display:block;width:100%;max-height:44vh;object-fit:contain;border-radius:8px;background:rgba(0,0,0,.35)}
+.media .cap{font-family:"Playfair Display",serif;font-style:italic;font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.media .cap span{display:block;font-family:"Poppins";font-style:normal;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(185,171,136,.7);margin-top:3px}
+.embed{position:relative;width:100%;padding-top:56.25%;border-radius:8px;overflow:hidden}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.m-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.m-top.center{justify-content:center}
+.kind{color:var(--gold);letter-spacing:3px;font-size:11px;text-transform:uppercase;font-weight:600}
+.eq{font-size:10.5px;letter-spacing:1.5px;padding:2px 8px;border-radius:20px;border:1px solid rgba(124,196,180,.6);color:#a9e0d3;cursor:help;font-weight:500}
+.pos{margin-left:auto;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.panel h2{font-family:"Playfair Display",serif;font-size:clamp(24px,3.2vw,34px);line-height:1.12}
+.center{text-align:center}
+.date{font-family:"Playfair Display";font-style:italic;color:var(--gold2);margin:4px 0 2px;font-size:16px}
+.m-text{margin-top:12px}
+.m-text p{font-size:15.5px;line-height:1.7;margin-bottom:11px;color:#f1e8d2;font-weight:300}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--gold);background:rgba(212,173,85,.1);border-radius:0 8px 8px 0;font-family:"Playfair Display",serif;font-style:italic;font-size:17px;line-height:1.5}
+blockquote cite{display:block;font-family:"Poppins";font-style:normal;font-size:12px;color:var(--muted);margin-top:6px}
+.effects{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.effects>div{padding:12px 14px;border-radius:8px;border:1px solid rgba(124,196,106,.5);background:rgba(124,196,106,.08)}
+.effects>div.un{border-color:rgba(217,96,74,.6);background:rgba(217,96,74,.08)}
+.effects h4{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:6px;color:#b4e0a6;font-weight:600}
+.effects .un h4{color:#f4a48e}
+.effects li{font-size:13.5px;line-height:1.5;margin-left:16px;font-weight:300}
+.check{margin:14px 0 6px;padding:14px 16px;border-radius:10px;border:1px solid rgba(212,173,85,.4);background:rgba(0,0,0,.2)}
+.check p{margin:0 0 10px;font-size:16px;font-weight:500;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts button{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(212,173,85,.32);border-radius:8px;color:var(--cream);padding:9px 12px;font-size:14px}
+.opts button:hover:not(:disabled){border-color:var(--gold);background:rgba(212,173,85,.12)}
+.opts button.right{border-color:var(--green);background:rgba(124,196,106,.18)}
+.opts button.wrong{border-color:var(--red);background:rgba(217,96,74,.18)}
+.why{margin-top:10px;font-size:13.5px;line-height:1.5}
+.why b{color:var(--gold2)}
+.lead{font-size:15px;color:var(--muted);margin:8px 0}
+.chart{margin:12px 0}
+.chart img{display:block;width:100%;border-radius:8px}
+.chart figcaption{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.listbox{margin:12px 0;padding:12px 16px;border-radius:8px;border:1px solid rgba(212,173,85,.4);background:rgba(212,173,85,.07)}
+.listbox h4{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:6px;color:var(--gold2);font-weight:600}
+.listbox li{font-size:14px;line-height:1.55;margin-left:18px;font-weight:300}
+.bib-h{font-family:"Playfair Display",serif;font-size:20px;margin:18px 0 6px}
+.credits li span{display:block;font-size:11.5px;color:rgba(185,171,136,.75)}
+.src{font-size:12.5px;color:var(--muted);border-top:1px solid rgba(212,173,85,.2);padding-top:10px;margin-top:4px;line-height:1.5}
+.src b{color:var(--gold);letter-spacing:2px;font-size:10.5px;text-transform:uppercase;margin-right:6px;font-weight:600}
+.m-bar{display:flex;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid rgba(212,173,85,.25);flex-wrap:wrap}
+.m-bar button{background:transparent;border:1px solid rgba(212,173,85,.5);border-radius:6px;color:var(--cream);padding:6px 13px;font-size:13px}
+.m-bar button:hover:not(:disabled){background:rgba(212,173,85,.15)}
+.m-bar button:disabled{opacity:.35;cursor:default}
+.m-bar .nav{display:flex;gap:6px}
+.m-bar .hint{margin-left:auto;color:var(--muted);font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase}
+#listen span{color:var(--gold2);margin-right:3px}
+.tokens{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px}
+.trow{display:flex;gap:12px;align-items:center;padding:10px;border-radius:8px;border:1px solid rgba(212,173,85,.3)}
+.trow>b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#2f3a4a;color:#8a93a0;font:700 18px "Playfair Display";flex:none}
+.trow.got>b{background:radial-gradient(circle at 35% 30%,#ffe7a0,#f0b43a 45%,#b8761c);color:#6a3e08}
+.trow h4{font-family:"Playfair Display";font-size:17px}
+.trow p{font-size:13px;color:var(--muted)}
+.team{list-style:none;margin:10px 0}
+.team li{padding:8px 0;border-bottom:1px solid rgba(212,173,85,.2);font-size:16px}
+.team span{display:inline-block;width:120px;color:var(--gold);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600}
+.bib{margin:10px 0 0 20px}
+.bib li{font-size:13.5px;line-height:1.55;margin-bottom:7px;color:#e6dcc2;font-weight:300}
+.btn{display:inline-block;padding:9px 18px;border-radius:6px;background:linear-gradient(180deg,#e9c97a,#b8903a);color:#1a1206;text-decoration:none;letter-spacing:2px;text-transform:uppercase;font-size:12.5px;font-weight:600}
+code{font-family:monospace;color:var(--gold2)}
+@media (max-height:640px){#join .fan{display:none}#join .card{padding:18px 30px 14px}.bean{height:150px;width:120px}#preview{height:150px;width:120px}}
+@media (max-width:760px){#hint{display:none}#minimap{width:220px;height:130px}.effects{grid-template-columns:1fr}}
+</style>
+<script src="js/config.js"></script>
+<script src="vendor/firebase/firebase-app-compat.js"></script>
+<script src="vendor/firebase/firebase-auth-compat.js"></script>
+<script src="vendor/firebase/firebase-database-compat.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="credit">11-2 Team C - Manroop Khabra, Aarav Kumar, Siddharth Mirchandani, Malvika Mishra</div>
+<div id="film"></div>
+
+<div id="loading"><div class="box">
+  <svg class="fan" viewBox="0 0 120 60" aria-hidden="true"><g fill="none" stroke="#d4ad55" stroke-width="1.5"><path d="M10 58 A50 50 0 0 1 110 58"/><path d="M25 58 A35 35 0 0 1 95 58"/><path d="M40 58 A20 20 0 0 1 80 58"/><path d="M60 58 L60 8 M60 58 L25 22 M60 58 L95 22 M60 58 L12 45 M60 58 L108 45"/></g></svg>
+  <h1>The Roaring Society</h1><p>Opening the doors</p><div id="loadbar"><i></i></div>
+</div></div>
+
+<div id="join"><form id="join-form" class="card deco" autocomplete="off">
+  <svg class="fan" viewBox="0 0 120 60" aria-hidden="true"><g fill="none" stroke="#d4ad55" stroke-width="1.5"><path d="M10 58 A50 50 0 0 1 110 58"/><path d="M25 58 A35 35 0 0 1 95 58"/><path d="M40 58 A20 20 0 0 1 80 58"/><path d="M60 58 L60 8 M60 58 L25 22 M60 58 L95 22 M60 58 L12 45 M60 58 L108 45"/></g></svg>
+  <small>Team C presents</small>
+  <h1>The Roaring <em>Society</em></h1>
+  <div class="bean">
+    <canvas id="preview" width="160" height="200"></canvas>
+    <button type="button" id="edit-bean" aria-label="Change color and hat" title="Change color and hat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+  </div>
+  <div id="custom"><div class="crow"><span>Color</span><div id="swatches"></div></div><div class="crow"><span>Hat</span><div id="hats"></div></div></div>
+  <input id="name" maxlength="14" placeholder="Name" aria-label="Name"><div id="name-err"></div>
+  <button class="enter" type="submit">Enter the museum</button>
+  <div id="join-online">Connecting…</div>
+</form></div>
+
+<div id="controls"><div class="card deco">
+  <h2>How to explore</h2>
+  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open anything that glows</td></tr><tr><td><kbd>Q</kbd> <kbd>Esc</kbd> <kbd>Shift</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode — find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td>Music on / off</td></tr><tr><td><kbd>Esc</kbd></td><td>Pause</td></tr></table>
+  <button class="enter" type="button" id="got-it">Got it</button>
+</div></div>
+
+<div id="hud">
+  <div id="room-chip" class="chip"><span>Start</span>Overview</div>
+  <div class="pills"><div class="pill" id="snd" title="Music (M)">♪ Music <b>on</b></div><div class="pill" id="online">Solo mode</div><div class="pill">Exhibits <b id="seen-count">0</b></div><div class="pill" id="tok-pill" style="display:none">Tokens <b id="tok-count">0/5</b></div></div>
+  <div id="crosshair"></div>
+  <div id="prompt"></div>
+  <div id="banner"><small>Room</small><h1>Room</h1><div class="rule"></div><em></em></div>
+  <div id="hint"><kbd>WASD</kbd>move · <kbd>Click</kbd>open · <kbd>Q</kbd>close · <kbd>G</kbd>game mode <span id="gm">● ON</span> · <kbd>M</kbd>music · <kbd>Esc</kbd>pause</div>
+  <div class="mapcard"><div class="t"><span>Museum map</span><span>N ↑</span></div><canvas id="minimap" width="600" height="340"></canvas></div>
+</div>
+<div id="lookhint"><b>Click</b>to look around · W A S D still walks</div>
+<div id="toasts"></div>
+<div id="tokencard" class="deco"><div class="coin">20</div><small>TOKEN COLLECTED</small><h2>Token</h2><p></p></div>
+
+<div id="pause"><div class="card deco">
+  <h2>Paused</h2><div class="go">Click, or press Q · Shift · Esc, to keep exploring</div>
+  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open an exhibit</td></tr><tr><td><kbd>Q</kbd> <kbd>Esc</kbd> <kbd>Shift</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode — find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td><span id="pause-snd" style="cursor:pointer;text-decoration:underline dotted">Music on / off</span></td></tr></table>
+</div></div>
+
+<div id="modal"><div id="panel" class="panel"></div></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

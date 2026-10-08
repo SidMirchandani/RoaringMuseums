@@ -1,0 +1,4 @@
+{
+  "hosting": { "public": ".", "ignore": ["firebase.json", "database.rules.json", "README.md", "CLAUDE.md", "docs/**", "**/.*"] },
+  "database": { "rules": "database.rules.json" }
+}
