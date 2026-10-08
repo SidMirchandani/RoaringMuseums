@@ -27,6 +27,7 @@ Everything under "Done" is built and tested (headless Chromium + swiftshader). "
 - **Game mode film look:** grain, vertical scratches, flicker, dust specks and heavy vignette in the shader patch (`FTIME`/`FRES` uniforms), plus a CSS frame jitter / gate weave. Coins stay clean.
 - **Pause keys:** Esc, Q or Shift unpause. Q/Shift re-lock the mouse; Esc (and closing a popup with Esc) shows "Click to look around" while WASD keeps working.
 - **Dimmer, muted ambience** (lower exposure and lights, desaturated walls/ceiling/windows/benches); glow borders unchanged. Popups have no Prev/Next. Permanent bottom credit line with the team names (also on the Team C sign, names in js/config.js).
+- **Phone-friendly, landscape only:** rotate screen in portrait, fullscreen + landscape lock on Enter (Android), thumb stick + drag-to-look + tap-to-open, G / ♪ buttons, compact join card, HUD and side-by-side popups on short screens. Join title no longer overflows the card.
 
 ## To do
 

@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="screen-orientation" content="landscape">
 <title>The Roaring Society</title>
 <style>
 @font-face{font-family:"Playfair Display";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/playfair-display-latin-500-normal.woff2) format("woff2")}
@@ -39,9 +42,9 @@ kbd{display:inline-block;border:1px solid rgba(212,173,85,.55);border-radius:4px
 /* join */
 #join{position:fixed;inset:0;display:flex;padding:16px;overflow-y:auto;z-index:40;background:rgba(10,10,14,.45);backdrop-filter:blur(6px);transition:opacity .8s,visibility .8s}
 #join.gone{opacity:0;visibility:hidden}
-#join .card{margin:auto;flex:none;width:min(440px,100%);padding:28px 36px 22px;text-align:center;background:var(--glass);backdrop-filter:blur(14px)}
+#join .card{margin:auto;flex:none;width:min(480px,100%);padding:28px 36px 22px;text-align:center;background:var(--glass);backdrop-filter:blur(14px)}
 #join small{display:block;letter-spacing:6px;color:var(--gold);font-size:11px;text-transform:uppercase;font-weight:500}
-#join h1{font-family:"Playfair Display",serif;font-size:clamp(28px,7vw,50px);white-space:nowrap;line-height:1.05;margin:8px 0 6px}
+#join h1{font-family:"Playfair Display",serif;font-size:clamp(26px,6.4vw,42px);line-height:1.05;margin:8px 0 6px}
 #join h1 em{color:var(--gold2)}
 .bean{position:relative;width:150px;height:188px;margin:10px auto 4px}
 #preview{width:150px;height:188px;display:block}
@@ -207,6 +210,36 @@ blockquote cite{display:block;font-family:"Poppins";font-style:normal;font-size:
 .btn{display:inline-block;padding:9px 18px;border-radius:6px;background:linear-gradient(180deg,#e9c97a,#b8903a);color:#1a1206;text-decoration:none;letter-spacing:2px;text-transform:uppercase;font-size:12.5px;font-weight:600}
 code{font-family:monospace;color:var(--gold2)}
 @media (max-height:640px){#join .fan{display:none}#join .card{padding:18px 30px 14px}.bean{height:150px;width:120px}#preview{height:150px;width:120px}}
+/* phones in landscape: compact everything */
+@media (max-height:500px){
+  #join{padding:8px}#join .card{padding:12px 24px 10px;width:min(560px,100%)}#join small{display:none}#join h1{font-size:28px;margin:0}
+  .bean{height:112px;width:90px;margin:4px auto 0}#preview{height:112px;width:90px}#edit-bean{width:30px;height:30px;right:-6px;bottom:8px}
+  #custom.open{margin:2px 0 4px}#name{margin-top:4px;padding:7px 12px;font-size:15px}#name-err{min-height:10px;font-size:11px}.enter{margin-top:4px;padding:10px}#join-online{margin-top:6px;font-size:11px}
+  #controls .card{padding:14px 22px 12px}#controls h2{font-size:22px;margin-bottom:4px}#controls table{font-size:12.5px;border-spacing:10px 3px}#controls .enter{margin-top:8px}
+  .chip{top:8px;left:8px;padding:5px 10px;font-size:12px}.pills{top:8px;right:8px;gap:5px}.pill{padding:5px 9px;font-size:11px}
+  body #minimap{width:170px;height:96px}body .mapcard{right:8px;bottom:22px;padding:4px}.mapcard .t{display:none}
+  #banner{padding:10px 28px;top:16%}#banner h1{font-size:30px}#banner em{font-size:15px}
+  .panel{max-height:calc(100vh - 44px);width:min(860px,calc(100vw - 110px));padding:14px 18px 10px}.m-text p{font-size:14px;line-height:1.55}.panel h2{font-size:24px}
+  .panel:has(> .media){display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:18px;align-items:start}
+  .panel:has(> .media)>*{grid-column:2}.panel:has(> .media)>.media{grid-column:1;grid-row:1 / span 8;position:sticky;top:0;margin:0}
+  .media img,.media video{max-height:calc(100vh - 120px)}
+  #credit{font-size:10px;padding:3px 10px}#toasts{top:44px}
+}
+/* touch controls */
+#joy,#tbtns,#rotate{display:none}
+body.touch #hud.show #joy{display:block}
+body.touch #hud.show #tbtns{display:flex}
+body.touch #hint,body.touch #lookhint{display:none}
+#joy{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:34px;width:120px;height:120px;border-radius:50%;background:rgba(14,16,24,.35);border:1px solid rgba(212,173,85,.5);pointer-events:auto;touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(212,173,85,.55);border:1px solid var(--gold2);box-shadow:0 0 14px rgba(212,173,85,.4)}
+#tbtns{position:absolute;right:max(10px,env(safe-area-inset-right));top:52px;flex-direction:column;gap:8px;pointer-events:auto}
+#tbtns button{width:42px;height:42px;border-radius:50%;background:var(--glass);border:1px solid rgba(212,173,85,.6);color:var(--gold2);font:600 16px "Poppins";touch-action:manipulation}
+body.touch #stage canvas{touch-action:none}
+#rotate{position:fixed;inset:0;z-index:100;place-items:center;text-align:center;background:#0e0f13;color:var(--cream);padding:24px}
+#rotate svg{width:72px;height:72px;margin:0 auto 14px;display:block;animation:rot 2.4s ease-in-out infinite}
+#rotate h2{font-family:"Playfair Display";font-size:26px;margin-bottom:6px}#rotate p{color:var(--muted);font-size:14px}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){body.touch #rotate{display:grid}}
 @media (max-width:760px){#hint{display:none}#minimap{width:220px;height:130px}.effects{grid-template-columns:1fr}}
 </style>
 <script src="js/config.js"></script>
@@ -257,9 +290,12 @@ code{font-family:monospace;color:var(--gold2)}
   <div id="prompt"></div>
   <div id="banner"><small>Room</small><h1>Room</h1><div class="rule"></div><em></em></div>
   <div id="hint"><kbd>WASD</kbd>move · <kbd>Click</kbd>open · <kbd>Q</kbd>close · <kbd>G</kbd>game mode <span id="gm">● ON</span> · <kbd>M</kbd>music · <kbd>Esc</kbd>pause</div>
+  <div id="joy"><i></i></div>
+  <div id="tbtns"><button type="button" id="t-game" aria-label="Game mode">G</button><button type="button" id="t-snd" aria-label="Music">♪</button></div>
   <div class="mapcard"><div class="t"><span>Museum map</span><span>N ↑</span></div><canvas id="minimap" width="600" height="340"></canvas></div>
 </div>
-<div id="lookhint"><b>Click</b>to look around · W A S D still walks</div>
+<div id="rotate"><div><svg viewBox="0 0 24 24" fill="none" stroke="#d4ad55" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><h2>Turn your phone sideways</h2><p>The Roaring Society works in landscape.</p></div></div>
+<div id="lookhint"><b>Drag</b>to look around · click to lock the mouse · W A S D walks</div>
 <div id="toasts"></div>
 <div id="tokencard" class="deco"><div class="coin">20</div><small>TOKEN COLLECTED</small><h2>Token</h2><p></p></div>
 

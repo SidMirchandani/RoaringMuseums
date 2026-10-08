@@ -27,6 +27,8 @@ interactive, self-guided experience around it: walk the rooms, click artifacts, 
 
 **Controls:** WASD / arrows to move · mouse to look · click anything that glows · Q / Esc / Shift (or click outside) to close · **G** Game mode · **M** music on/off · Esc to pause (Q / Shift / Esc to unpause).
 
+**On a phone or tablet:** landscape only. Left thumb stick to walk, drag to look, tap anything that glows, tap outside a popup to close it; **G** and **♪** buttons on the right.
+
 **Sound:** a public-domain 1920s jazz 78 plays quietly with record crackle and room tone (starts on "Enter the museum"). It's muffled behind Room 5's bookcase and loud in the Speakeasy; Game mode adds projector clatter.
 
 **Game mode:** the museum turns into an old film (sepia, grain, scratches, flicker, frame jitter, heavy vignette) and five gold tokens appear, one per room.

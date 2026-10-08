@@ -7,6 +7,14 @@ import { IMAGES } from './images.js';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
+// phones / tablets: on-screen joystick, drag to look, tap to open (no pointer lock), landscape only
+let TOUCH = false;
+function enableTouch() {
+  if (TOUCH) return; TOUCH = true; document.body.classList.add('touch'); showPause(false); lookHint(false);
+  $('#controls table').innerHTML = '<tr><td>Left thumb stick</td><td>Walk</td></tr><tr><td>Drag the screen</td><td>Look around</td></tr><tr><td>Tap</td><td>Open anything that glows</td></tr><tr><td>Tap outside</td><td>Close it</td></tr><tr><td><kbd>G</kbd> button</td><td>Game mode — find 5 tokens</td></tr><tr><td><kbd>♪</kbd> button</td><td>Music on / off</td></tr>';
+}
+addEventListener('touchstart', enableTouch, { once: true, passive: true });
+const closeHint = () => TOUCH ? 'Tap outside to close' : 'Q · Esc · Shift · or click outside';
 const $ = (s) => document.querySelector(s);
 const SANS = '"Poppins", system-ui, sans-serif';
 const SERIF = '"Playfair Display", Georgia, serif';
@@ -923,9 +931,9 @@ function blocked(x, z) {
 }
 function updatePlayer(dt) {
   if (!joined || modalOpen) { player.vx *= 0.8; player.vz *= 0.8; return; }
-  const fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0), str = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0), turn = (keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0);
+  const fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - joy.y, str = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + joy.x, turn = (keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0);
   player.yaw += turn * 2.1 * dt;
-  const sy = Math.sin(player.yaw), cyw = Math.cos(player.yaw), mx = -sy * fwd + cyw * str, mz = -cyw * fwd - sy * str, ml = Math.hypot(mx, mz) || 1, mv = fwd || str ? 5 : 0;
+  const sy = Math.sin(player.yaw), cyw = Math.cos(player.yaw), mx = -sy * fwd + cyw * str, mz = -cyw * fwd - sy * str, ml = Math.hypot(mx, mz) || 1, mag = Math.min(1, Math.hypot(fwd, str)), mv = mag > 0.08 ? 5 * mag : 0;
   const k = 1 - Math.exp(-dt * 10); player.vx += ((mx / ml) * mv - player.vx) * k; player.vz += ((mz / ml) * mv - player.vz) * k;
   const nx = player.x + player.vx * dt; if (!blocked(nx, player.z)) player.x = nx; else player.vx = 0;
   const nz = player.z + player.vz * dt; if (!blocked(player.x, nz)) player.z = nz; else player.vz = 0;
@@ -985,7 +993,7 @@ function openTokenQuestion(t) {
   if (Date.now() < o.lockUntil) { toast(`Study ${ROOMS[t.room].num}'s exhibits — try again in ${Math.ceil((o.lockUntil - Date.now()) / 1000)}s`); return; }
   openPanel(`<div class="coin-big">20</div><div class="m-top center"><span class="kind">${esc(ROOMS[t.room].num)} token</span></div><h2 class="center">${esc(t.name)}</h2>
     <p class="lead center">Answer correctly to collect it.</p><div class="check"><p>${esc(t.q)}</p><div class="opts">${t.options.map((op, i) => `<button data-i="${i}">${esc(op)}</button>`).join('')}</div><div class="why"></div></div>
-    <div class="m-bar"><span class="hint">Q · Esc · Shift · or click outside</span></div>`, 'narrow');
+    <div class="m-bar"><span class="hint">${closeHint()}</span></div>`, 'narrow');
   $('#panel').querySelectorAll('.opts button').forEach((b) => b.onclick = () => {
     const ok = +b.dataset.i === t.answer;
     $('#panel').querySelectorAll('.opts button').forEach((x) => (x.disabled = true));
@@ -1064,7 +1072,7 @@ function openExhibit(ex) {
     <div class="m-top"><span class="kind">${esc(ex.kind || '')}</span>${eqs}<span class="pos">${esc(ROOMS[ex.room].num)}${roomEx.length > 1 ? ` · ${idx + 1} of ${roomEx.length}` : ''}</span></div>
     <h2>${esc(ex.title)}</h2>${ex.date ? `<div class="date">${esc(ex.date)}</div>` : ''}
     <div class="m-text">${(ex.body || []).map((p) => `<p>${esc(p)}</p>`).join('')}${extra}${ex.source ? `<div class="src"><b>Source</b> ${esc(ex.source)}</div>` : ''}</div>
-    <div class="m-bar">${ex.body ? '<button id="listen"><span>▶</span> Listen</button>' : ''}<span class="hint">Q · Esc · Shift · or click outside</span></div>`, ex.bibliography ? 'wide' : '');
+    <div class="m-bar">${ex.body ? '<button id="listen"><span>▶</span> Listen</button>' : ''}<span class="hint">${closeHint()}</span></div>`, ex.bibliography ? 'wide' : '');
   openEx = ex;
   const vid = $('#panel video'); if (vid) { vid.volume = 0.9; vid.onerror = () => { ex._hasVideo = false; vid.closest('.media').outerHTML = mediaHTML(ex); }; }
   if ($('#listen')) $('#listen').onclick = () => listen(ex);
@@ -1087,14 +1095,14 @@ function openKiosk() {
     <div class="m-top"><span class="kind">Main exhibit</span></div><h2>Our Presentation</h2>
     ${embed ? '' : `<p class="lead">${url ? 'Open our presentation in a new tab:' : 'Add your Canva link in <code>js/config.js</code> (canvaUrl) and it will play right here.'}</p>`}
     ${url ? `<p style="margin-top:12px"><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open in Canva ↗</a></p>` : ''}
-    <div class="m-bar"><span class="hint">Q · Esc · Shift · or click outside</span></div>`, 'wide');
+    <div class="m-bar"><span class="hint">${closeHint()}</span></div>`, 'wide');
 }
-// Pointer lock can fail (Chrome refuses a re-lock right after Esc, or without a gesture): fall back to the pause card or the click hint
+// Pointer lock can fail (Chrome refuses a re-lock right after Esc, or without a gesture): fall back to the "click to look around" hint — a click never brings up the pause card; only Esc does
 let lockFail = null, pausedAt = 0;
-function lock(onFail) { lockFail = onFail || (() => showPause(true)); try { const p = renderer.domElement.requestPointerLock(); p?.catch?.(() => lockFail?.()); } catch (e) { lockFail(); } }
+function lock(onFail) { if (TOUCH) return; lockFail = onFail || (() => lookHint(true)); try { const p = renderer.domElement.requestPointerLock(); p?.catch?.(() => lockFail?.()); } catch (e) { lockFail(); } }
 document.addEventListener('pointerlockerror', () => lockFail?.());
-function showPause(v) { const s = !!(v && joined && !modalOpen); $('#pause').classList.toggle('show', s); if (s) { pausedAt = performance.now(); lookHint(false); } }
-function lookHint(v) { $('#lookhint').classList.toggle('show', !!(v && joined && !modalOpen && document.pointerLockElement !== renderer.domElement)); }
+function showPause(v) { const s = !!(v && joined && !modalOpen && !TOUCH); $('#pause').classList.toggle('show', s); if (s) { pausedAt = performance.now(); lookHint(false); } }
+function lookHint(v) { $('#lookhint').classList.toggle('show', !!(v && joined && !modalOpen && !TOUCH && document.pointerLockElement !== renderer.domElement)); }
 
 // ═════════════════════════ SOUND (1920s jazz record + crackle + room tone; projector in Game mode) ═════════════════════════
 const SND = { ctx: null, on: true, tracks: {} };
@@ -1180,7 +1188,23 @@ addEventListener('keyup', (e) => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 document.addEventListener('pointerlockchange', () => { const locked = document.pointerLockElement === renderer.domElement; document.body.classList.toggle('locked', locked); if (locked) { lockFail = null; showPause(false); lookHint(false); } else showPause(true); });
 document.addEventListener('mousemove', (e) => { if (document.pointerLockElement !== renderer.domElement) return; player.yaw -= e.movementX * 0.0022; player.pitch = Math.max(-1.35, Math.min(1.35, player.pitch - e.movementY * 0.0022)); });
-renderer.domElement.addEventListener('mousedown', () => { if (!joined || modalOpen) return; if (document.pointerLockElement !== renderer.domElement) { lock(); return; } interact(); });
+// Mouse: when the pointer is locked, a click opens what's under the crosshair. When it isn't (or the browser
+// won't lock it, e.g. inside an embedded preview), click-and-drag looks around and a plain click locks / opens.
+const mdrag = { on: false, x: 0, y: 0, moved: 0 };
+renderer.domElement.addEventListener('mousedown', (e) => {
+  if (!joined || modalOpen || TOUCH || e.button !== 0) return;
+  if (document.pointerLockElement === renderer.domElement) { interact(); return; }
+  Object.assign(mdrag, { on: true, x: e.clientX, y: e.clientY, moved: 0 });
+});
+addEventListener('mousemove', (e) => {
+  if (!mdrag.on || document.pointerLockElement === renderer.domElement) return;
+  const dx = e.clientX - mdrag.x, dy = e.clientY - mdrag.y; mdrag.x = e.clientX; mdrag.y = e.clientY; mdrag.moved += Math.abs(dx) + Math.abs(dy);
+  player.yaw -= dx * 0.004; player.pitch = Math.max(-1.35, Math.min(1.35, player.pitch - dy * 0.004));
+});
+addEventListener('mouseup', () => {
+  if (!mdrag.on) return; mdrag.on = false;
+  if (mdrag.moved < 6 && joined && !modalOpen) { if (hover) interact(); else lock(); }
+});
 $('#pause').addEventListener('click', (e) => { if (e.target.closest('#pause-snd')) { toggleSound(); return; } showPause(false); lock(); });
 $('#snd').addEventListener('click', () => toggleSound());
 // clicking anywhere outside the card fades it out and drops you back into the museum
@@ -1193,9 +1217,33 @@ function updateHover() {
   const h = ray.intersectObjects(interactables, false).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !h.object.userData.token || h.distance < 4.5; });
   hover = h ? h.object : null; const pr = $('#prompt');
   if (hover) { const u = hover.userData; const label = u.exhibit ? u.exhibit.title : u.kiosk ? 'Our presentation' : u.bookcase ? (secretOpen ? 'An open bookcase' : 'A suspicious bookcase…') : u.token ? 'Collect token' : '';
-    pr.innerHTML = `<b>Click</b>${esc(label)}`; pr.classList.add('show'); $('#crosshair').classList.add('on'); }
+    pr.innerHTML = `<b>${TOUCH ? 'Tap' : 'Click'}</b>${esc(label)}`; pr.classList.add('show'); $('#crosshair').classList.add('on'); }
   else { pr.classList.remove('show'); $('#crosshair').classList.remove('on'); }
 }
+// touch: left thumb stick walks, dragging anywhere else looks around, a quick tap opens what you tapped
+const joy = { x: 0, y: 0, id: null, cx: 0, cy: 0 };
+{
+  const pad = $('#joy'), knob = $('#joy i'), R = 46;
+  const moveJoy = (e) => { let dx = e.clientX - joy.cx, dy = e.clientY - joy.cy; const d = Math.hypot(dx, dy); if (d > R) { dx *= R / d; dy *= R / d; } joy.x = dx / R; joy.y = dy / R; knob.style.transform = `translate(${dx}px, ${dy}px)`; };
+  const endJoy = (e) => { if (e.pointerId !== joy.id) return; joy.id = null; joy.x = joy.y = 0; knob.style.transform = ''; };
+  pad.addEventListener('pointerdown', (e) => { e.preventDefault(); const r = pad.getBoundingClientRect(); joy.id = e.pointerId; joy.cx = r.left + r.width / 2; joy.cy = r.top + r.height / 2; pad.setPointerCapture(e.pointerId); moveJoy(e); });
+  pad.addEventListener('pointermove', (e) => { if (e.pointerId === joy.id) moveJoy(e); });
+  pad.addEventListener('pointerup', endJoy); pad.addEventListener('pointercancel', endJoy);
+  const looks = new Map(), cv = renderer.domElement;
+  cv.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' || !joined || modalOpen) return; enableTouch(); looks.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now() }); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', (e) => { const l = looks.get(e.pointerId); if (!l) return; player.yaw -= (e.clientX - l.x) * 0.0055; player.pitch = Math.max(-1.35, Math.min(1.35, player.pitch - (e.clientY - l.y) * 0.0055)); l.x = e.clientX; l.y = e.clientY; });
+  const endLook = (e) => { const l = looks.get(e.pointerId); if (!l) return; looks.delete(e.pointerId); if (e.type === 'pointerup' && performance.now() - l.t < 300 && Math.hypot(e.clientX - l.sx, e.clientY - l.sy) < 12) tapAt(e.clientX, e.clientY); };
+  cv.addEventListener('pointerup', endLook); cv.addEventListener('pointercancel', endLook);
+  $('#t-game').addEventListener('click', () => joined && !modalOpen && setGameMode(!gameMode));
+  $('#t-snd').addEventListener('click', () => toggleSound());
+}
+function tapAt(x, y) {
+  ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
+  const h = ray.intersectObjects(interactables, false).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !h.object.userData.token || h.distance < 4.5; });
+  if (h) { hover = h.object; interact(); }
+}
+// phones: on Enter, go full screen and hold landscape where the browser allows it
+function goLandscape() { if (!TOUCH) return; const el = document.documentElement; Promise.resolve(el.requestFullscreen?.({ navigationUI: 'hide' })).then(() => screen.orientation?.lock?.('landscape')).catch(() => { }); }
 function interact() {
   if (!hover) return; const u = hover.userData;
   if (u.exhibit) openExhibit(u.exhibit);
@@ -1264,12 +1312,13 @@ function setupJoin() {
 }
 function drawPreview() { if (!pv.s) return; if (pv.bean) pv.s.remove(pv.bean); pv.bean = makeBean(me.color, me.hat, ''); pv.s.add(pv.bean); }
 function join() {
-  joined = true; $('#join').classList.add('gone'); $('#hud').classList.add('show'); initSound(); $('#snd b').textContent = SND.on ? 'on' : 'off';
+  goLandscape(); joined = true; $('#join').classList.add('gone'); $('#hud').classList.add('show'); initSound(); $('#snd b').textContent = SND.on ? 'on' : 'off';
   if (db) { myRef = db.ref('players/' + uid); myRef.onDisconnect().remove(); lastSent.t = 0; }
   updateHud(); player.room = null;
   setTimeout(() => $('#controls').classList.add('show'), 450);
 }
 // controls card right after entering: "Got it", a click anywhere off it, or Enter / Esc / Space dismisses it and locks the mouse
+if (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches) enableTouch();
 function dismissControls() { if (!$('#controls').classList.contains('show')) return; $('#controls').classList.remove('show'); lock(() => lookHint(true)); }
 $('#controls').addEventListener('click', (e) => { if (e.target.id === 'got-it' || !e.target.closest('.card')) dismissControls(); });
 addEventListener('keydown', (e) => { if ($('#controls').classList.contains('show') && ['Enter', 'Escape', 'Space', 'NumpadEnter'].includes(e.code)) { e.preventDefault(); dismissControls(); } }, true);

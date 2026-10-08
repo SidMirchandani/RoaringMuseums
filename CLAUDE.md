@@ -28,12 +28,13 @@ Deployed with Firebase Hosting; multiplayer presence + token claims in Firebase 
 - A credit line is always fixed at the bottom of every screen: "11-2 Team C - Manroop Khabra, Aarav Kumar, Siddharth Mirchandani, Malvika Mishra" (index.html #credit).
 - Popups: no Prev/Next buttons. Centered card (not full screen), fades/scales in, media (image/video) ALWAYS on top of the text, see-through blurred dark background,
   closes on Q / Esc / Shift or clicking anywhere outside the card.
+- Phones/tablets (touch): landscape only (portrait shows a "turn your phone sideways" screen; Enter requests fullscreen + landscape lock where allowed). Left thumb stick walks, dragging the screen looks, tap opens; G and ♪ buttons; no pointer lock or pause card. Short screens get a compact join card, smaller HUD and side-by-side popups (`@media (max-height:500px)`). Touch mode turns on from `pointer: coarse` or the first touch (`enableTouch` in main.js).
 - Minimap: labeled rooms, follows the player. No map button, no expand.
 - Wall frames hold only portraits, political cartoons, photos/paintings and films (muted looping `VideoTexture`, sound in the popup). Text evidence (law excerpts, court quotes, charts, effects) lives inside popups. Overview info is signage, not framed art. Bibliography = click the Reference Room bookshelf.
 - One detailed procedural centerpiece per room (train, Soviet Ark in a glass case, Scales of Justice, platen press, moonshine still), clickable with a lectern placard.
 - Everything clickable has a glowing edge (9-slice ring on wall pieces, inverted hull on 3D objects), brighter under the crosshair; hidden in Game mode. The secret bookcase glows only on hover.
 - Sound: quiet PD jazz 78 + crackle + room tone from "Enter"; muffled behind Room 5's bookcase, loud in the Speakeasy, projector clatter in Game mode. **M** toggles.
-- Paused: Esc / Q / Shift unpause (Q/Shift re-lock; Esc shows "click to look around" and keyboard walking still works).
+- Only Esc pauses (a click never does — if the mouse can't lock, the "click to look around" hint shows instead). Paused: Esc / Q / Shift unpause (Q/Shift re-lock; Esc shows "click to look around" and keyboard walking still works).
 - No quiz questions on exhibit popups. **Game mode (G)**: whole scene turns sepia/film (shader patch via `SEPIA` uniform in `patchMaterial`, plus CSS grain overlay);
   plus grain, scratches, flicker, vignette (`FTIME`/`FRES` uniforms) and a CSS frame jitter; only the 5 tokens (one per room) stay colored orange/yellow and become visible + clickable. Clicking a token asks that room's 4-option why/how question (correct letter varies);
   correct → collected (Firebase transaction records the first collector), wrong → 10 s lockout.
