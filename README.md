@@ -42,6 +42,8 @@ far more than 5 representations Â· essential questions A1, A2 and D2 tagged on e
 
 ---
 
+**All the history content** (every room, exhibit text, quote, chart, source, Game mode question and the bibliography) is in [docs/CONTENT.md](docs/CONTENT.md).
+
 ## Run it locally
 ES modules need a web server (double-clicking `index.html` won't work):
 
@@ -85,7 +87,7 @@ assets/img/             exhibit images (public domain, from Wikimedia Commons, â
 assets/video/           short public-domain newsreel clips (MP4, 480p)
 assets/audio/           jazz record, crackle, room tone, projector loops
 assets/media-manifest.json  source + date of every video/audio file
-assets/tex/             floor textures (three.js examples, MIT) + noise
+assets/tex/             floor textures (three.js examples, MIT), damask + stucco wall textures (Poly Haven, CC0), noise
 assets/fonts/           Poppins, Playfair Display, Special Elite (OFL)
 vendor/three/           Three.js r160 (+ EXRLoader, BufferGeometryUtils, RoundedBoxGeometry)
 vendor/firebase/        Firebase compat SDK v10 (app, auth, database)
@@ -93,6 +95,9 @@ database.rules.json     Realtime Database security rules
 firebase.json           hosting + rules config
 docs/ASSIGNMENT.md      teacher's assignment, transcribed (original .doc alongside)
 docs/REQUIREMENTS.md    done list + prioritized to-do backlog from the owner's feedback
+docs/CONTENT.md         all the history content, room by room (generated: node tools/content-md.mjs)
+tools/content-md.mjs    regenerates docs/CONTENT.md from js/content.js
+serve.py                no-cache local server (python serve.py)
 docs/screenshots/       current look
 CLAUDE.md               context + design rules for Claude Code
 ```

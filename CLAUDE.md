@@ -4,6 +4,7 @@
 - `README.md` — full project context and how to run/deploy.
 - `docs/REQUIREMENTS.md` — what's done and the **prioritized to-do list from the owner's latest feedback**. Start there.
 - `docs/ASSIGNMENT.md` — the teacher's assignment (Team C objectives, EQs, rubric-ish requirements).
+- `docs/CONTENT.md` — all the history content (every room and exhibit's text, quotes, data, sources, token questions, bibliography). Generated from `js/content.js`; after any content change run `node tools/content-md.mjs`.
 
 ## What this is
 A browser-based first-person 3D museum about 1920s American society (Team C topic: "The Roaring Society", Savvas 12.6 / AP ch. 21).

@@ -1,7 +1,7 @@
 {
   "hosting": {
     "public": ".",
-    "ignore": ["firebase.json", "database.rules.json", "README.md", "CLAUDE.md", "serve.py", "docs/**", "**/.*"],
+    "ignore": ["firebase.json", "database.rules.json", "README.md", "CLAUDE.md", "serve.py", "tools/**", "docs/**", "**/.*"],
     "headers": [
       { "source": "**/*.@(html|js|json)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
     ]
