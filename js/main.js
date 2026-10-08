@@ -986,7 +986,7 @@ function setGameMode(on) {
   gameMode = on; document.body.classList.toggle('game', on);
   for (const o of Object.values(tokenObjs)) o.grp.visible = on && !myFound.has(o.t.id);
   $('#tok-pill').style.display = on ? '' : 'none';
-  toast(on ? '<b>Game mode</b> — five gold tokens are hidden, one in each room' : 'Game mode off');
+  toast(on ? '<b>Game Mode On</b> - Find the Tokens!' : 'Game Mode Off');
 }
 function openTokenQuestion(t) {
   const o = tokenObjs[t.id];
