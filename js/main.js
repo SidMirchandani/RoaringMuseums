@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js?v=1.10';
-import { IMAGES } from './images.js?v=1.10';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js?v=1.11';
+import { IMAGES } from './images.js?v=1.11';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -501,6 +501,177 @@ function sconces(r) {
 }
 function addLight(x, z, color, intensity, dist, y = WH - 4, decay = 1.4) { const l = new THREE.PointLight(color, intensity, dist, decay); l.position.set(x, y, z); scene.add(l); return l; }
 
+// ═════════════════════════ SPEAKEASY DANCERS ═════════════════════════
+// Giant shadows of the crowd, thrown up the walls by the candlelight: one canvas sprite sheet (8 frames × 5 scenes)
+// on a few flat planes, flickering with the room light. No real shadows.
+const DANCE_ROWS = 5;
+function danceSheet() {
+  const F = 8, CW = 288, CH = 320, c = mkCanvas(CW * F, CH * DANCE_ROWS), g = c.getContext('2d');
+  const line = (pts, w) => { g.lineWidth = w; g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.stroke(); };
+  const disc = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+  // two-bone limb from a toward target b; bend (±1) picks which side the elbow / knee pops out
+  const ik = (a, b, l1, l2, bend) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.max(1e-3, Math.hypot(dx, dy)), D = Math.min(d, l1 + l2 - 1e-3);
+    const t = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + D * D - l2 * l2) / (2 * l1 * D)))), e = Math.atan2(dy, dx) + bend * t;
+    return [[a[0] + Math.cos(e) * l1, a[1] + Math.sin(e) * l1], [a[0] + dx / d * D, a[1] + dy / d * D]];
+  };
+  const prop = (kind, hd, el, s) => {
+    const d = Math.hypot(hd[0] - el[0], hd[1] - el[1]), u = [(hd[0] - el[0]) / d, (hd[1] - el[1]) / d];
+    if (kind === 'glass') { g.beginPath(); g.moveTo(hd[0] - 9 * s, hd[1] - 16 * s); g.lineTo(hd[0] + 9 * s, hd[1] - 16 * s); g.lineTo(hd[0], hd[1] - 5 * s); g.fill(); line([[hd[0], hd[1] - 5 * s], [hd[0], hd[1] + 2 * s]], 2 * s); }
+    if (kind === 'bottle') { line([hd, [hd[0] + u[0] * 22 * s, hd[1] + u[1] * 22 * s]], 10 * s); line([hd, [hd[0] + u[0] * 34 * s, hd[1] + u[1] * 34 * s]], 4 * s); }
+    if (kind === 'holder') { const e = [hd[0] + 38 * s, hd[1] - 14 * s]; line([hd, e], 2.5 * s); disc(e[0], e[1], 2.5 * s); }
+  };
+  // One person standing on (x, y), scale s. o: lean (-1..1 toward the right), bob, tilt (head),
+  // fL/fR = feet relative to (x, y); hL/hR = hands relative to the shoulders, or HL/HR in absolute pixels;
+  // kL/kR, eL/eR = which way knees / elbows bend (or eL/eR as a fixed elbow point relative to the shoulders);
+  // lady (dress + bob + feather) or not (jacket + fedora); pL/pR = 'glass' | 'bottle' | 'holder' in that hand
+  const person = (x, y, s, o) => {
+    const lean = o.lean || 0, bob = o.bob || 0, P = (v) => [x + v[0] * s, y + v[1] * s];
+    const hip = P([lean * 10, -95 - bob]), sh = P([lean * 24, -150 - bob]), head = [sh[0] + (lean * 6 + (o.tilt || 0) * 8) * s, sh[1] - 24 * s];
+    for (const [side, f, kb] of [[-1, o.fL || [-14, 0], o.kL ?? 1], [1, o.fR || [14, 0], o.kR ?? -1]]) {
+      const h = [hip[0] + side * 7 * s, hip[1]], [k, ft] = ik(h, P(f), 48 * s, 48 * s, kb); line([h, k, ft], (o.lady ? 11 : 15) * s);
+    }
+    if (o.lady) {
+      // drop-waist dress that swishes
+      const sw = (o.swish || 0) * 10 * s; g.beginPath(); g.moveTo(sh[0] - 15 * s, sh[1]); g.lineTo(sh[0] + 15 * s, sh[1]);
+      g.lineTo(x + 31 * s + sw, y - (58 + bob) * s); g.lineTo(x - 31 * s + sw, y - (58 + bob) * s); g.closePath(); g.fill();
+    } else { line([hip, sh], 30 * s); g.fillRect(sh[0] - 18 * s, sh[1] - 2 * s, 36 * s, 60 * s); }
+    for (const [side, hnd, H, eb, pr] of [[-1, o.hL || [-20, 60], o.HL, o.eL ?? 1, o.pL], [1, o.hR || [20, 60], o.HR, o.eR ?? -1, o.pR]]) {
+      const a = [sh[0] + side * 13 * s, sh[1] + 3 * s], tgt = H || [sh[0] + hnd[0] * s, sh[1] + hnd[1] * s];
+      let el, hd;
+      if (Array.isArray(eb)) { el = [sh[0] + eb[0] * s, sh[1] + eb[1] * s]; hd = tgt; } else [el, hd] = ik(a, tgt, 34 * s, 31 * s, eb);
+      line([a, el, hd], 9 * s); if (pr) prop(pr, hd, el, s);
+    }
+    disc(head[0], head[1], 13 * s);
+    if (o.lady) {
+      g.beginPath(); g.ellipse(head[0], head[1] + 2 * s, 16 * s, 12 * s, 0, 0, Math.PI * 2); g.fill();
+      line([[head[0] + 6 * s, head[1] - 10 * s], [head[0] + 15 * s, head[1] - 36 * s]], 3 * s);
+    } else {
+      g.beginPath(); g.ellipse(head[0], head[1] - 9 * s, 22 * s, 4 * s, 0, 0, Math.PI * 2); g.fill();
+      g.fillRect(head[0] - 12 * s, head[1] - 26 * s, 24 * s, 17 * s);
+    }
+  };
+  const charleston = (p, lady) => {
+    const a = p * Math.PI * 2, sw = Math.sin(a), cs = Math.cos(a), kl = Math.max(0, sw), kr = Math.max(0, -sw);
+    return { lady, bob: Math.abs(sw) * 7, lean: sw * 0.12, swish: sw, kL: -1, kR: 1, fL: [-14 - kl * 40, -kl * 32], fR: [14 + kr * 40, -kr * 32], hL: [-34 - sw * 12, 34 - cs * 30], hR: [34 - sw * 12, 34 + cs * 30] };
+  };
+  // scenes: 0 a Charleston pair · 1 a swing couple holding hands · 2 a slow-dancing couple · 3 drinkers (a man with a glass, a flapper with a cigarette holder) · 4 a flapper dancing with her arms up and a man toasting with a bottle
+  const scenes = [
+    (p, y, s) => { person(CW * 0.29, y, s, charleston(p, true)); person(CW * 0.71, y, s, charleston(p + 0.5, false)); },
+    (p, y, s) => {
+      const a = p * Math.PI * 2, sw = Math.sin(a), cs = Math.cos(a), M = [CW / 2, y - (128 + cs * 8) * s], step = (k) => [[-16 + k * 14, -Math.max(0, k) * 12], [16 - k * 14, -Math.max(0, -k) * 12]];
+      const [aL, aR] = step(sw), [bL, bR] = step(-sw);
+      person(CW * 0.34 + sw * 8 * s, y, s, { lady: true, lean: 0.25, swish: -sw, bob: Math.abs(cs) * 4, fL: aL, fR: aR, HR: M, hL: [-36, -46 + cs * 18], eL: -1 });
+      person(CW * 0.66 - sw * 8 * s, y, s, { lean: -0.25, bob: Math.abs(cs) * 4, fL: bL, fR: bR, HL: M, hR: [30, 46 - sw * 10] });
+    },
+    (p, y, s) => {
+      const a = p * Math.PI * 2, sw = Math.sin(a), sway = sw * 12 * s, ax = CW / 2 - 24 * s + sway, bx = CW / 2 + 24 * s + sway;
+      person(ax, y, s, { lady: true, lean: 0.4, swish: sw, fL: [-14 + sw * 6, 0], fR: [12 + sw * 6, -Math.max(0, sw) * 8], HR: [bx - 2 * s, y - 152 * s], hL: [-40, -30], eL: -1 });
+      person(bx, y, s, { lean: -0.4, fL: [-12 + sw * 6, -Math.max(0, -sw) * 8], fR: [14 + sw * 6, 0], HL: [ax + 4 * s, y - 112 * s], hR: [22, 58] });
+    },
+    (p, y, s) => {
+      const a = p * Math.PI * 2, lift = (1 - Math.cos(a)) / 2, puff = (1 - Math.cos(a + 2.2)) / 2, mix = (u, v, t) => [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t];
+      person(CW * 0.3, y, s, { lean: Math.sin(a) * 0.08, tilt: lift * 0.5, fL: [-16, 0], fR: [16, 0], hL: [-16, 58], hR: mix([26, 50], [4, -20], lift), eR: mix([30, 26], [36, 4], lift), pR: 'glass' });
+      person(CW * 0.69, y, s, { lady: true, lean: Math.sin(a + 1) * 0.12, swish: Math.sin(a + 1), fL: [-10, 0], fR: [14, -4], hL: [-26, 40], pL: 'glass', hR: mix([30, 24], [8, -16], puff), eR: mix([30, 14], [32, 2], puff), pR: 'holder' });
+    },
+    (p, y, s) => {
+      const a = p * Math.PI * 2, sw = Math.sin(a), cs = Math.cos(a), f = charleston(p, true);
+      person(CW * 0.3, y, s, { ...f, hL: [-26, -74 + cs * 12], hR: [26, -74 - cs * 12], eL: -1, eR: 1 });
+      person(CW * 0.71, y, s, { lean: -sw * 0.1, bob: Math.abs(sw) * 4, fL: [-16, -Math.max(0, sw) * 16], fR: [16, -Math.max(0, -sw) * 16], hR: [34, -32 + sw * 8], eR: 1, pR: 'bottle', hL: [-24, 40], eL: [-34, 20] });
+    },
+  ];
+  g.fillStyle = g.strokeStyle = '#fff'; g.lineCap = g.lineJoin = 'round';
+  for (let row = 0; row < DANCE_ROWS; row++) for (let f = 0; f < F; f++) {
+    g.save(); g.translate(f * CW, row * CH); g.beginPath(); g.rect(0, 0, CW, CH); g.clip(); g.filter = 'blur(3px)';
+    scenes[row](f / F, CH - 6, 1.38); g.restore();
+  }
+  return c;
+}
+function danceShadows(flicker) {
+  const sheet = canvasTex(danceSheet(), false), H = 9.6, W = H * 288 / 320, dancers = [];
+  // the candlelight pooled on the wall behind the crowd, so the shadows have something to darken
+  const glowM = new THREE.MeshBasicMaterial({ map: M.washTex, color: 0xffa860, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  // [wall centre x (m), wall, scene, frames per second, drift]: one scene each side of the doorway on the north wall,
+  // three overlapping along the back wall behind the bar (the side walls hold the framed pictures)
+  const nz = ROOMS.speak.y0 * T, sz = (ROOMS.speak.y1 + 1) * T;
+  for (const [cx, side, row, fps, drift] of [[175.5, 'N', 0, 8, 0.12], [187.5, 'N', 1, 6, 0.12], [175.7, 'S', 3, 4, 0.3], [181.5, 'S', 2, 4, 0.3], [187.3, 'S', 4, 7, 0.3]]) {
+    const tex = sheet.clone(); tex.repeat.set(1 / 8, 1 / DANCE_ROWS); tex.offset.y = (DANCE_ROWS - 1 - row) / DANCE_ROWS; tex.needsUpdate = true;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(W, H).translate(0, H / 2, 0), mat), grp = new THREE.Group();
+    grp.position.set(cx, 0, side === 'N' ? nz + 0.05 + dancers.length * 0.004 : sz - 0.05 - dancers.length * 0.004); grp.rotation.y = side === 'N' ? 0 : Math.PI;
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.25, H * 1.15).translate(0, H * 0.45, -0.02), glowM); glow.renderOrder = 1; mesh.renderOrder = 2;
+    grp.add(glow, mesh); scene.add(grp); dancers.push({ tex, mat, mesh, fps, drift, seed: dancers.length * 0.41 + row * 0.23 });
+  }
+  animated.push((t) => {
+    const k = flicker.intensity / 58;
+    for (const d of dancers) {
+      d.tex.offset.x = Math.floor(t * d.fps + d.seed * 8) % 8 / 8;
+      d.mesh.position.x = Math.sin(t * 0.3 + d.seed * 9) * d.drift; // drifting a little as they move
+      d.mesh.scale.setScalar(1 + 0.04 * Math.sin(t * 0.6 + d.seed * 5)); // nearer / farther from the candles
+      d.mat.opacity = 0.62 * k;
+    }
+    glowM.opacity = 0.5 * k;
+  });
+  speakeasyMotion(flicker, sheet);
+}
+// Speakeasy light show: a turning mirror ball throwing spots over every wall and the floor, colored spotlight pools roaming
+// the dance floor, and crowd shadows sliding along both side walls.
+// All flat additive / transparent quads moved on the CPU; only updated while you're in (or next to) the Speakeasy.
+function speakeasyMotion(flicker, sheet) {
+  const r = ROOMS.speak, X0 = r.x0 * T, X1 = (r.x1 + 1) * T, Z0 = r.y0 * T, Z1 = (r.y1 + 1) * T, cx = (X0 + X1) / 2, cz = (Z0 + Z1) / 2 - 1, BY = 7.4;
+  const DOOR_X0 = 60 * T - 0.2, DOOR_X1 = 61 * T + 0.2, near = () => player.room === 'speak' || player.room === 'w5';
+  // ── the mirror ball, on a chain from the ceiling
+  const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 2), new THREE.MeshStandardMaterial({ color: 0xd8d4cc, metalness: 1, roughness: 0.18, flatShading: true, emissive: 0x6a5a40, emissiveIntensity: 0.6 }));
+  ball.position.set(cx, BY, cz); scene.add(ball);
+  scene.add(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, WH - BY - 0.4, 5).translate(cx, BY + 0.4 + (WH - BY - 0.4) / 2, cz), M.black));
+  // ── mirror-ball spots: rays from the ball, landed on whichever wall / floor they hit first
+  const N = 72, dirs = [], dotM = new THREE.MeshBasicMaterial({ map: M.washTex, color: 0xfff0d8, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  for (let i = 0; i < N; i++) { const y = -0.95 + 1.15 * (i + 0.5) / N, rr = Math.sqrt(1 - y * y), a = i * 2.39996; dirs.push(new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr)); }
+  const dots = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), dotM, N); dots.frustumCulled = false; scene.add(dots);
+  const tints = [0xfff2dc, 0xffc890, 0xffa0a0, 0xc8e0ff, 0xffe0a0]; for (let i = 0; i < N; i++) dots.setColorAt(i, new THREE.Color(tints[i % tints.length]));
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), pos = new THREE.Vector3(), scl = new THREE.Vector3(), d = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  const faces = [[new THREE.Vector3(1, 0, 0), X0 + 0.04], [new THREE.Vector3(-1, 0, 0), -(X1 - 0.04)], [new THREE.Vector3(0, 0, 1), Z0 + 0.04], [new THREE.Vector3(0, 0, -1), -(Z1 - 0.04)], [new THREE.Vector3(0, 1, 0), 0.03]];
+  const o = new THREE.Vector3(cx, BY, cz), zAxis = new THREE.Vector3(0, 0, 1);
+  // ── colored spotlight pools roaming the dance floor
+  const pools = [0xffa050, 0xff6a70, 0xffd070].map((c, i) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(5, 5).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: M.washTex, color: c, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+    m.position.y = 0.04 + i * 0.003; scene.add(m); return m;
+  });
+  const rowTex = (row) => { const t = sheet.clone(); t.repeat.set(1 / 8, 1 / DANCE_ROWS); t.offset.y = (DANCE_ROWS - 1 - row) / DANCE_ROWS; t.needsUpdate = true; return t; };
+  const shadowMat = (row) => new THREE.MeshBasicMaterial({ map: rowTex(row), color: 0x000000, transparent: true, opacity: 0.45, depthWrite: false });
+  // ── crowd shadows sliding along the side walls (over the framed pictures, like a real passing crowd)
+  const SW = 4.9, SH = 6.6, wallSh = [];
+  for (const [side, row, speed] of [['W', 3, 0.9], ['W', 0, 0.9], ['E', 1, -0.8], ['E', 4, -0.8]]) {
+    const mat = shadowMat(row), mesh = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH).translate(0, SH / 2, 0), mat), grp = new THREE.Group();
+    grp.position.set(side === 'W' ? X0 + 0.18 : X1 - 0.18, 0, 0); grp.rotation.y = side === 'W' ? Math.PI / 2 : -Math.PI / 2; grp.add(mesh); scene.add(grp);
+    mesh.renderOrder = 3; wallSh.push({ grp, mat, speed, fps: 6, seed: wallSh.length * 0.5, phase: (wallSh.length % 2) * 0.5 });
+  }
+  const span = Z1 - Z0 + SW;
+  animated.push((t) => {
+    if (!near()) return;
+    const k = flicker.intensity / 58, spin = t * 0.35;
+    ball.rotation.y = spin;
+    // mirror-ball spots
+    for (let i = 0; i < N; i++) {
+      d.copy(dirs[i]).applyAxisAngle(up, spin); let best = Infinity, n = null;
+      for (const [fn, c] of faces) { const den = fn.dot(d); if (den >= -1e-4) continue; const tt = -(fn.dot(o) - c) / den; if (tt > 0 && tt < best) { best = tt; n = fn; } }
+      pos.copy(o).addScaledVector(d, best);
+      if (!n || (n === faces[2][0] && pos.x > DOOR_X0 && pos.x < DOOR_X1)) { dots.setMatrixAt(i, m4.makeScale(0, 0, 0)); continue; } // none in the open doorway
+      q.setFromUnitVectors(zAxis, n); const s = 0.4 + best * 0.05; scl.set(s, s, 1);
+      dots.setMatrixAt(i, m4.compose(pos, q, scl));
+    }
+    dots.instanceMatrix.needsUpdate = true; dotM.opacity = 0.85 * k;
+    // spotlight pools
+    pools.forEach((p, i) => { p.position.x = cx + Math.sin(t * (0.31 + i * 0.07) + i * 2) * (X1 - X0) * 0.32; p.position.z = cz + 0.5 + Math.sin(t * (0.43 + i * 0.05) + i) * (Z1 - Z0) * 0.22; p.material.opacity = 0.38 * k; });
+    // side-wall shadows slide past and wrap around
+    for (const w of wallSh) {
+      const u = ((t * Math.abs(w.speed) / span + w.phase) % 1) * span - SW / 2;
+      w.grp.position.z = w.speed > 0 ? Z0 + u : Z1 - u;
+      w.mat.map.offset.x = Math.floor(t * w.fps + w.seed * 8) % 8 / 8; w.mat.opacity = 0.5 * k;
+    }
+  });
+}
+
 function furnishRoom(rk, r) {
   const [cx, cz] = roomCenter(r), w = (r.x1 - r.x0 + 1) * T, d = (r.y1 - r.y0 + 1) * T;
   const M2 = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 });
@@ -519,6 +690,7 @@ function furnishRoom(rk, r) {
   if (rk === 'speak') {
     const l1 = addLight(cx - 3, cz, 0xffa060, 60, 16, 3.6); addLight(cx + 4, cz, 0xff8a50, 45, 16, 3.6);
     animated.push((t) => { l1.intensity = 58 + Math.sin(t * 7) * 3 + Math.sin(t * 13) * 2; });
+    danceShadows(l1);
     const barX = (58 + 2.5) * T, barZ = 21 * T + T / 2;
     scene.add(new THREE.Mesh(new RoundedBoxGeometry(5 * T, 1.15, 1.1, 2, 0.06).translate(barX, 0.575, barZ), M.darkwood));
     scene.add(new THREE.Mesh(new THREE.BoxGeometry(5 * T + 0.2, 0.06, 1.3).translate(barX, 1.17, barZ), M.brass));

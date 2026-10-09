@@ -23,7 +23,7 @@ interactive, self-guided piece: walk the rooms, click artifacts, find secret roo
 | **Room 5 - Prohibition** | Centerpiece: copper moonshine still. Dry crusade, Wheeler, Volstead, raid film, speakeasy painting, Capone, cartoons, intended vs. unintended effects, repeal |
 | **Reference Room** (end) | Click the card catalog for the Works Cited (MLA) + image/film credits |
 | **Secret: The Hideout** | Off Room 2's north wall: a hidden radical print shop (mimeograph, raid front page, Goldman & Berkman pamphlet, Ellis Island photo) |
-| **Secret: The Speakeasy** | Through the doorway on Room 5's south wall |
+| **Secret: The Speakeasy** | Through the doorway on Room 5's south wall: a bar, candlelit tables, loud jazz, and giant flickering shadows of the crowd on the walls (couples dancing the Charleston, swing and a slow dance, people drinking and toasting), a turning mirror ball scattering light spots over the walls and floor, roaming colored spotlights, and crowd shadows sliding along the side walls |
 
 Each room's entry banner names the Team C SWBAT it covers. Every exhibit popup also shows the WWI "Effacts" (class handout) it illustrates.
 
