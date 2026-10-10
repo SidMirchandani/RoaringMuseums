@@ -29,7 +29,7 @@ Each room's entry banner names the Team C SWBAT it covers. Every exhibit popup a
 
 **Controls:** WASD / arrows to move · mouse to look · click anything that glows · × (or click outside) to close a popup · **G** Game mode · **M** music on/off · Esc to pause (click to unpause).
 
-**On a phone or tablet:** landscape only. Left thumb stick to walk, drag to look, tap anything that glows, tap outside a popup to close it; **G** and **♪** buttons on the right.
+**On a phone or tablet:** landscape only. Left thumb stick to walk, drag to look, tap anything that glows (or near it - no crosshair needed; a ring shows your tap registered), tap outside a popup to close it; **G** and **♪** buttons on the right.
 
 **Sound:** a public-domain 1920s jazz 78 plays quietly with record crackle and room tone (starts on "Enter the museum"). It's muffled near Room 5's south doorway and loud in the Speakeasy; Game mode adds projector clatter.
 

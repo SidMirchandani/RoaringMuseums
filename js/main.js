@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js?v=1.11';
-import { IMAGES } from './images.js?v=1.11';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js?v=1.12';
+import { IMAGES } from './images.js?v=1.12';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -854,7 +854,9 @@ function buildExhibit(ex) {
   };
   if (!ex.video) { showImage(); return; }
   // film: plays muted and looping on the wall (only while you're in its room); with sound in the popup
-  const v = document.createElement('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', crossOrigin: 'anonymous' }); v.setAttribute('muted', '');
+  // only the first frame loads up front (not all ~13 MB of film); the rest streams once you walk into its room
+  const v = document.createElement('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'metadata', crossOrigin: 'anonymous' }); v.setAttribute('muted', '');
+  v.addEventListener('loadedmetadata', () => { if (v.readyState < 2) v.currentTime = 0.001; }, { once: true });
   v.addEventListener('loadeddata', () => {
     const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace;
     picMat.map = t; picMat.emissiveMap = t; picMat.color.set(0xffffff); picMat.emissiveIntensity = 0.32; picMat.needsUpdate = true;
@@ -1326,6 +1328,11 @@ function roomBanner(rk) {
   if (r.hidden && !visited.has(rk)) toast(`Secret discovered: <b>${esc(r.name)}</b>`);
   visited.add(rk); save();
 }
+// the entry banner's x hides it early (with the mouse locked, a click on nothing does the same)
+const hideBanner = () => { clearTimeout(bannerTimer); $('#banner').classList.remove('show'); };
+const bannerUp = () => $('#banner').classList.contains('show');
+$('#bclose').addEventListener('click', (e) => { e.stopPropagation(); hideBanner(); });
+$('#bclose').addEventListener('pointerdown', (e) => e.stopPropagation());
 
 // Popup card: centered, see-through blurred background, media on top of the text
 function openPanel(html, size = '') {
@@ -1372,7 +1379,7 @@ function openExhibit(ex) {
     <div class="m-text">${ex.body ? `<ul class="pts">${ex.body.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}${extra}${ex.source ? `<div class="src"><b>Source</b> ${esc(ex.source)}</div>` : ''}</div>
     <div class="m-bar"><span class="hint">${closeHint()}</span></div>`, ex.bibliography ? 'wide' : '');
   openEx = ex;
-  const vid = $('#panel video'); if (vid) { vid.volume = 0.9; vid.onerror = () => { ex._hasVideo = false; vid.closest('.media').outerHTML = mediaHTML(ex); }; }
+  const vid = $('#panel video'); if (vid) { vid.volume = 0.9; vid.muted = !SND.on; vid.onerror = () => { ex._hasVideo = false; vid.closest('.media').outerHTML = mediaHTML(ex); }; }
 }
 // Pointer lock can fail (Chrome refuses a re-lock right after Esc, or without a gesture): fall back to the "click to look around" hint - a click never brings up the pause card; only Esc does
 let lockFail = null;
@@ -1382,16 +1389,16 @@ function showPause(v) { const s = !!(v && joined && !modalOpen && !TOUCH); $('#p
 function lookHint(v) { $('#lookhint').classList.toggle('show', !!(v && joined && !modalOpen && !TOUCH && document.pointerLockElement !== renderer.domElement)); }
 
 // ═════════════════════════ SOUND (1920s jazz record + crackle + room tone; projector in Game mode) ═════════════════════════
-const SND = { ctx: null, on: true, tracks: {} };
+const SND = { ctx: null, on: true, tracks: {}, vol: 0.75 }; // vol: master level of the music + ambience
 try { SND.on = localStorage.getItem('rs_sound') !== 'off'; } catch (e) { }
 function initSound() {
   const AC = window.AudioContext || window.webkitAudioContext; if (SND.ctx || !AC) return;
-  const ctx = SND.ctx = new AC(); SND.master = ctx.createGain(); SND.master.gain.value = SND.on ? 1 : 0; SND.master.connect(ctx.destination);
+  const ctx = SND.ctx = new AC(); SND.master = ctx.createGain(); SND.master.gain.value = SND.on ? SND.vol : 0; SND.master.connect(ctx.destination);
   const track = (name, url, filter) => {
     const el = new Audio(url); el.loop = true; el.preload = 'auto';
     const gain = ctx.createGain(); gain.gain.value = 0; let node = ctx.createMediaElementSource(el);
     if (filter) { SND.filter = ctx.createBiquadFilter(); SND.filter.type = 'lowpass'; SND.filter.frequency.value = 16000; node.connect(SND.filter); node = SND.filter; }
-    node.connect(gain); gain.connect(SND.master); el.play().catch(() => { }); SND.tracks[name] = { el, gain };
+    node.connect(gain); gain.connect(SND.master); if (SND.on) el.play().catch(() => { }); SND.tracks[name] = { el, gain };
   };
   track('jazz', 'assets/audio/jazz.mp3', true); track('crackle', 'assets/audio/crackle.mp3'); track('room', 'assets/audio/roomtone.mp3'); track('proj', 'assets/audio/projector.mp3');
 }
@@ -1409,7 +1416,10 @@ function updateSound() {
 }
 function toggleSound(v = !SND.on) {
   SND.on = v; try { localStorage.setItem('rs_sound', v ? 'on' : 'off'); } catch (e) { }
-  if (SND.ctx) { SND.ctx.resume?.(); SND.master.gain.setTargetAtTime(v ? 1 : 0, SND.ctx.currentTime, 0.1); }
+  // off really means off: the tracks are paused (not just turned down) and a playing popup film is muted too
+  if (SND.ctx) { SND.ctx.resume?.(); SND.master.gain.setTargetAtTime(v ? SND.vol : 0, SND.ctx.currentTime, 0.1); }
+  for (const { el } of Object.values(SND.tracks)) { if (v) el.play().catch(() => { }); else el.pause(); }
+  const pv = $('#panel video'); if (pv) pv.muted = !v;
   $('#snd b').textContent = v ? 'on' : 'off'; toast(v ? '♪ Music on' : 'Music off · press <b>M</b> to turn it back on', 1800);
 }
 
@@ -1484,7 +1494,7 @@ document.addEventListener('mousemove', (e) => { if (document.pointerLockElement 
 const mdrag = { on: false, x: 0, y: 0, moved: 0 };
 renderer.domElement.addEventListener('mousedown', (e) => {
   if (!joined || modalOpen || TOUCH || e.button !== 0) return;
-  if (document.pointerLockElement === renderer.domElement) { interact(); return; }
+  if (document.pointerLockElement === renderer.domElement) { if (!hover && bannerUp()) hideBanner(); else interact(); return; }
   Object.assign(mdrag, { on: true, x: e.clientX, y: e.clientY, moved: 0 });
 });
 addEventListener('mousemove', (e) => {
@@ -1503,7 +1513,7 @@ $('#modal').addEventListener('mousedown', (e) => { if (!e.target.closest('#panel
 
 let hover = null; const ray = new THREE.Raycaster(); ray.far = 7; const CENTER = new THREE.Vector2(0, 0);
 function updateHover() {
-  if (!joined || modalOpen) { hover = null; return; }
+  if (!joined || modalOpen || TOUCH) { hover = null; return; }
   ray.setFromCamera(CENTER, camera);
   const h = ray.intersectObjects(interactables, false).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !h.object.userData.token || h.distance < 4.5; });
   hover = h ? h.object : null; const pr = $('#prompt');
@@ -1528,9 +1538,21 @@ const joy = { x: 0, y: 0, id: null, cx: 0, cy: 0 };
   $('#t-game').addEventListener('click', () => joined && !modalOpen && setGameMode(!gameMode));
   $('#t-snd').addEventListener('click', () => toggleSound());
 }
+// No crosshair on touch: a tap opens whatever is at or near the finger (rings of rays out to ~60 px, nearest ring wins),
+// and a ring pops where you tapped so you know it registered.
+const TAP_RINGS = [[0, 1], [30, 8], [60, 12]], tapV = new THREE.Vector2();
 function tapAt(x, y) {
-  ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
-  const h = ray.intersectObjects(interactables, false).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !h.object.userData.token || h.distance < 4.5; });
+  let h = null;
+  for (const [r, n] of TAP_RINGS) {
+    for (let i = 0; i < n && !h; i++) {
+      const a = i / n * Math.PI * 2, px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+      ray.setFromCamera(tapV.set(px / innerWidth * 2 - 1, -(py / innerHeight) * 2 + 1), camera);
+      h = ray.intersectObjects(interactables, false).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !h.object.userData.token || h.distance < 4.5; });
+    }
+    if (h) break;
+  }
+  const fx = document.createElement('div'); fx.className = 'tapfx' + (h ? ' hit' : ''); fx.style.left = x + 'px'; fx.style.top = y + 'px';
+  fx.addEventListener('animationend', () => fx.remove()); document.body.appendChild(fx);
   if (h) { hover = h.object; interact(); }
 }
 // phones: on Enter, go full screen and hold landscape where the browser allows it
@@ -1553,6 +1575,66 @@ function burst(pos) {
   animated.push(fn);
 }
 
+// ═════════════════════════ DOORWAY CULLING ═════════════════════════
+// Rooms only see each other through the 1-tile door corridors, so every frame we work out which rooms the camera can
+// actually see - top-down, the view wedge narrowed through each doorway's two openings in turn - and skip drawing the
+// rest. Exact, not a guess: a room is skipped only when no sight line reaches it (the walls would hide it anyway).
+// Lights, avatars and museum-wide meshes (merged floors / walls) stay where they are and are always drawn.
+const cull = { groups: {}, links: {}, doorAt: {}, on: false }, cullV = new THREE.Vector3(), cullD = new THREE.Vector3();
+function setupCulling() {
+  for (const k of Object.keys(ROOMS)) { cull.groups[k] = new THREE.Group(); cull.links[k] = []; }
+  for (const d of DOORS) {
+    const xs = d.tiles.map((t) => t[0]), ys = d.tiles.map((t) => t[1]), horiz = ys.every((y) => y === ys[0]);
+    const lo = Math.min(...(horiz ? xs : ys)), hi = Math.max(...(horiz ? xs : ys)), c = horiz ? ys[0] : xs[0];
+    const cell = (i) => horiz ? roomGrid[c][i] : roomGrid[i][c], a = cell(lo - 1), b = cell(hi + 1);
+    const seg = (i) => horiz ? [i * T, c * T, i * T, (c + 1) * T] : [c * T, i * T, (c + 1) * T, i * T]; // an opening, x1 z1 x2 z2
+    const sa = seg(lo), sb = seg(hi + 1); if (!cull.links[a] || !cull.links[b]) continue;
+    cull.links[a].push({ to: b, segs: [sa, sb] }); cull.links[b].push({ to: a, segs: [sb, sa] });
+    for (const [x, y] of d.tiles) cull.doorAt[y * GW + x] = { a, b, sa, sb };
+  }
+  const box = new THREE.Box3(), M = 0.6;
+  for (const o of [...scene.children]) {
+    if (o.isLight || o.isCamera) continue;
+    let cone = false; o.traverse((c) => { if (c.material === coneMat) cone = true; }); if (cone) continue; // light cones ignore fog and glow from afar: always drawn
+    box.setFromObject(o); if (box.isEmpty()) continue;
+    const k = Object.keys(ROOMS).find((k) => { const r = ROOMS[k]; return box.min.x >= r.x0 * T - M && box.max.x <= (r.x1 + 1) * T + M && box.min.z >= r.y0 * T - M && box.max.z <= (r.y1 + 1) * T + M; });
+    if (k) cull.groups[k].add(o);
+  }
+  for (const g of Object.values(cull.groups)) scene.add(g);
+  cull.on = true;
+}
+const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+function updateCulling() {
+  if (!cull.on) return;
+  const groups = Object.values(cull.groups), p = camera.position, cell = roomGrid[Math.floor(p.z / T)]?.[Math.floor(p.x / T)];
+  // the view wedge, as angles around "straight ahead" (yaw): the four corner rays of the frustum, flattened onto the floor
+  const dir = camera.getWorldDirection(cullD), fwd = Math.atan2(dir.z, dir.x); let lo = Infinity, hi = -Infinity, all = !cell;
+  const th = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), tw = th * camera.aspect;
+  for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+    cullV.set(sx * tw, sy * th, -1).applyQuaternion(camera.quaternion);
+    if (cullV.x * Math.cos(fwd) + cullV.z * Math.sin(fwd) <= 0.01) { all = true; break; } // looking steeply up / down: draw everything
+    const a = wrapA(Math.atan2(cullV.z, cullV.x) - fwd); lo = Math.min(lo, a); hi = Math.max(hi, a);
+  }
+  if (all) { for (const g of groups) g.visible = true; return; }
+  lo -= 0.05; hi += 0.05;
+  const span = ([x1, z1, x2, z2]) => {
+    const a = wrapA(Math.atan2(z1 - p.z, x1 - p.x) - fwd), b = wrapA(Math.atan2(z2 - p.z, x2 - p.x) - fwd);
+    return Math.abs(a - b) > Math.PI - 0.02 ? [-Math.PI, Math.PI] : [Math.min(a, b) - 0.03, Math.max(a, b) + 0.03]; // standing in the opening: it covers everything
+  };
+  // a room lying wholly past the fog's far end draws as flat fog color, exactly like the wall behind it: skip it too
+  const fogged = (k) => { const r = ROOMS[k]; let d = Infinity; for (const x of [r.x0 * T, (r.x1 + 1) * T]) for (const z of [r.y0 * T, (r.y1 + 1) * T]) for (const y of [0, WH]) d = Math.min(d, (x - p.x) * dir.x + (y - p.y) * dir.y + (z - p.z) * dir.z); return d > scene.fog.far; };
+  const seen = new Set();
+  const walk = (room, from, l, h, segs = []) => {
+    for (const s of segs) { const [a, b] = span(s); l = Math.max(l, a); h = Math.min(h, b); if (l >= h) return; }
+    if (!fogged(room)) seen.add(room);
+    for (const L of cull.links[room]) if (L.to !== from) walk(L.to, room, l, h, L.segs);
+  };
+  if (cell === 'hall') { const d = cull.doorAt[Math.floor(p.z / T) * GW + Math.floor(p.x / T)]; if (d) { walk(d.a, d.b, lo, hi, [d.sa]); walk(d.b, d.a, lo, hi, [d.sb]); } else seen.add(null); }
+  else walk(cell, null, lo, hi);
+  if (seen.has(null)) { for (const g of groups) g.visible = true; return; }
+  for (const [k, g] of Object.entries(cull.groups)) g.visible = seen.has(k);
+}
+
 // ═════════════════════════ LOOP ═════════════════════════
 const clock = new THREE.Clock(); let mmTimer = 0;
 function frame() {
@@ -1565,6 +1647,7 @@ function frame() {
   if (joined && rk && rk !== 'hall' && rk !== player.room) { player.room = rk; roomBanner(rk); }
   animated.forEach((f) => f(time, dt)); animateOthers(dt, time); netTick(performance.now()); updateHover(); updateGlows(dt, time);
   SEPIA.value += ((gameMode ? 1 : 0) - SEPIA.value) * (1 - Math.exp(-dt * 3));
+  camera.updateMatrixWorld(); updateCulling();
   renderer.render(scene, camera);
   mmTimer += dt; if (mmTimer > 0.1 && joined) { mmTimer = 0; drawMiniMap(); syncWallVideos(); updateSound(); }
 }
@@ -1623,7 +1706,8 @@ addEventListener('keydown', (e) => { if ($('#controls').classList.contains('show
   scene.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if ('envMapIntensity' in m && !m.userData.envDim) { m.envMapIntensity *= 0.18; m.userData.envDim = true; } m.dithering = true; }); });
   renderer.getDrawingBufferSize(FRES.value);
   renderer.compile(scene, camera);
+  setupCulling();
   $('#loading').classList.add('gone');
   frame();
-  window.__museum = { teleport, player, scene, camera, renderer, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
+  window.__museum = { teleport, player, scene, camera, renderer, updateCulling, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
 })();

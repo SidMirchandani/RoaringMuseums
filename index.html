@@ -106,6 +106,10 @@ kbd{display:inline-block;border:1px solid rgba(212,173,85,.55);border-radius:4px
 #hint{position:absolute;left:16px;bottom:30px;font-size:12px;color:rgba(246,236,210,.8);line-height:1.9;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 #banner{position:absolute;left:50%;top:14%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .8s,transform .8s;pointer-events:none;padding:18px 48px;border-radius:16px;background:rgba(14,16,24,.5);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.45)}
 #banner.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+#bclose{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(212,173,85,.55);background:rgba(14,16,24,.6);color:var(--cream);cursor:pointer;padding:0;pointer-events:none}
+#banner.show #bclose{pointer-events:auto}
+#bclose:hover{background:rgba(212,173,85,.2);color:#fff}
+#bclose::before,#bclose::after{width:11px;margin-left:-5.5px}
 #banner small{letter-spacing:7px;color:var(--gold2);font-size:12px;text-transform:uppercase;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 #banner h1{font-family:"Playfair Display",serif;font-size:clamp(30px,5vw,58px);color:#fff;margin:4px 0;white-space:nowrap}
 #banner em{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold2);font-size:19px;text-shadow:0 2px 12px rgba(0,0,0,.9)}
@@ -147,7 +151,10 @@ body.game #gm{display:inline-block;color:#f0b43a}
 #modal.show{visibility:visible;opacity:1}
 .pwrap{position:relative;transform:translateY(14px) scale(.94);transition:transform .32s cubic-bezier(.2,1,.3,1)}
 #modal.show .pwrap{transform:none}
-#pclose{position:absolute;top:12px;right:16px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(212,173,85,.55);background:rgba(14,16,24,.6);color:var(--cream);font-size:19px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0 0 2px}
+#pclose{position:absolute;top:12px;right:16px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(212,173,85,.55);background:rgba(14,16,24,.6);color:var(--cream);cursor:pointer;padding:0}
+/* the x is two bars drawn dead-centre (a text glyph sits off-centre in most fonts) */
+.xbtn::before,.xbtn::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:2px;margin:-1px 0 0 -6.5px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
+.xbtn::after{transform:rotate(-45deg)}
 #pclose:hover{background:rgba(212,173,85,.2);color:#fff}
 .panel{width:min(650px,calc(100vw - 32px));max-height:min(78vh,780px);overflow:auto;padding:22px 26px 16px;border-radius:14px;background:rgba(14,16,24,.55);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(212,173,85,.55);box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .panel.narrow{width:min(480px,calc(100vw - 32px))}
@@ -242,7 +249,7 @@ code{font-family:monospace;color:var(--gold2)}
   #controls .card{padding:14px 22px 12px}#controls h2{font-size:22px;margin-bottom:4px}#controls table{font-size:12.5px;border-spacing:10px 3px}#controls .enter{margin-top:8px}
   .chip{top:8px;left:8px;padding:5px 10px;font-size:12px}.pills{top:8px;right:8px;gap:5px}.pill{padding:5px 9px;font-size:11px}
   body #minimap{width:118px;height:118px}body .mapcard{right:8px;bottom:22px}
-  #banner{padding:10px 28px;top:16%}#banner h1{font-size:30px}#banner em{font-size:15px}
+  #banner{padding:10px 36px;top:16%}#bclose{top:6px;right:6px;width:22px;height:22px}#banner h1{font-size:30px}#banner em{font-size:15px}
   .panel{max-height:calc(100vh - 44px);width:min(860px,calc(100vw - 110px));padding:14px 18px 10px}.m-text p{font-size:14px;line-height:1.55}.panel h2{font-size:24px}
   .panel:has(> .media){display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:18px;align-items:start}
   .panel:has(> .media)>*{grid-column:2}.panel:has(> .media)>.media{grid-column:1;grid-row:1 / span 8;position:sticky;top:0;margin:0}
@@ -253,7 +260,11 @@ code{font-family:monospace;color:var(--gold2)}
 #joy,#tbtns,#rotate{display:none}
 body.touch #hud.show #joy{display:block}
 body.touch #hud.show #tbtns{display:flex}
-body.touch #hint,body.touch #lookhint{display:none}
+body.touch #hint,body.touch #lookhint,body.touch #crosshair,body.touch #prompt{display:none}
+/* touch: a ring where you tapped - gold when it opened something, faint white when it didn't */
+.tapfx{position:fixed;z-index:26;width:56px;height:56px;margin:-28px;border-radius:50%;pointer-events:none;border:2px solid rgba(255,255,255,.55);animation:tapfx .45s ease-out forwards}
+.tapfx.hit{border:3px solid var(--gold2);background:radial-gradient(circle,rgba(232,196,120,.45),rgba(232,196,120,0) 70%);box-shadow:0 0 14px rgba(232,196,120,.7);animation-duration:.6s}
+@keyframes tapfx{from{transform:scale(.3);opacity:1}to{transform:scale(1.25);opacity:0}}
 #joy{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:34px;width:120px;height:120px;border-radius:50%;background:rgba(14,16,24,.35);border:1px solid rgba(212,173,85,.5);pointer-events:auto;touch-action:none}
 #joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(212,173,85,.55);border:1px solid var(--gold2);box-shadow:0 0 14px rgba(212,173,85,.4)}
 #tbtns{position:absolute;right:max(10px,env(safe-area-inset-right));top:52px;flex-direction:column;gap:8px;pointer-events:auto}
@@ -266,10 +277,10 @@ body.touch #stage canvas{touch-action:none}
 @media (orientation:portrait){body.touch #rotate{display:grid}}
 @media (max-width:760px){#hint{display:none}#minimap{width:160px;height:160px}.effects{grid-template-columns:1fr}}
 </style>
-<script src="js/config.js?v=1.11"></script>
-<script src="vendor/firebase/firebase-app-compat.js"></script>
-<script src="vendor/firebase/firebase-auth-compat.js"></script>
-<script src="vendor/firebase/firebase-database-compat.js"></script>
+<script src="js/config.js?v=1.12"></script>
+<script defer src="vendor/firebase/firebase-app-compat.js"></script>
+<script defer src="vendor/firebase/firebase-auth-compat.js"></script>
+<script defer src="vendor/firebase/firebase-database-compat.js"></script>
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three/build/three.module.js",
@@ -312,7 +323,7 @@ body.touch #stage canvas{touch-action:none}
   <div class="pills"><div class="pill" id="snd" title="Music (M)">♪ Music <b>on</b></div><div class="pill" id="online">Solo mode</div><div class="pill">Exhibits <b id="seen-count">0</b></div><div class="pill" id="tok-pill" style="display:none">Tokens <b id="tok-count">0/5</b></div></div>
   <div id="crosshair"></div>
   <div id="prompt"></div>
-  <div id="banner"><small>Room</small><h1>Room</h1><div class="rule"></div><em></em><p class="swbat" hidden></p></div>
+  <div id="banner"><button id="bclose" class="xbtn" aria-label="Close" title="Close"></button><small>Room</small><h1>Room</h1><div class="rule"></div><em></em><p class="swbat" hidden></p></div>
   <div id="hint"><kbd>WASD</kbd>move · <kbd>Click</kbd>open · <kbd>×</kbd>close · <kbd>G</kbd>game mode <span id="gm">● ON</span> · <kbd>M</kbd>music · <kbd>Esc</kbd>pause</div>
   <div id="joy"><i></i></div>
   <div id="tbtns"><button type="button" id="t-game" aria-label="Game mode">G</button><button type="button" id="t-snd" aria-label="Music">♪</button></div>
@@ -328,8 +339,8 @@ body.touch #stage canvas{touch-action:none}
   <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open an exhibit</td></tr><tr><td><kbd>×</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td><span id="pause-snd" style="cursor:pointer;text-decoration:underline dotted">Music on / off</span></td></tr></table>
 </div></div>
 
-<div id="modal"><div class="pwrap"><div id="panel" class="panel"></div><button id="pclose" aria-label="Close" title="Close">×</button></div></div>
+<div id="modal"><div class="pwrap"><div id="panel" class="panel"></div><button id="pclose" class="xbtn" aria-label="Close" title="Close"></button></div></div>
 
-<script type="module" src="js/main.js?v=1.11"></script>
+<script type="module" src="js/main.js?v=1.12"></script>
 </body>
 </html>
