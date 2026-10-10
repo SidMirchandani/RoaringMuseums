@@ -15,7 +15,8 @@
 //   quote:{text, who}        → quote block inside the popup (law excerpts, court opinions)
 //   centerpiece: 'train' | 'ark' | 'scales' | 'press' | 'still' | 'mimeo' → the 3D object in the middle of the room
 //   body: bullet points shown as a list in the popup (aim for 5–7 short ones)
-//   source: citation string (also collected in the Reference Room)
+//   source: citation string (also collected in the Final Room's Works Cited)
+//   station: 'bib' | 'test' | 'eqs' | 'final' → one of the four labeled stations at the end of the Final Room
 // ─────────────────────────────────────────────────────────────
 
 export const ROOMS = {
@@ -25,7 +26,7 @@ export const ROOMS = {
   w3: { name: 'Birth of the ACLU', short: 'ACLU', num: 'Room 3', x0: 34, x1: 42, y0: 7, y1: 15, wall: '#2c323f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [34, 11, -Math.PI / 2], blurb: 'Defending the Bill of Rights', swbat: 2 },
   w4: { name: 'Gitlow v. New York', short: 'Gitlow', num: 'Room 4', x0: 45, x1: 53, y0: 7, y1: 15, wall: '#2e382f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [45, 11, -Math.PI / 2], blurb: 'Free speech reaches the states', swbat: 4 },
   w5: { name: 'Prohibition', short: 'Prohibition', num: 'Room 5', x0: 56, x1: 64, y0: 7, y1: 15, wall: '#3a2f37', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [56, 11, -Math.PI / 2], blurb: 'The noble experiment', swbat: 5 },
-  ref: { name: 'Reference Room', short: 'References', num: 'End', x0: 67, x1: 73, y0: 7, y1: 15, wall: '#362d25', accent: '#b49a62', floor: 'carpet', light: 0xffd9a0, spawn: [67, 11, -Math.PI / 2], blurb: 'Every source we used' },
+  ref: { name: 'The Final Room', short: 'Final Room', num: 'End', x0: 67, x1: 73, y0: 7, y1: 15, wall: '#362d25', accent: '#b49a62', floor: 'carpet', light: 0xffd9a0, spawn: [67, 11, -Math.PI / 2], blurb: 'Bib · Test · EQs · Final' },
   speak: { name: 'The Speakeasy', short: 'Speakeasy', num: 'Secret', x0: 57, x1: 63, y0: 18, y1: 21, wall: '#2e2120', accent: '#b08a50', floor: 'darkwood', light: 0xffb070, hidden: true, spawn: [60, 18, Math.PI], blurb: 'Joe sent me', swbat: 5 },
   nook: { name: 'The Hideout', short: 'Hideout', num: 'Secret', x0: 26, x1: 28, y0: 2, y1: 4, wall: '#2a2826', accent: '#a08a5a', floor: 'stone', light: 0xffe0b0, hidden: true, spawn: [27, 4, 0], blurb: 'Where the pamphlets were hidden', swbat: 3 }
   };
@@ -78,13 +79,13 @@ export const DOORS = [
   { tiles: [[32, 11], [33, 11]], signs: [[31, 11, 'E', 'Room 3 · Birth of the ACLU →'], [34, 11, 'W', '← Room 2']] },
   { tiles: [[43, 11], [44, 11]], signs: [[42, 11, 'E', 'Room 4 · Gitlow v. New York →'], [45, 11, 'W', '← Room 3']] },
   { tiles: [[54, 11], [55, 11]], signs: [[53, 11, 'E', 'Room 5 · Prohibition →'], [56, 11, 'W', '← Room 4']] },
-  { tiles: [[65, 11], [66, 11]], signs: [[64, 11, 'E', 'Reference Room →'], [67, 11, 'W', '← Room 5']] },
+  { tiles: [[65, 11], [66, 11]], signs: [[64, 11, 'E', 'The Final Room →'], [67, 11, 'W', '← Room 5']] },
   { tiles: [[27, 6], [27, 5]], signs: [] },
   { tiles: [[60, 16], [60, 17]], signs: [] },
 ];
 
-// furniture tiles that block movement (card catalog in References, bar in the Speakeasy)
-export const SOLIDS = [[73, 11], [58, 21], [59, 21], [60, 21], [61, 21], [62, 21]];
+// furniture tiles that block movement (the bar in the Speakeasy; the Final Room's stations have their own colliders)
+export const SOLIDS = [[58, 21], [59, 21], [60, 21], [61, 21], [62, 21]];
 
 // GAME MODE tokens - one per room. Visible only in Game mode (press G).
 // Click a token, answer its room's question correctly, and it's yours. Firebase records the FIRST finder.
@@ -92,19 +93,19 @@ export const SOLIDS = [[73, 11], [58, 21], [59, 21], [60, 21], [61, 21], [62, 21
 export const TOKENS = [
   { id: 't1', room: 'w1', at: [20, 15], off: [1, 1], name: 'Great Migration Token',
     q: 'Why did the Great Migration speed up during World War I instead of years earlier?',
-    options: ['Congress started paying for Black families\' train tickets north', 'Jim Crow laws were first passed in the South during the war', 'The war cut off European immigration, so Northern factories suddenly needed new workers', 'Northern cities had outlawed segregation in housing'], answer: 2 },
+    options: ['Congress paid for Black families\' train tickets north', 'Jim Crow laws were first passed during the war', 'The war cut off immigrants, so factories needed workers', 'Northern cities had outlawed segregated housing'], answer: 2 },
   { id: 't2', room: 'w2', at: [27, 3], off: [-1, -1], name: 'Red Scare Token',
     q: 'How did basing the 1924 quotas on the 1890 census, instead of the 1910 census, change who could immigrate?',
-    options: ['It cut Italians, Poles, Jews and Greeks the most, because most of them arrived after 1890', 'It let in more immigrants from Asia', 'It raised the total number of immigrants allowed each year', 'It made no real difference, because the two censuses were almost the same'], answer: 0 },
+    options: ['It cut the groups who mostly arrived after 1890', 'It let in more immigrants from Asia than before', 'It raised the total number allowed in each year', 'It changed nothing, since the two counts matched'], answer: 0 },
   { id: 't3', room: 'w3', at: [42, 15], off: [1, 1], name: 'ACLU Token',
     q: 'Why did the ACLU defend communists, anarchists and others whose ideas most Americans hated?',
-    options: ['Its founders were all members of the Communist Party', 'The federal government paid it to provide lawyers', 'It mainly wanted to get Prohibition repealed', 'If the government can silence one unpopular group, the same power can be used against anyone'], answer: 3 },
+    options: ['Its founders all belonged to the Communist Party', 'The federal government paid it to supply lawyers for radicals', 'It mainly wanted Prohibition to be repealed', 'Silencing one group gives power to silence anyone'], answer: 3 },
   { id: 't4', room: 'w4', at: [45, 7], off: [-1, -1], name: 'Gitlow Token',
     q: 'Benjamin Gitlow lost his case. How did Gitlow v. New York still expand Americans\' rights?',
-    options: ['It made the Communist Party legal in every state', 'The Court said First Amendment free speech also limits STATE governments, through the 14th Amendment', 'It struck down every state law against sedition', 'It created the "clear and present danger" test for the first time'], answer: 1 },
+    options: ['It made the Communist Party legal in every state', 'Free speech now limited STATE governments too', 'It struck down every state law against sedition', 'It created the "clear and present danger" test'], answer: 1 },
   { id: 't5', room: 'w5', at: [63, 21], off: [1, 1], name: 'Prohibition Token',
     q: 'Why did Prohibition end up making organized crime MORE powerful?',
-    options: ['Gangsters were given government licenses to sell alcohol', 'Police stopped enforcing every other law to focus on liquor', 'Banning something millions still wanted created a huge illegal market that gangs could control', 'The 18th Amendment also legalized gambling'], answer: 2 },
+    options: ['Gangsters got government licenses to sell liquor', 'Police stopped enforcing all other laws instead', 'A banned product millions wanted made gangs rich', 'The 18th Amendment also legalized gambling'], answer: 2 },
 ];
 
 export const EQ = {
@@ -121,8 +122,9 @@ export const EXHIBITS = [
       'The 1920s roared - but not for everyone.',
       'After World War I, Americans fought over who belonged, what could be said, and what could be sold.',
       'This museum follows that fight through five rooms, one for each of Team C\'s SWBATs.',
-      'Walk straight through: Overview → Great Migration → Red Scare → ACLU → Gitlow v. New York → Prohibition → Reference Room.',
-      'Click anything that glows to read the evidence and its source.',
+      'Walk straight through: Overview → Great Migration → Red Scare → ACLU → Gitlow v. New York → Prohibition → the Final Room.',
+      'Click anything that glows to read the evidence and its source. Each room\'s centerpiece also holds a 5-question room test.',
+      'The Final Room ends the visit: the Bib, the final Test, the answers to the EQs, and the Final summary.',
       'The gramophone in the middle of this room plays (or stops) the music.'] },
 
   { id: 'timeline', room: 'lobby', at: [2, 7, 'N'], fx: [1, 5, 6], kind: 'Timeline', title: 'A Decade of Fear and Reform',
@@ -141,8 +143,8 @@ export const EXHIBITS = [
       'Everything that glows can be clicked: portraits, cartoons and films on the walls, and each room\'s centerpiece.',
       'Every exhibit has a short reading, its WWI Effacts and a source. Close it with the × button or a click outside.',
       'Each room\'s entry banner names the SWBAT it covers.',
-      'Other visitors appear as beans in hats; the minimap labels every room.',
-      'Press M to turn the music on or off.',
+      'Each centerpiece also holds a 5-question room test; the Final Room has the final test.',
+      'Other visitors appear as beans in hats; the minimap labels every room. Press M for music on / off.',
       'Press G for Game mode: the museum turns into an old film and five gold tokens appear, one per room.',
       'Answer a token\'s question to collect it. The first collector is recorded on the Token Board.'] },
 
@@ -849,10 +851,180 @@ export const EXHIBITS = [
       'That was one of Prohibition\'s biggest unintended effects.'],
     source: 'San Bernardino Sun, 1 June 1929; Wikimedia Commons (public domain).' },
 
-  // ───────────── REFERENCE ROOM ─────────────
-  // no wall sign: the card catalog at the end of the room opens this
-  { id: 'works', room: 'ref', kind: 'Bibliography', title: 'Works Cited', bibliography: true },
+  // ───────────── THE FINAL ROOM · four labeled stations side by side on the east wall: Bib, Test, EQs, Final ─────────────
+  { id: 'works', room: 'ref', station: 'bib', kind: 'Bibliography', title: 'Works Cited', bibliography: true },
+
+  { id: 'finaltest', room: 'ref', station: 'test', kind: 'Final test', title: 'The Final Test',
+    body: [
+      'Five questions that connect the whole museum, not just one room.',
+      'Each one asks why or how: how one room\'s events caused or answered another\'s.',
+      'You get feedback after every answer, and you can retake it as often as you like.',
+      'Your best score is saved and shown on the Final summary.'] },
+
+  { id: 'eqanswers', room: 'ref', station: 'eqs', kind: 'Essential questions', title: 'Answering the Essential Questions',
+    body: [
+      'Every exhibit was tagged with the Essential Question it helps answer.',
+      'Here are our answers, each backed by evidence from the rooms you walked through.'],
+    answers: [
+      { eq: 'A1', answer: 'In the 1920s the balance tipped hard toward "the common good" as fearful majorities defined it - and then citizens pushed it back through the courts and the ballot.',
+        evidence: [
+          'Room 5: citizen groups (the WCTU, the Anti-Saloon League, Wayne Wheeler) won the 18th Amendment for the common good. It cut drinking but fed organized crime, so voters repealed it in 1933.',
+          'Room 2: in the name of national safety, the Palmer Raids arrested thousands, often without warrants, and the "Soviet Ark" deported 249 people, few convicted of anything.',
+          'Room 4: New York\'s Criminal Anarchy Law made words a crime, and the Supreme Court upheld Gitlow\'s conviction 7-2.',
+          'Room 3: the ACLU answered with the courts - defend every individual\'s rights, because a power used on one unpopular group can be used on anyone.'] },
+      { eq: 'A2', answer: 'Decisions in the 1920s both blocked and grew freedom and equality - often at the same time, and often for different groups.',
+        evidence: [
+          'Prevented: Jim Crow, lynching, the Red Summer of 1919, the Tulsa massacre and the reborn Klan denied Black Americans freedom and dignity (Room 1).',
+          'Prevented: the 1921 and 1924 quota laws, built on the 1890 census, shut out Southern and Eastern Europeans and almost all Asians (Room 2).',
+          'Promoted: an economic shift - wartime factory jobs - let over a million Black Southerners move north toward more freedom (Room 1).',
+          'Promoted: Gitlow v. New York made free speech and press protections apply to the states, the start of incorporation (Room 4).'] },
+      { eq: 'D2', answer: 'The same event looked completely different depending on who was looking - and comparing those views is how Americans learned to challenge decisions that were wrong.',
+        evidence: [
+          'The Klan was feared as powerful in 1925 and mocked as a circus by 1928 (Room 1).',
+          'Sacco and Vanzetti were murderers to some and victims of prejudice to others; in 1977 Massachusetts admitted they had not had a fair trial (Room 2).',
+          'Scopes trial cartoons split along city and country lines: science against faith (Room 3).',
+          'Holmes and Brandeis lost in Gitlow, but their dissent became the law in Brandenburg v. Ohio (1969) (Room 4).'] },
+    ] },
+
+  { id: 'summary', room: 'ref', station: 'final', kind: 'Final', title: 'The Roaring Society in Summary',
+    body: [
+      'The 1920s roared with jazz, cars and stock tips - but they were also a fight over who belonged, what could be said and what could be sold.',
+      'World War I left behind fear: of radicals, of immigrants, of change.',
+      'That fear became laws, raids and violence - and, in answer, new defenders of civil liberties.',
+      'Many of the decade\'s biggest effects were ones nobody intended.'],
+    recap: [
+      ['w1', 'Push (Jim Crow, lynching, the boll weevil) and pull (war jobs, higher wages, the Chicago Defender) moved over a million Black Southerners north by 1930 - and the backlash brought the Red Summer, Tulsa and the Klan.'],
+      ['w2', 'Strikes, bombs and fear of communism led to the Palmer Raids, the "Soviet Ark," and the 1921 and 1924 quota laws that cut immigration from Southern and Eastern Europe.'],
+      ['w3', 'The ACLU, founded in January 1920 weeks after the raids, defended the Bill of Rights for everyone - from deportees to the teacher John Scopes.'],
+      ['w4', 'Gitlow lost his case, but the Court ruled that free speech limits the states too - the start of incorporation.'],
+      ['w5', 'Prohibition cut drinking, but it also fed organized crime, bribery and poisoned liquor, and it was repealed in 1933 - intended and unintended effects side by side.'],
+    ] },
 ];
+
+// Room tests: 5 questions on each room's centerpiece (click it, then "Take the room test"), plus the Final Room's final test.
+// Same style as the token questions: why / how reasoning, 4 options, the correct letter varies (answer = index 0-3), and a
+// one-line `why` shown after answering. Every answer is in that room's exhibits.
+export const TESTS = {
+  w1: [
+    { q: 'Which pair shows one PUSH factor and one PULL factor of the Great Migration?',
+      options: ['The boll weevil ruined cotton jobs; war factories needed workers', 'Jim Crow laws blocked voting; lynching terrorized Black towns', 'The Defender printed job ads; Northern wages were often double', 'Congress paid for train tickets north; the Klan collapsed in the South'], answer: 0,
+      why: 'The boll weevil pushed people off Southern farms; wartime factory jobs pulled them north. The other pairs are both push, both pull, or not about migration.' },
+    { q: 'Look at the census chart in "Arriving in Chicago." Which city\'s Black population grew the MOST times over from 1910 to 1930?',
+      options: ['Chicago', 'New York City', 'Detroit', 'Cleveland'], answer: 2,
+      why: 'Detroit grew from about 6,000 to 120,000 - about twentyfold. Chicago grew a little more than fivefold.' },
+    { q: 'Why did Black Pullman porters secretly carry the Chicago Defender south?',
+      options: ['The federal government paid porters to recruit Southern workers', 'It spread Northern job ads while Southern towns fought the exodus', 'Railroad companies required porters to deliver every Black paper', 'Southern post offices had stopped delivering all mail from Chicago'], answer: 1,
+      why: 'The Defender urged readers to join the "Great Northern Drive," and some Southern towns even arrested labor agents to keep their workers.' },
+    { q: 'What set off the 1919 Chicago race riot?',
+      options: ['A strike at a Chicago steel mill turned into a street battle', 'A Klan parade marched straight through Chicago\'s South Side', 'News of the Tulsa massacre reached Chicago\'s Black newspapers that week', 'Stones thrown at a Black teen whose raft drifted to a white beach'], answer: 3,
+      why: 'Eugene Williams\'s death started a week of rioting: 38 killed, 537 injured and about 1,000 Black families left homeless.' },
+    { q: 'How did the success of Black communities like Tulsa\'s Greenwood connect to the violence against them?',
+      options: ['Greenwood\'s banks were accused of cheating white customers', 'The federal government ordered the district cleared for a railroad', 'White resentment of its wealth, set off by a single accusation', 'An accidental fire spread from the railroad yards into homes'], answer: 2,
+      why: '"Black Wall Street" was one of the richest Black communities in America; after one accusation, mobs burned about 35 blocks and over 1,200 homes.' },
+  ],
+  w2: [
+    { q: 'What most directly set off the Palmer Raids?',
+      options: ['The Boston police strike left the city without any police', 'Anarchist bombs in eight cities, including one at Palmer\'s home', 'The Buford sailed for Soviet Russia carrying 249 deported radicals', 'Gitlow printed 16,000 copies of the Left Wing Manifesto'], answer: 1,
+      why: 'After a bomb wrecked his Washington home, Palmer launched raids against suspected radicals.' },
+    { q: 'Why did the "Soviet Ark" deportations alarm defenders of civil liberties?',
+      options: ['Few passengers had been convicted of any crime at all', 'The old Army ship was too small and unsafe for the voyage', 'Every passenger had been born a United States citizen', 'Congress had voted against deporting anyone to Russia'], answer: 0,
+      why: 'Most passengers were rounded up in the Palmer Raids and expelled for their ideas or memberships, not for crimes.' },
+    { q: 'Why do historians doubt that Sacco and Vanzetti got a fair trial?',
+      options: ['They confessed to the robbery and later took it all back', 'They were tried by a military court without any jury', 'They were never allowed any appeal of their conviction', 'Weak evidence, and a judge who openly showed prejudice'], answer: 3,
+      why: 'In 1977, Massachusetts Governor Michael Dukakis declared they had not received a fair trial.' },
+    { q: 'Immigration fell from about 805,000 in 1921 to under 300,000 after 1924. Why was 1924 itself so high (about 707,000)?',
+      options: ['Congress quietly cancelled the quotas for that one year only', 'Asian immigrants were let in for that one year only', 'People rushed in before the stricter law took effect', 'The census bureau counted that year\'s arrivals twice'], answer: 2,
+      why: 'Many hurried to arrive before the Johnson-Reed Act\'s tighter quotas began.' },
+    { q: 'What argument does the 1919 "Close the Gate" cartoon make?',
+      options: ['America should welcome more immigrants from Europe', 'Immigrants are dangerous radicals, so shut them out', 'The government should ban the making of all bombs', 'Factories need more workers from across the ocean'], answer: 1,
+      why: 'It draws an immigrant as a bomb-carrying anarchist slipping under the gate - linking immigrants with violence, though almost all were neither radical nor violent.' },
+  ],
+  nook: [
+    { q: 'Why did radicals use stencil copiers like the mimeograph?',
+      options: ['The law required radicals to register their presses', 'Big newspapers paid radicals to print their leaflets for them', 'It printed thousands of leaflets cheaply and quietly', 'Police had no way to trace a leaflet made on one'], answer: 2,
+      why: 'Radicals could not buy ads, so a back-room copier became their press.' },
+    { q: 'What happened to Jacob Abrams and the others who threw anti-war leaflets from a New York loft in 1918?',
+      options: ['Up to 20 years in prison, upheld by the Supreme Court', 'A $100 fine, later overturned on a technicality', 'Found not guilty by a jury and set free later that same day', 'Made to print an apology in a New York newspaper'], answer: 0,
+      why: 'Abrams v. United States (1919) upheld the convictions - over Justice Holmes\'s dissent.' },
+    { q: 'What was the core idea of Justice Holmes\'s dissent in Abrams?',
+      options: ['Printed leaflets are not protected the way speech is', 'Only American citizens have any right to free speech', 'States may ban any speech that their voters dislike', 'Truth is best tested when ideas compete in the open'], answer: 3,
+      why: '"The best test of truth is the power of the thought to get itself accepted in the competition of the market."' },
+    { q: 'Thousands were arrested in the January 1920 raids. Why were only about 550 deported?',
+      options: ['Most of the prisoners escaped from Ellis Island', 'Louis Post cancelled orders that had no legal basis', 'There were not nearly enough ships to carry them all away', 'The Supreme Court ordered every prisoner released'], answer: 1,
+      why: 'Post reviewed the cases himself and threw out most of the deportation orders.' },
+    { q: 'What did Emma Goldman and Alexander Berkman argue in "Deportation: Its Meaning and Menace"?',
+      options: ['Immigrants should quietly accept the new quota laws', 'They had nothing to do with the bombings of 1919', 'Deporting people for ideas threatens everyone\'s speech', 'Soviet Russia was a far better place to live than America'], answer: 2,
+      why: 'They wrote it at Ellis Island, days before being deported on the Buford.' },
+  ],
+  w3: [
+    { q: 'Why was the ACLU founded in January 1920?',
+      options: ['To run its own candidates for seats in Congress', 'To help federal agents enforce the Prohibition laws', 'To support the Palmer Raids against the radicals', 'To defend the Bill of Rights right after the raids'], answer: 3,
+      why: 'Activists believed the Red Scare had trampled free speech, free assembly and due process.' },
+    { q: 'The ACLU grew out of the National Civil Liberties Bureau. Who had that group defended?',
+      options: ['Bootleggers arrested in the first Prohibition raids', 'Conscientious objectors who refused to fight in WWI', 'Factory owners facing strikes by their own workers', 'Klan members charged after the Red Summer riots'], answer: 1,
+      why: 'Roger Baldwin himself had gone to prison for refusing the draft.' },
+    { q: 'Why did the ACLU defend people whose ideas most Americans hated?',
+      options: ['A power used on one group can be used on anyone', 'The federal government paid it to take the cases', 'Its founders agreed with every one of those ideas', 'It hoped those groups would help it win elections'], answer: 0,
+      why: 'Its founders disagreed about plenty, but agreed that rights only matter if they protect everyone.' },
+    { q: 'How did John Scopes, a young science teacher, end up on trial?',
+      options: ['He was arrested in a Palmer Raid on his school', 'He refused to read the Bible aloud in his class', 'The ACLU wanted a test case; Dayton wanted publicity', 'His own students reported his evolution lessons to the police'], answer: 2,
+      why: 'Town leaders at Robinson\'s Drug Store talked him into being the test case.' },
+    { q: 'Why did the Scopes trial mean such different things to different Americans?',
+      options: ['Most Americans never heard anything about the trial', 'City papers backed Darrow; rural readers backed Bryan', 'The whole trial was held in secret, away from all the reporters', 'Both sides were actually hoping for the same verdict'], answer: 1,
+      why: 'The Marcus and Kirby cartoons show the split - a D2 lesson in multiple perspectives.' },
+  ],
+  w4: [
+    { q: 'Why was Benjamin Gitlow arrested in 1919?',
+      options: ['For throwing a bomb at a New York courthouse', 'For leading a riot of strikers in New York City', 'For printing a manifesto that led to no violence', 'For refusing to register for the wartime draft'], answer: 2,
+      why: 'He helped print 16,000 copies; not a single riot or strike followed.' },
+    { q: 'What did New York\'s Criminal Anarchy Law (1902) make a felony?',
+      options: ['Urging the overthrow of government, in speech or print', 'Owning a printing press without a state license', 'Joining any labor union that had ever gone out on a strike', 'Voting for a Socialist Party candidate for office'], answer: 0,
+      why: 'The law made words a crime - passed after an anarchist killed President McKinley.' },
+    { q: 'How was Schenck v. United States (1919) different from Gitlow\'s case?',
+      options: ['Schenck won his case, while Gitlow lost his', 'Schenck was about Prohibition, not about speech', 'The Supreme Court never ruled in Schenck\'s case', 'Schenck was federal; Gitlow was about a STATE law'], answer: 3,
+      why: 'Schenck created "clear and present danger" for federal law; Gitlow was convicted under a state law.' },
+    { q: 'The Court ruled 7-2 against Gitlow. What historic idea was still in Justice Sanford\'s opinion?',
+      options: ['Every state sedition law in the country is now unconstitutional', 'The 14th Amendment protects free speech from states', 'The Communist Party must be legal in every state', 'Only Congress, never a state, may punish speech'], answer: 1,
+      why: 'This is incorporation: Gitlow lost, but Americans gained protection from state governments.' },
+    { q: 'What did Justices Holmes and Brandeis argue in dissent?',
+      options: ['Gitlow should have been deported instead of jailed', 'The manifesto was a clear and present danger', 'Dangerous ideas should be met with more speech', 'Each state should write its own Bill of Rights'], answer: 2,
+      why: 'Their view won in Brandenburg v. Ohio (1969): only speech meant to incite "imminent lawless action" can be punished.' },
+  ],
+  w5: [
+    { q: 'What did the Volstead Act do?',
+      options: ['It made drinking alcohol at home a federal crime', 'It defined "intoxicating" as over 0.5% alcohol', 'It repealed Prohibition after the stock market crash', 'It put a tax on beer to help pay for World War I'], answer: 1,
+      why: 'It was passed over President Wilson\'s veto. Drinking itself was never illegal - making, selling and moving liquor were.' },
+    { q: 'Which was an INTENDED effect of Prohibition that actually happened?',
+      options: ['Organized crime grew rich and powerful', 'Police and politicians took bribes', 'Poisoned liquor blinded and killed drinkers', 'Drinking and drunkenness arrests dropped'], answer: 3,
+      why: 'Drinking really did fall, especially early on. The other three were unintended effects.' },
+    { q: 'Why was Prohibition so hard to enforce?',
+      options: ['Too few agents, many bribed, and long borders', 'It was only a law in a handful of states', 'The Supreme Court struck it down at first', 'Alcohol stayed legal on Sundays and holidays'], answer: 0,
+      why: 'The "Too Many Holes to Watch" cartoon shows it: the border was too long and the smugglers too many.' },
+    { q: 'What crime finally sent Al Capone to prison in 1931?',
+      options: ['Bootlegging', 'The St. Valentine\'s Day Massacre', 'Income-tax evasion', 'Bribing a Chicago judge'], answer: 2,
+      why: 'He earned an estimated $100 million a year but was never convicted of bootlegging or murder.' },
+    { q: 'Why was Prohibition repealed in 1933?',
+      options: ['Doctors proved that alcohol was good for health', 'The Depression made jobs and taxes matter more', 'The Anti-Saloon League asked Congress for repeal', 'Every speakeasy in the country had already closed'], answer: 1,
+      why: 'The 21st Amendment is the only amendment ever to cancel another.' },
+  ],
+  final: [
+    { q: 'How did the Red Scare (Room 2) lead to the 1924 Immigration Act?',
+      options: ['Immigrants themselves had asked Congress for strict quotas', 'Factories wanted fewer workers after the war', 'Fear of foreign radicals fed nativism in Congress', 'The law was meant to stop rum-runners at sea'], answer: 2,
+      why: 'Cartoons like "Close the Gate" linked immigrants with radicals; the 1890 census quotas then targeted the "new" immigrants.' },
+    { q: 'How did the Palmer Raids (Room 2) help create the ACLU (Room 3)?',
+      options: ['Arrests without warrants pushed activists to act', 'Palmer founded the ACLU to help run the raids', 'The raids had been the ACLU\'s idea from the start', 'The ACLU was founded to speed up deportations'], answer: 0,
+      why: 'The ACLU was born in January 1920, right after the raids of November 1919 and January 1920.' },
+    { q: 'Which pair best shows a government limiting individual freedom in the name of the common good (EQ A1)?',
+      options: ['Ida B. Wells and the Chicago Defender paper', 'The 21st Amendment and the Gitlow incorporation', 'The founding of the ACLU and of the NAACP', 'The Volstead Act and New York\'s anarchy law'], answer: 3,
+      why: 'One banned selling alcohol, the other made words a crime - both "for the common good."' },
+    { q: 'Which development EXPANDED Americans\' rights by the end of the era (EQ A2)?',
+      options: ['The Immigration Act of 1924', 'Gitlow v. New York (1925)', 'The Ku Klux Klan\'s rebirth', 'The Palmer Raids of 1919-1920'], answer: 1,
+      why: 'Gitlow began incorporation, which later protected a free press, a lawyer and more from the states.' },
+    { q: 'Which conclusion does the whole museum support best?',
+      options: ['The 1920s were a decade of peace and agreement', 'The decade\'s laws all worked just as intended', 'Freedom was both restricted and newly defended', 'Only Congress shaped American life in the 1920s'], answer: 2,
+      why: 'From Prohibition\'s gangsters to Gitlow\'s accidental win for free speech, results kept surprising the people who made the decisions.' },
+  ],
+};
 
 // Works Cited, MLA 9th ed., in alphabetical order (a repeated author is "---."). *…* = italics.
 export const BIBLIOGRAPHY = [

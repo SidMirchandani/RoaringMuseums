@@ -5,21 +5,21 @@ Everything under "Done" is built and tested (headless Chromium + swiftshader). "
 
 ## Done
 - First-person Three.js museum, WASD/arrows + mouse look (pointer lock), click to open exhibits, × or click-outside to close (mouse re-locks); Esc never closes a popup.
-- Linear layout: Overview → Room 1 Great Migration → Room 2 Red Scare & Nativism → Room 3 Birth of the ACLU → Room 4 Gitlow v. New York → Room 5 Prohibition → Reference Room.
+- Linear layout: Overview → Room 1 Great Migration → Room 2 Red Scare & Nativism → Room 3 Birth of the ACLU → Room 4 Gitlow v. New York → Room 5 Prohibition → the Final Room.
   Secret rooms: the Hideout (off Room 2's north wall - a hidden radical print shop with 4 exhibits) and the Speakeasy (through the doorway on Room 5's south wall); both always on the map.
 - 11 m ceilings, art deco walls (wainscot, gold rails, chevron frieze), clerestory arched windows, chandeliers, columns, runners, benches.
 - Dark, warm ambience (restored per owner: "dark theme from before, just not pitch black - keep it viewable").
 - Lightweight renderer for school Chromebooks: no post-processing, no shadows, pixel ratio ≤ 1, one point light per room + hemisphere + HDRI environment (dimmed). **No graphics-quality setting** (owner's call).
 - Popups: centered card, eases in, image + caption on the left on wide screens (on top on narrow ones), text as 5–7 bullet points, see-through blurred dark background, fades out on click-outside.
 - Labeled minimap that follows the player (no map button, no expand). Secret rooms appear on the map once visited.
-- Bean avatars (capsule + eyes + cheeks + 1920s hat + color + name tag). Join screen: title, live 3D bean preview with an edit button (expands color + hat), name box with a grey "Name" placeholder; a controls card ("Got it" or click off) appears after Enter.
+- Bean avatars (capsule + eyes + cheeks + 1920s hat + color + name tag). Join screen: title, live 3D bean preview with an edit button (expands color + hat), name box with a grey "Name" placeholder; a two-step picture guide (controls, then what to expect) appears after Enter.
 - Firebase (optional): anonymous auth, live presence (other beans move around), token claims with first-finder transaction, security rules.
 - Game mode (G): the scene goes sepia through a shader patch; 5 coins (one per room) appear in orange/gold, unaffected by sepia. Click a coin → that room's question → correct answer collects it, wrong answer locks it for 10 s. Token Board in the Overview room (live).
 - Poppins (sans) + Playfair Display (serif) + Special Elite (typewriter), all self-hosted.
 - Join card no longer gets inner scrollbars or jumps when clicked.
 - **Real media, bundled locally:** 46 public-domain images in `assets/img/` (≤1280 px, ~9 MB), `js/images.js` maps Commons names to local files. 3 public-domain film clips in `assets/video/` (Rev. Solomon Sir Jones films 1924–28, Sacco–Vanzetti funeral 1927, 1923 "Hooch Raid" newsreel); no clean PD Scopes footage exists online, so Room 3 uses photos and the audio loops in `assets/audio/` (sources in `assets/media-manifest.json`). Nothing loads from other sites.
 - **Wall frames = portraits, cartoons, photos/paintings and films only.** Every text-on-parchment frame is gone: law excerpts and court quotes are quote blocks in popups, the census and immigration charts are inside the Arrival and 1924 Act popups, effects/lists are popup boxes. New: Ida B. Wells, Du Bois, anti-Klan cartoon, Hoover, Goldman, the 1921 funnel cartoon, "Close the Gate", Baldwin (1923), Darrow, Scopes, Bryan, Scopes & Rappleyea, the Marcus and Kirby Scopes cartoons, Satterfield's "Bolsheviks of the Garden", Sanford, Brandeis, the 1923 Court, Wheeler, "The Last Lap", "Too Many Holes to Watch", Izzy & Moe, the 1929 bootlegger cartoon.
-- **Overview = signage** (lit navy/gold boards, not framed art). **Bibliography = click the Reference Room card catalog** (the only one; MLA Works Cited, also lists every image and film credit).
+- **Overview = signage** (lit navy/gold boards, not framed art). **The Final Room** ends the tour with four labeled stations side by side: Bib (card catalog → MLA Works Cited + every image and film credit), Test (final test), EQs (answers to A1 / A2 / D2 with evidence) and Final (summary + your visit).
 - **SWBATs + Effacts:** each room's entry banner names the SWBAT it covers; every exhibit popup shows the WWI "Effacts" it illustrates.
 - **One centerpiece per room**, procedural and clickable with a lectern placard: Illinois Central locomotive + tender + migrants' luggage with a Chicago Defender (R1), USAT *Buford* model in a glass case (R2), Scales of Justice on law books with the First Amendment scroll, beam gently balancing (R3), 1919 platen press printing the Left Wing Manifesto, flywheel turning (R4), copper pot still with worm coil, firebox, barrels and jugs (R5). The old soapbox/megaphone props are removed.
 - **Glowing edges on everything clickable:** 9-slice glow ring on frames, signs and the card catalog; inverted-hull outline on centerpieces. Gentle pulse, brighter under the crosshair, hidden in Game mode.
@@ -28,6 +28,8 @@ Everything under "Done" is built and tested (headless Chromium + swiftshader). "
 - **Game mode film look:** grain, vertical scratches, flicker, dust specks and heavy vignette in the shader patch (`FTIME`/`FRES` uniforms), plus a CSS frame jitter / gate weave. Coins stay clean.
 - **Keys:** Q and Shift do nothing. Esc never closes a popup (× or click outside does, and re-locks the mouse); Esc pauses; only a click unpauses ("Click off to keep exploring"), never Esc.
 - **Dimmer, muted ambience** (lower exposure and lights, desaturated walls/ceiling/windows/benches); glow borders unchanged. Popups have no Prev/Next. Permanent bottom credit line with the team names (also on the Team C sign, names in js/config.js).
+- **Room tests + final test:** 5 why / how questions on every centerpiece (6 rooms) and 5 synthesis questions in the Final Room, one at a time with feedback; best scores saved and shown on the Final summary.
+- **Intro guide every visit:** step 1 draws the controls (keys, mouse, glowing frame, ×; thumb stick / drag / tap on touch), step 2 shows real views of all seven rooms and what to do (glowing exhibits, room tests, Game mode, secret rooms).
 - **Phone-friendly, landscape only:** rotate screen in portrait, fullscreen + landscape lock on Enter (Android), thumb stick + drag-to-look + tap-to-open (no crosshair; a tap near something glowing still opens it, and a ring shows where you tapped), G / ♪ buttons, compact join card, HUD and side-by-side popups on short screens. Join title no longer overflows the card.
 
 ## To do

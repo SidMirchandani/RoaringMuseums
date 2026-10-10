@@ -31,8 +31,9 @@ Each room's entry banner names the SWBAT it covers.
 - [Room 4 · Gitlow v. New York](#gitlow-v-new-york)
 - [Room 5 · Prohibition](#prohibition)
 - [Secret · The Speakeasy](#the-speakeasy)
-- [End · Reference Room](#reference-room)
+- [End · The Final Room](#the-final-room)
 - [WWI Effacts](#wwi-effacts)
+- [Room Tests and the Final Test](#room-tests-and-the-final-test)
 - [Game Mode Questions](#game-mode-questions)
 - [Bibliography](#bibliography)
 
@@ -53,8 +54,9 @@ Each room's entry banner names the SWBAT it covers.
 - The 1920s roared - but not for everyone.
 - After World War I, Americans fought over who belonged, what could be said, and what could be sold.
 - This museum follows that fight through five rooms, one for each of Team C's SWBATs.
-- Walk straight through: Overview → Great Migration → Red Scare → ACLU → Gitlow v. New York → Prohibition → Reference Room.
-- Click anything that glows to read the evidence and its source.
+- Walk straight through: Overview → Great Migration → Red Scare → ACLU → Gitlow v. New York → Prohibition → the Final Room.
+- Click anything that glows to read the evidence and its source. Each room's centerpiece also holds a 5-question room test.
+- The Final Room ends the visit: the Bib, the final Test, the answers to the EQs, and the Final summary.
 - The gramophone in the middle of this room plays (or stops) the music.
 
 > **WWI Effact #21:** The war introduced consumerism and materialism to the U.S., with massive changes to lifestyle and culture.  
@@ -116,8 +118,8 @@ Each room's entry banner names the SWBAT it covers.
 - Everything that glows can be clicked: portraits, cartoons and films on the walls, and each room's centerpiece.
 - Every exhibit has a short reading, its WWI Effacts and a source. Close it with the × button or a click outside.
 - Each room's entry banner names the SWBAT it covers.
-- Other visitors appear as beans in hats; the minimap labels every room.
-- Press M to turn the music on or off.
+- Each centerpiece also holds a 5-question room test; the Final Room has the final test.
+- Other visitors appear as beans in hats; the minimap labels every room. Press M for music on / off.
 - Press G for Game mode: the museum turns into an old film and five gold tokens appear, one per room.
 - Answer a token's question to collect it. The first collector is recorded on the Token Board.
 
@@ -174,6 +176,8 @@ Each room's entry banner names the SWBAT it covers.
 - Black Pullman porters secretly carried bundles of the Chicago Defender south, spreading news of Northern jobs.
 
 > **WWI Effact #8:** During the war between 300,000 and 500,000 African Americans moved north to the cities in the "Great Migration."  
+
+This centerpiece also holds the room test (see [Room Tests and the Final Test](#room-tests-and-the-final-test)).
 
 *Source: Savvas, Topic 12.6; Isabel Wilkerson, The Warmth of Other Suns (2010).*
 
@@ -387,6 +391,8 @@ Each room's entry banner names the SWBAT it covers.
 > **WWI Effact #16:** It was in this climate that the First Red Scare (1918–1920) hit the nation. The Red Scare refers to the fear of communism in the USA during the 1920s.  
 > **WWI Effact #17:** A series of bomb explosions in 1919 led to a campaign by U.S. Attorney General A. Mitchell Palmer against the communists, called the Palmer Raids. Agents conducted raids on the headquarters of various radical organizations and the homes of immigrants and foreign residents.  
 
+This centerpiece also holds the room test (see [Room Tests and the Final Test](#room-tests-and-the-final-test)).
+
 *Source: Library of Congress via Wikimedia Commons (public domain); ushistory.org, ch. 46.*
 
 ### The Year of Strikes
@@ -584,6 +590,8 @@ Each room's entry banner names the SWBAT it covers.
 
 > **WWI Effact #16:** It was in this climate that the First Red Scare (1918–1920) hit the nation. The Red Scare refers to the fear of communism in the USA during the 1920s.  
 
+This centerpiece also holds the room test (see [Room Tests and the Final Test](#room-tests-and-the-final-test)).
+
 *Source: Abrams v. United States, 250 U.S. 616 (1919) (Holmes, J., dissenting).*
 
 ### "Deportation for All Radicals"
@@ -661,6 +669,8 @@ Each room's entry banner names the SWBAT it covers.
 - 14th Amendment - equal protection and due process from the states
 
 > **WWI Effact #17:** A series of bomb explosions in 1919 led to a campaign by U.S. Attorney General A. Mitchell Palmer against the communists, called the Palmer Raids. Agents conducted raids on the headquarters of various radical organizations and the homes of immigrants and foreign residents.  
+
+This centerpiece also holds the room test (see [Room Tests and the Final Test](#room-tests-and-the-final-test)).
 
 *Source: U.S. Const. amends. I–X, XIV; ACLU history.*
 
@@ -835,6 +845,8 @@ Each room's entry banner names the SWBAT it covers.
 
 > **WWI Effact #16:** It was in this climate that the First Red Scare (1918–1920) hit the nation. The Red Scare refers to the fear of communism in the USA during the 1920s.  
 
+This centerpiece also holds the room test (see [Room Tests and the Final Test](#room-tests-and-the-final-test)).
+
 *Source: Gitlow v. New York, 268 U.S. 652 (1925).*
 
 ### Who Was Benjamin Gitlow?
@@ -1001,6 +1013,8 @@ Each room's entry banner names the SWBAT it covers.
 | Deaths from liver disease and arrests for drunkenness fell | Poisoned and badly made alcohol blinded and killed drinkers |
 
 > **WWI Effact #20:** The introduction of Prohibition in the United States led to the rise of organized crime, speakeasies, gangsters, increased violence and massive political corruption.  
+
+This centerpiece also holds the room test (see [Room Tests and the Final Test](#room-tests-and-the-final-test)).
 
 *Source: Glencoe American Issues 21.7; Savvas, Topic 12.6.*
 
@@ -1209,13 +1223,73 @@ Each room's entry banner names the SWBAT it covers.
 
 *Source: San Bernardino Sun, 1 June 1929; Wikimedia Commons (public domain).*
 
-## Reference Room
+## The Final Room
 
-*End - Every source we used.*
+*End - Bib · Test · EQs · Final.*
 
 ### Works Cited
 
-Click the card catalog to open the full bibliography (below).
+*Final Room station: Bib.* Click the card catalog to open the full bibliography (below).
+
+### The Final Test
+
+*Final test · Final Room station: Test*
+
+- Five questions that connect the whole museum, not just one room.
+- Each one asks why or how: how one room's events caused or answered another's.
+- You get feedback after every answer, and you can retake it as often as you like.
+- Your best score is saved and shown on the Final summary.
+
+The questions are under [Room Tests and the Final Test](#room-tests-and-the-final-test).
+
+### Answering the Essential Questions
+
+*Essential questions · Final Room station: EQs*
+
+- Every exhibit was tagged with the Essential Question it helps answer.
+- Here are our answers, each backed by evidence from the rooms you walked through.
+
+**EQ A1** - How do citizens, civic ideals and government institutions interact to balance the needs of individuals and the common good?
+
+*In the 1920s the balance tipped hard toward "the common good" as fearful majorities defined it - and then citizens pushed it back through the courts and the ballot.*
+
+- Room 5: citizen groups (the WCTU, the Anti-Saloon League, Wayne Wheeler) won the 18th Amendment for the common good. It cut drinking but fed organized crime, so voters repealed it in 1933.
+- Room 2: in the name of national safety, the Palmer Raids arrested thousands, often without warrants, and the "Soviet Ark" deported 249 people, few convicted of anything.
+- Room 4: New York's Criminal Anarchy Law made words a crime, and the Supreme Court upheld Gitlow's conviction 7-2.
+- Room 3: the ACLU answered with the courts - defend every individual's rights, because a power used on one unpopular group can be used on anyone.
+
+**EQ A2** - How have economic, political and cultural decisions promoted or prevented the growth of personal freedom, individual responsibility, equality and respect for human dignity?
+
+*Decisions in the 1920s both blocked and grew freedom and equality - often at the same time, and often for different groups.*
+
+- Prevented: Jim Crow, lynching, the Red Summer of 1919, the Tulsa massacre and the reborn Klan denied Black Americans freedom and dignity (Room 1).
+- Prevented: the 1921 and 1924 quota laws, built on the 1890 census, shut out Southern and Eastern Europeans and almost all Asians (Room 2).
+- Promoted: an economic shift - wartime factory jobs - let over a million Black Southerners move north toward more freedom (Room 1).
+- Promoted: Gitlow v. New York made free speech and press protections apply to the states, the start of incorporation (Room 4).
+
+**EQ D2** - How can the study of multiple perspectives, belief systems and cultures provide a context for understanding and challenging current public actions and decisions?
+
+*The same event looked completely different depending on who was looking - and comparing those views is how Americans learned to challenge decisions that were wrong.*
+
+- The Klan was feared as powerful in 1925 and mocked as a circus by 1928 (Room 1).
+- Sacco and Vanzetti were murderers to some and victims of prejudice to others; in 1977 Massachusetts admitted they had not had a fair trial (Room 2).
+- Scopes trial cartoons split along city and country lines: science against faith (Room 3).
+- Holmes and Brandeis lost in Gitlow, but their dissent became the law in Brandenburg v. Ohio (1969) (Room 4).
+
+### The Roaring Society in Summary
+
+*Final · Final Room station: Final*
+
+- The 1920s roared with jazz, cars and stock tips - but they were also a fight over who belonged, what could be said and what could be sold.
+- World War I left behind fear: of radicals, of immigrants, of change.
+- That fear became laws, raids and violence - and, in answer, new defenders of civil liberties.
+- Many of the decade's biggest effects were ones nobody intended.
+
+- **Room 1 · The Great Migration (SWBAT 1):** Push (Jim Crow, lynching, the boll weevil) and pull (war jobs, higher wages, the Chicago Defender) moved over a million Black Southerners north by 1930 - and the backlash brought the Red Summer, Tulsa and the Klan.
+- **Room 2 · The Red Scare & Nativism (SWBAT 3):** Strikes, bombs and fear of communism led to the Palmer Raids, the "Soviet Ark," and the 1921 and 1924 quota laws that cut immigration from Southern and Eastern Europe.
+- **Room 3 · Birth of the ACLU (SWBAT 2):** The ACLU, founded in January 1920 weeks after the raids, defended the Bill of Rights for everyone - from deportees to the teacher John Scopes.
+- **Room 4 · Gitlow v. New York (SWBAT 4):** Gitlow lost his case, but the Court ruled that free speech limits the states too - the start of incorporation.
+- **Room 5 · Prohibition (SWBAT 5):** Prohibition cut drinking, but it also fed organized crime, bribery and poisoned liquor, and it was repealed in 1933 - intended and unintended effects side by side.
 
 ## WWI Effacts
 
@@ -1246,6 +1320,339 @@ From the class handout "'Effacts' of WWI on America" (american-historama.org). E
 23. During World War One, Liberty Bonds, and later Victory Bonds, introduced the idea of financial securities to many Americans and encouraged the concept of investment by people from all walks of life. - *Exhibits:* Welcome to The Roaring Society
 24. Ordinary Americans were building up high debts because of easy credit and started to gamble on the Stock Market, believing it was a "safe bet." - *Exhibits:* Welcome to The Roaring Society; Repeal: The 21st Amendment
 
+## Room Tests and the Final Test
+
+Each centerpiece holds a 5-question room test; the Final Room's Test station holds the final test. The correct answer is in bold.
+
+### Room 1 · The Great Migration test
+
+1. Which pair shows one PUSH factor and one PULL factor of the Great Migration?
+
+   - A. **The boll weevil ruined cotton jobs; war factories needed workers**
+   - B. Jim Crow laws blocked voting; lynching terrorized Black towns
+   - C. The Defender printed job ads; Northern wages were often double
+   - D. Congress paid for train tickets north; the Klan collapsed in the South
+
+   *Why:* The boll weevil pushed people off Southern farms; wartime factory jobs pulled them north. The other pairs are both push, both pull, or not about migration.
+
+2. Look at the census chart in "Arriving in Chicago." Which city's Black population grew the MOST times over from 1910 to 1930?
+
+   - A. Chicago
+   - B. New York City
+   - C. **Detroit**
+   - D. Cleveland
+
+   *Why:* Detroit grew from about 6,000 to 120,000 - about twentyfold. Chicago grew a little more than fivefold.
+
+3. Why did Black Pullman porters secretly carry the Chicago Defender south?
+
+   - A. The federal government paid porters to recruit Southern workers
+   - B. **It spread Northern job ads while Southern towns fought the exodus**
+   - C. Railroad companies required porters to deliver every Black paper
+   - D. Southern post offices had stopped delivering all mail from Chicago
+
+   *Why:* The Defender urged readers to join the "Great Northern Drive," and some Southern towns even arrested labor agents to keep their workers.
+
+4. What set off the 1919 Chicago race riot?
+
+   - A. A strike at a Chicago steel mill turned into a street battle
+   - B. A Klan parade marched straight through Chicago's South Side
+   - C. News of the Tulsa massacre reached Chicago's Black newspapers that week
+   - D. **Stones thrown at a Black teen whose raft drifted to a white beach**
+
+   *Why:* Eugene Williams's death started a week of rioting: 38 killed, 537 injured and about 1,000 Black families left homeless.
+
+5. How did the success of Black communities like Tulsa's Greenwood connect to the violence against them?
+
+   - A. Greenwood's banks were accused of cheating white customers
+   - B. The federal government ordered the district cleared for a railroad
+   - C. **White resentment of its wealth, set off by a single accusation**
+   - D. An accidental fire spread from the railroad yards into homes
+
+   *Why:* "Black Wall Street" was one of the richest Black communities in America; after one accusation, mobs burned about 35 blocks and over 1,200 homes.
+
+### Room 2 · The Red Scare & Nativism test
+
+1. What most directly set off the Palmer Raids?
+
+   - A. The Boston police strike left the city without any police
+   - B. **Anarchist bombs in eight cities, including one at Palmer's home**
+   - C. The Buford sailed for Soviet Russia carrying 249 deported radicals
+   - D. Gitlow printed 16,000 copies of the Left Wing Manifesto
+
+   *Why:* After a bomb wrecked his Washington home, Palmer launched raids against suspected radicals.
+
+2. Why did the "Soviet Ark" deportations alarm defenders of civil liberties?
+
+   - A. **Few passengers had been convicted of any crime at all**
+   - B. The old Army ship was too small and unsafe for the voyage
+   - C. Every passenger had been born a United States citizen
+   - D. Congress had voted against deporting anyone to Russia
+
+   *Why:* Most passengers were rounded up in the Palmer Raids and expelled for their ideas or memberships, not for crimes.
+
+3. Why do historians doubt that Sacco and Vanzetti got a fair trial?
+
+   - A. They confessed to the robbery and later took it all back
+   - B. They were tried by a military court without any jury
+   - C. They were never allowed any appeal of their conviction
+   - D. **Weak evidence, and a judge who openly showed prejudice**
+
+   *Why:* In 1977, Massachusetts Governor Michael Dukakis declared they had not received a fair trial.
+
+4. Immigration fell from about 805,000 in 1921 to under 300,000 after 1924. Why was 1924 itself so high (about 707,000)?
+
+   - A. Congress quietly cancelled the quotas for that one year only
+   - B. Asian immigrants were let in for that one year only
+   - C. **People rushed in before the stricter law took effect**
+   - D. The census bureau counted that year's arrivals twice
+
+   *Why:* Many hurried to arrive before the Johnson-Reed Act's tighter quotas began.
+
+5. What argument does the 1919 "Close the Gate" cartoon make?
+
+   - A. America should welcome more immigrants from Europe
+   - B. **Immigrants are dangerous radicals, so shut them out**
+   - C. The government should ban the making of all bombs
+   - D. Factories need more workers from across the ocean
+
+   *Why:* It draws an immigrant as a bomb-carrying anarchist slipping under the gate - linking immigrants with violence, though almost all were neither radical nor violent.
+
+### The Hideout (secret room) test
+
+1. Why did radicals use stencil copiers like the mimeograph?
+
+   - A. The law required radicals to register their presses
+   - B. Big newspapers paid radicals to print their leaflets for them
+   - C. **It printed thousands of leaflets cheaply and quietly**
+   - D. Police had no way to trace a leaflet made on one
+
+   *Why:* Radicals could not buy ads, so a back-room copier became their press.
+
+2. What happened to Jacob Abrams and the others who threw anti-war leaflets from a New York loft in 1918?
+
+   - A. **Up to 20 years in prison, upheld by the Supreme Court**
+   - B. A $100 fine, later overturned on a technicality
+   - C. Found not guilty by a jury and set free later that same day
+   - D. Made to print an apology in a New York newspaper
+
+   *Why:* Abrams v. United States (1919) upheld the convictions - over Justice Holmes's dissent.
+
+3. What was the core idea of Justice Holmes's dissent in Abrams?
+
+   - A. Printed leaflets are not protected the way speech is
+   - B. Only American citizens have any right to free speech
+   - C. States may ban any speech that their voters dislike
+   - D. **Truth is best tested when ideas compete in the open**
+
+   *Why:* "The best test of truth is the power of the thought to get itself accepted in the competition of the market."
+
+4. Thousands were arrested in the January 1920 raids. Why were only about 550 deported?
+
+   - A. Most of the prisoners escaped from Ellis Island
+   - B. **Louis Post cancelled orders that had no legal basis**
+   - C. There were not nearly enough ships to carry them all away
+   - D. The Supreme Court ordered every prisoner released
+
+   *Why:* Post reviewed the cases himself and threw out most of the deportation orders.
+
+5. What did Emma Goldman and Alexander Berkman argue in "Deportation: Its Meaning and Menace"?
+
+   - A. Immigrants should quietly accept the new quota laws
+   - B. They had nothing to do with the bombings of 1919
+   - C. **Deporting people for ideas threatens everyone's speech**
+   - D. Soviet Russia was a far better place to live than America
+
+   *Why:* They wrote it at Ellis Island, days before being deported on the Buford.
+
+### Room 3 · Birth of the ACLU test
+
+1. Why was the ACLU founded in January 1920?
+
+   - A. To run its own candidates for seats in Congress
+   - B. To help federal agents enforce the Prohibition laws
+   - C. To support the Palmer Raids against the radicals
+   - D. **To defend the Bill of Rights right after the raids**
+
+   *Why:* Activists believed the Red Scare had trampled free speech, free assembly and due process.
+
+2. The ACLU grew out of the National Civil Liberties Bureau. Who had that group defended?
+
+   - A. Bootleggers arrested in the first Prohibition raids
+   - B. **Conscientious objectors who refused to fight in WWI**
+   - C. Factory owners facing strikes by their own workers
+   - D. Klan members charged after the Red Summer riots
+
+   *Why:* Roger Baldwin himself had gone to prison for refusing the draft.
+
+3. Why did the ACLU defend people whose ideas most Americans hated?
+
+   - A. **A power used on one group can be used on anyone**
+   - B. The federal government paid it to take the cases
+   - C. Its founders agreed with every one of those ideas
+   - D. It hoped those groups would help it win elections
+
+   *Why:* Its founders disagreed about plenty, but agreed that rights only matter if they protect everyone.
+
+4. How did John Scopes, a young science teacher, end up on trial?
+
+   - A. He was arrested in a Palmer Raid on his school
+   - B. He refused to read the Bible aloud in his class
+   - C. **The ACLU wanted a test case; Dayton wanted publicity**
+   - D. His own students reported his evolution lessons to the police
+
+   *Why:* Town leaders at Robinson's Drug Store talked him into being the test case.
+
+5. Why did the Scopes trial mean such different things to different Americans?
+
+   - A. Most Americans never heard anything about the trial
+   - B. **City papers backed Darrow; rural readers backed Bryan**
+   - C. The whole trial was held in secret, away from all the reporters
+   - D. Both sides were actually hoping for the same verdict
+
+   *Why:* The Marcus and Kirby cartoons show the split - a D2 lesson in multiple perspectives.
+
+### Room 4 · Gitlow v. New York test
+
+1. Why was Benjamin Gitlow arrested in 1919?
+
+   - A. For throwing a bomb at a New York courthouse
+   - B. For leading a riot of strikers in New York City
+   - C. **For printing a manifesto that led to no violence**
+   - D. For refusing to register for the wartime draft
+
+   *Why:* He helped print 16,000 copies; not a single riot or strike followed.
+
+2. What did New York's Criminal Anarchy Law (1902) make a felony?
+
+   - A. **Urging the overthrow of government, in speech or print**
+   - B. Owning a printing press without a state license
+   - C. Joining any labor union that had ever gone out on a strike
+   - D. Voting for a Socialist Party candidate for office
+
+   *Why:* The law made words a crime - passed after an anarchist killed President McKinley.
+
+3. How was Schenck v. United States (1919) different from Gitlow's case?
+
+   - A. Schenck won his case, while Gitlow lost his
+   - B. Schenck was about Prohibition, not about speech
+   - C. The Supreme Court never ruled in Schenck's case
+   - D. **Schenck was federal; Gitlow was about a STATE law**
+
+   *Why:* Schenck created "clear and present danger" for federal law; Gitlow was convicted under a state law.
+
+4. The Court ruled 7-2 against Gitlow. What historic idea was still in Justice Sanford's opinion?
+
+   - A. Every state sedition law in the country is now unconstitutional
+   - B. **The 14th Amendment protects free speech from states**
+   - C. The Communist Party must be legal in every state
+   - D. Only Congress, never a state, may punish speech
+
+   *Why:* This is incorporation: Gitlow lost, but Americans gained protection from state governments.
+
+5. What did Justices Holmes and Brandeis argue in dissent?
+
+   - A. Gitlow should have been deported instead of jailed
+   - B. The manifesto was a clear and present danger
+   - C. **Dangerous ideas should be met with more speech**
+   - D. Each state should write its own Bill of Rights
+
+   *Why:* Their view won in Brandenburg v. Ohio (1969): only speech meant to incite "imminent lawless action" can be punished.
+
+### Room 5 · Prohibition test
+
+1. What did the Volstead Act do?
+
+   - A. It made drinking alcohol at home a federal crime
+   - B. **It defined "intoxicating" as over 0.5% alcohol**
+   - C. It repealed Prohibition after the stock market crash
+   - D. It put a tax on beer to help pay for World War I
+
+   *Why:* It was passed over President Wilson's veto. Drinking itself was never illegal - making, selling and moving liquor were.
+
+2. Which was an INTENDED effect of Prohibition that actually happened?
+
+   - A. Organized crime grew rich and powerful
+   - B. Police and politicians took bribes
+   - C. Poisoned liquor blinded and killed drinkers
+   - D. **Drinking and drunkenness arrests dropped**
+
+   *Why:* Drinking really did fall, especially early on. The other three were unintended effects.
+
+3. Why was Prohibition so hard to enforce?
+
+   - A. **Too few agents, many bribed, and long borders**
+   - B. It was only a law in a handful of states
+   - C. The Supreme Court struck it down at first
+   - D. Alcohol stayed legal on Sundays and holidays
+
+   *Why:* The "Too Many Holes to Watch" cartoon shows it: the border was too long and the smugglers too many.
+
+4. What crime finally sent Al Capone to prison in 1931?
+
+   - A. Bootlegging
+   - B. The St. Valentine's Day Massacre
+   - C. **Income-tax evasion**
+   - D. Bribing a Chicago judge
+
+   *Why:* He earned an estimated $100 million a year but was never convicted of bootlegging or murder.
+
+5. Why was Prohibition repealed in 1933?
+
+   - A. Doctors proved that alcohol was good for health
+   - B. **The Depression made jobs and taxes matter more**
+   - C. The Anti-Saloon League asked Congress for repeal
+   - D. Every speakeasy in the country had already closed
+
+   *Why:* The 21st Amendment is the only amendment ever to cancel another.
+
+### The Final Test (Final Room)
+
+1. How did the Red Scare (Room 2) lead to the 1924 Immigration Act?
+
+   - A. Immigrants themselves had asked Congress for strict quotas
+   - B. Factories wanted fewer workers after the war
+   - C. **Fear of foreign radicals fed nativism in Congress**
+   - D. The law was meant to stop rum-runners at sea
+
+   *Why:* Cartoons like "Close the Gate" linked immigrants with radicals; the 1890 census quotas then targeted the "new" immigrants.
+
+2. How did the Palmer Raids (Room 2) help create the ACLU (Room 3)?
+
+   - A. **Arrests without warrants pushed activists to act**
+   - B. Palmer founded the ACLU to help run the raids
+   - C. The raids had been the ACLU's idea from the start
+   - D. The ACLU was founded to speed up deportations
+
+   *Why:* The ACLU was born in January 1920, right after the raids of November 1919 and January 1920.
+
+3. Which pair best shows a government limiting individual freedom in the name of the common good (EQ A1)?
+
+   - A. Ida B. Wells and the Chicago Defender paper
+   - B. The 21st Amendment and the Gitlow incorporation
+   - C. The founding of the ACLU and of the NAACP
+   - D. **The Volstead Act and New York's anarchy law**
+
+   *Why:* One banned selling alcohol, the other made words a crime - both "for the common good."
+
+4. Which development EXPANDED Americans' rights by the end of the era (EQ A2)?
+
+   - A. The Immigration Act of 1924
+   - B. **Gitlow v. New York (1925)**
+   - C. The Ku Klux Klan's rebirth
+   - D. The Palmer Raids of 1919-1920
+
+   *Why:* Gitlow began incorporation, which later protected a free press, a lawyer and more from the states.
+
+5. Which conclusion does the whole museum support best?
+
+   - A. The 1920s were a decade of peace and agreement
+   - B. The decade's laws all worked just as intended
+   - C. **Freedom was both restricted and newly defended**
+   - D. Only Congress shaped American life in the 1920s
+
+   *Why:* From Prohibition's gangsters to Gitlow's accidental win for free speech, results kept surprising the people who made the decisions.
+
 ## Game Mode Questions
 
 Press **G**: one token per room. Clicking a token asks its question; the correct answer is in bold.
@@ -1254,50 +1661,50 @@ Press **G**: one token per room. Clicking a token asks its question; the correct
 
 Why did the Great Migration speed up during World War I instead of years earlier?
 
-- A. Congress started paying for Black families' train tickets north
-- B. Jim Crow laws were first passed in the South during the war
-- C. **The war cut off European immigration, so Northern factories suddenly needed new workers**
-- D. Northern cities had outlawed segregation in housing
+- A. Congress paid for Black families' train tickets north
+- B. Jim Crow laws were first passed during the war
+- C. **The war cut off immigrants, so factories needed workers**
+- D. Northern cities had outlawed segregated housing
 
 ### Red Scare Token (Room 2 · Red Scare)
 
 How did basing the 1924 quotas on the 1890 census, instead of the 1910 census, change who could immigrate?
 
-- A. **It cut Italians, Poles, Jews and Greeks the most, because most of them arrived after 1890**
-- B. It let in more immigrants from Asia
-- C. It raised the total number of immigrants allowed each year
-- D. It made no real difference, because the two censuses were almost the same
+- A. **It cut the groups who mostly arrived after 1890**
+- B. It let in more immigrants from Asia than before
+- C. It raised the total number allowed in each year
+- D. It changed nothing, since the two counts matched
 
 ### ACLU Token (Room 3 · ACLU)
 
 Why did the ACLU defend communists, anarchists and others whose ideas most Americans hated?
 
-- A. Its founders were all members of the Communist Party
-- B. The federal government paid it to provide lawyers
-- C. It mainly wanted to get Prohibition repealed
-- D. **If the government can silence one unpopular group, the same power can be used against anyone**
+- A. Its founders all belonged to the Communist Party
+- B. The federal government paid it to supply lawyers for radicals
+- C. It mainly wanted Prohibition to be repealed
+- D. **Silencing one group gives power to silence anyone**
 
 ### Gitlow Token (Room 4 · Gitlow)
 
 Benjamin Gitlow lost his case. How did Gitlow v. New York still expand Americans' rights?
 
 - A. It made the Communist Party legal in every state
-- B. **The Court said First Amendment free speech also limits STATE governments, through the 14th Amendment**
+- B. **Free speech now limited STATE governments too**
 - C. It struck down every state law against sedition
-- D. It created the "clear and present danger" test for the first time
+- D. It created the "clear and present danger" test
 
 ### Prohibition Token (Room 5 · Prohibition)
 
 Why did Prohibition end up making organized crime MORE powerful?
 
-- A. Gangsters were given government licenses to sell alcohol
-- B. Police stopped enforcing every other law to focus on liquor
-- C. **Banning something millions still wanted created a huge illegal market that gangs could control**
+- A. Gangsters got government licenses to sell liquor
+- B. Police stopped enforcing all other laws instead
+- C. **A banned product millions wanted made gangs rich**
 - D. The 18th Amendment also legalized gambling
 
 ## Bibliography
 
-Works Cited (MLA 9th ed.), as shown in the Reference Room card catalog.
+Works Cited (MLA 9th ed.), as shown in the Final Room card catalog (the Bib station).
 
 - *American Issues: A Documentary Reader*. Glencoe/McGraw-Hill, 1994.
 - Berkman, Alexander, and Emma Goldman. *Deportation: Its Meaning and Menace*. 1919.

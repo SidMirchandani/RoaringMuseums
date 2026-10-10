@@ -21,11 +21,13 @@ interactive, self-guided piece: walk the rooms, click artifacts, find secret roo
 | **Room 2 - The Red Scare & Nativism** | Centerpiece: the USAT *Buford* ("Soviet Ark") in a glass case. Strikes, Palmer, Hoover, Goldman, Sacco & Vanzetti (+ 1927 funeral film), quota cartoons, immigration chart |
 | **Room 4 - Gitlow v. New York** | Centerpiece: 1919 platen press printing the Left Wing Manifesto. Gitlow, Schenck, Red Scare cartoon, Sanford, Holmes, Brandeis, the 1923 Court |
 | **Room 5 - Prohibition** | Centerpiece: copper moonshine still. Dry crusade, Wheeler, Volstead, raid film, speakeasy painting, Capone, cartoons, intended vs. unintended effects, repeal |
-| **Reference Room** (end) | Click the card catalog for the Works Cited (MLA) + image/film credits |
+| **The Final Room** (end) | Four labeled stations side by side: **Bib** (card catalog: Works Cited + image/film credits), **Test** (the 5-question final test), **EQs** (our answers to the Essential Questions, with evidence) and **Final** (a summary of every room plus your visit: exhibits, tokens and test scores) |
 | **Secret: The Hideout** | Off Room 2's north wall: a hidden radical print shop (mimeograph, raid front page, Goldman & Berkman pamphlet, Ellis Island photo) |
 | **Secret: The Speakeasy** | Through the doorway on Room 5's south wall: a bar, candlelit tables, loud jazz, and giant flickering shadows of the crowd on the walls (couples dancing the Charleston, swing and a slow dance, people drinking and toasting), a turning mirror ball scattering light spots over the walls and floor, roaming colored spotlights, and crowd shadows sliding along the side walls |
 
-Each room's entry banner names the Team C SWBAT it covers. Every exhibit popup also shows the WWI "Effacts" (class handout) it illustrates.
+Each room's entry banner names the Team C SWBAT it covers. Every exhibit popup also shows the WWI "Effacts" (class handout) it illustrates. Every centerpiece (the five rooms plus the Hideout) holds a **5-question room test** with feedback after each answer; best scores are saved.
+
+Every time someone enters, a two-step **picture guide** shows the controls (drawn, not listed) and what to expect (real views of every room and what to do there).
 
 **Controls:** WASD / arrows to move · mouse to look · click anything that glows · × (or click outside) to close a popup · **G** Game mode · **M** music on/off · Esc to pause (click to unpause).
 
@@ -39,7 +41,7 @@ Click one, answer that room's "why/how" question (4 choices), and it's yours. Fi
 **Multiplayer:** everyone online appears as a bean in a 1920s hat with their name tag, moving live (Firebase Realtime Database).
 
 **How each assignment requirement is covered:** archival photos, portraits, political cartoons and newsreel clips · primary sources (laws, court opinions, newspapers) and secondary sources ·
-citations on every exhibit plus the Reference Room ·
+citations on every exhibit plus the Final Room's Works Cited · room tests and a final test · the Essential Questions answered with evidence ·
 far more than 5 representations · essential questions A1, A2 and D2 tagged on exhibits · self-guided navigation through signs, a minimap, a visitor guide and a pause screen.
 
 ---
@@ -89,6 +91,7 @@ assets/img/             exhibit images (public domain, from Wikimedia Commons, �
 assets/video/           short public-domain newsreel clips (MP4, 480p)
 assets/audio/           jazz record, crackle, room tone, projector loops
 assets/media-manifest.json  source + date of every video/audio file
+assets/intro/           small room views for the intro guide (captured from the museum itself)
 assets/tex/             floor textures (three.js examples, MIT), damask + stucco wall textures (Poly Haven, CC0), noise
 assets/fonts/           Poppins, Playfair Display, Special Elite (OFL)
 vendor/three/           Three.js r160 (+ EXRLoader, BufferGeometryUtils, RoundedBoxGeometry)
@@ -118,7 +121,7 @@ CLAUDE.md               context + design rules for Claude Code
 ### Design rules (owner's decisions - keep them)
 Dark, warm ambience (viewable, not black) · always-lightweight graphics with no quality option, no post-processing and no shadows ·
 11 m ceilings · Poppins for sans · centered blurred popups with the image on the left (on top on narrow screens) and bullet-point text · labeled minimap, no map button ·
-no quiz questions on exhibits (questions live on Game-mode tokens) · bean avatars with hats · join card: bean with an edit button for color + hat, grey "Name" placeholder, then a quick controls card.
+questions only on Game-mode tokens, the centerpiece room tests and the final test · bean avatars with hats · join card: bean with an edit button for color + hat, grey "Name" placeholder, then the two-step picture guide (controls, then what to expect).
 
 ---
 

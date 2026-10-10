@@ -2,24 +2,21 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js?v=1.14';
-import { IMAGES } from './images.js?v=1.14';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.15';
+import { IMAGES } from './images.js?v=1.15';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
 // phones / tablets: on-screen joystick, drag to look, tap to open (no pointer lock), landscape only
-let TOUCH = false, deskControls = null;
+let TOUCH = false;
 function enableTouch(e) {
   if (TOUCH) return; TOUCH = true; document.body.classList.add('touch'); showPause(false); lookHint(false);
   // a touchscreen tap on a computer switches to touch mode too: say so, and how to get back
   if ((e?.type === 'touchstart' || e?.pointerType === 'touch') && matchMedia('(any-pointer: fine)').matches) toast('Touch mode on · press <b>H</b> to go back to mouse & keyboard', 4200);
-  deskControls ??= $('#controls table').innerHTML;
-  $('#controls table').innerHTML = '<tr><td>Left thumb stick</td><td>Walk</td></tr><tr><td>Drag the screen</td><td>Look around</td></tr><tr><td>Tap</td><td>Open anything that glows</td></tr><tr><td>Tap outside</td><td>Close it</td></tr><tr><td><kbd>G</kbd> button</td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>♪</kbd> button</td><td>Music on / off</td></tr>';
 }
 addEventListener('touchstart', enableTouch, { once: true, passive: true });
 function disableTouch() {
   if (!TOUCH) return; TOUCH = false; document.body.classList.remove('touch');
-  if (deskControls) $('#controls table').innerHTML = deskControls;
   joy.x = joy.y = 0; joy.id = null; $('#joy i').style.transform = '';
   addEventListener('touchstart', enableTouch, { once: true, passive: true }); // the next touch switches back again
   toast('Mouse & keyboard mode · click to look around', 2400); lookHint(true);
@@ -295,7 +292,7 @@ function drawPlacard(ex) {
   const w = 768, h = 200, c = mkCanvas(w, h), g = c.getContext('2d');
   g.fillStyle = '#1b1610'; g.fillRect(0, 0, w, h); g.strokeStyle = '#d4ad55'; g.lineWidth = 4; g.strokeRect(10, 10, w - 20, h - 20);
   g.fillStyle = '#d4ad55'; g.font = `500 22px ${SANS}`; g.textAlign = 'center';
-  g.fillText(((ex.kind || '') + (ex.date ? '  ·  ' + ex.date : '')).toUpperCase(), w / 2, 56);
+  g.fillText(((ex.kind || '') + (ex.date ? '  ·  ' + ex.date : '') + (ex.centerpiece && TESTS[ex.room] ? '  ·  Room test' : '')).toUpperCase(), w / 2, 56);
   g.fillStyle = '#f6ecd2'; g.font = `700 44px ${SERIF}`; wrapText(g, ex.title, w - 60).slice(0, 2).forEach((l, i) => g.fillText(l, w / 2, 112 + i * 46));
   return c;
 }
@@ -717,21 +714,7 @@ function furnishRoom(rk, r) {
   chandelier(cx, cz, rk === 'lobby' ? 1.3 : 1.1);
   addLight(cx, cz, r.light, rk === 'lobby' ? 300 : 250, 40, 6.2, 2); // steep falloff: a bright pool under the chandelier, darker edges
   sconces(r);
-  if (rk === 'ref') {
-    const ct = buildCatalog();
-    const sh = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.5, T), [M.darkwood, new THREE.MeshStandardMaterial({ map: ct, roughness: 0.6 }), M.darkwood, M.darkwood, M.darkwood, M.darkwood]);
-    sh.position.set(74 * T - 0.45, 0.95, 11 * T + T / 2); scene.add(sh);
-    scene.add(new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.2, T - 0.1).translate(74 * T - 0.45, 0.1, 11 * T + T / 2), M.black), new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.05, T + 0.08).translate(74 * T - 0.47, 1.725, 11 * T + T / 2), M.gold));
-    const lamp = new THREE.Group(); lamp.position.set(74 * T - 0.5, 1.75, 11 * T + T / 2 + 0.9); scene.add(lamp);
-    lamp.add(new THREE.Mesh(mergeGeometries(ni([new THREE.CylinderGeometry(0.12, 0.14, 0.04, 16).translate(0, 0.02, 0), new THREE.CylinderGeometry(0.015, 0.015, 0.36, 8).translate(0, 0.2, 0)])), M.brass));
-    lamp.add(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.42, 18, 1, true, 0, Math.PI).rotateZ(Math.PI / 2).rotateY(Math.PI / 2).translate(0, 0.42, 0), new THREE.MeshStandardMaterial({ color: 0x1f5a3a, emissive: 0x2f8a52, emissiveIntensity: 0.5, roughness: 0.2, side: THREE.DoubleSide })));
-    const lampGlow = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshBasicMaterial({ map: M.washTex, color: 0xffcf8a, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
-    lampGlow.rotation.x = -Math.PI / 2; lampGlow.position.set(74 * T - 0.5, 1.76, 11 * T + T / 2 + 0.5); scene.add(lampGlow);
-    // the card catalog IS the bibliography: click it to open Works Cited
-    const bglow = makeGlow(0.35), ring = glowRing(T, 1.5, bglow); ring.rotation.y = -Math.PI / 2; ring.position.set(-0.46, 0, 0); sh.add(ring);
-    sh.userData.exhibit = EXHIBITS.find((e) => e.bibliography); tagGlow(bglow, sh); interactables.push(sh);
-    runner(r); return;
-  }
+  if (rk === 'ref') { finalStations(); runner(r); return; }
   for (const [fx, fz] of [[0.2, 0.22], [0.8, 0.22], [0.2, 0.78], [0.8, 0.78]]) column(r.x0 * T + w * fx, r.y0 * T + d * fz);
   if (rk === 'lobby') {
     // a 1920s gramophone in the middle of the Overview: click it to start / stop the jazz record
@@ -760,6 +743,97 @@ function furnishRoom(rk, r) {
 }
 
 // ═════════════════════════ GLOWING EDGES (no post-processing) ═════════════════════════
+// The Final Room's four stations, side by side against the east wall (left to right as you walk in): Bib (the card
+// catalog), Test (an exam desk), EQs (a chalkboard easel), Final (a newspaper stand with the "Final Edition").
+// Each has a lit name board on the wall above it, so it is labeled without hovering.
+function drawStationSign(label, sub) {
+  const w = 1024, h = 320, c = mkCanvas(w, h), g = c.getContext('2d');
+  const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#1a2a42'); bg.addColorStop(1, '#0f1a2b'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.strokeStyle = goldGrad(g, 0, h); g.lineWidth = 10; g.strokeRect(14, 14, w - 28, h - 28); g.lineWidth = 2; g.strokeRect(32, 32, w - 64, h - 64);
+  g.fillStyle = '#d4ad55'; for (const sx of [1, -1]) for (let i = 0; i < 3; i++) { g.fillRect(w / 2 + sx * (250 + i * 26) - 6, h / 2 - 50 + i * 8, 12, 100 - i * 16); }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = goldGrad(g, 60, 210); g.font = `700 150px ${SERIF}`; g.fillText(label, w / 2, 138);
+  g.fillStyle = '#efe2c0'; g.font = `500 40px ${SANS}`; g.fillText(sub.toUpperCase().split('').join(String.fromCharCode(8202)), w / 2, 250);
+  return c;
+}
+function finalStations() {
+  cpMats();
+  const wallX = 74 * T, zc = 11.5 * T, gap = 3.7;
+  const paper = (draw, cw = 512, w = 1, h = 1) => { const p = textPlane(w, h, draw, cw, 0.3); p.userData.noHull = true; return p; };
+  const builders = {
+    bib(g) { // oak card catalog with a green banker's lamp
+      const ct = buildCatalog(); ct.wrapS = ct.wrapT = THREE.ClampToEdgeWrapping;
+      g.add(new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.4, 0.8).translate(0, 0.9, 0), [M.darkwood, M.darkwood, M.darkwood, M.darkwood, new THREE.MeshStandardMaterial({ map: ct, roughness: 0.6 }), M.darkwood]));
+      g.add(meshOf([box(1.8, 0.2, 0.72, 0, 0.1, 0)], M.black), meshOf([box(2.0, 0.05, 0.9, 0, 1.625, 0)], M.gold));
+      const lamp = new THREE.Group(); lamp.position.set(0.6, 1.65, 0.05); g.add(lamp);
+      lamp.add(meshOf([cylY(0.12, 0.04, 0, 0.02, 0, 16, 0.14), cylY(0.015, 0.36, 0, 0.2, 0, 8)], M.brass));
+      const shadeM = new THREE.MeshStandardMaterial({ color: 0x1f5a3a, emissive: 0x2f8a52, emissiveIntensity: 0.5, roughness: 0.2, side: THREE.DoubleSide });
+      lamp.add(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.42, 18, 1, true, 0, Math.PI).rotateZ(Math.PI / 2).translate(0, 0.42, 0), shadeM));
+      const lg = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3), new THREE.MeshBasicMaterial({ map: M.washTex, color: 0xffcf8a, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+      lg.rotation.x = -Math.PI / 2; lg.position.set(0.35, 1.655, 0.1); lg.userData.noHull = true; lg.raycast = () => { }; g.add(lg);
+    },
+    test(g) { // a school exam desk: slanted top, iron legs, the test paper, a pencil and an inkwell
+      const top = new THREE.Group(); top.position.set(0, 0.86, 0.05); top.rotation.x = 0.2; g.add(top);
+      top.add(meshOf([box(1.5, 0.06, 0.8)], M.darkwood), meshOf([box(1.52, 0.02, 0.06, 0, 0.04, 0.39)], M.gold));
+      const sheet = paper((c, w, h) => {
+        paperText(c, w, h, [['FINAL TEST', `700 ${w * 0.1}px ${SERIF}`, w * 0.09], ['The Roaring Society · 5 questions', `400 ${w * 0.042}px ${SANS}`, w * 0.1]], { top: h * 0.11 });
+        c.font = `500 ${w * 0.045}px ${SANS}`; c.textAlign = 'left';
+        for (let i = 0; i < 5; i++) { const y = h * (0.36 + i * 0.12); c.fillStyle = '#2a1a0a'; c.fillText(`${i + 1}.`, w * 0.1, y); c.fillStyle = 'rgba(42,26,10,0.35)'; c.fillRect(w * 0.18, y - w * 0.03, w * 0.7, 3); c.fillStyle = '#2a1a0a';
+          for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(w * (0.24 + k * 0.17), y + w * 0.035, w * 0.022, 0, 7); c.strokeStyle = '#2a1a0a'; c.lineWidth = 2; c.stroke(); c.fillText('ABCD'[k], w * (0.27 + k * 0.17), y + w * 0.05); if (k === (i * 3 + 2) % 4) c.fill(); } }
+      }, 512, 0.5, 0.65);
+      sheet.rotation.x = -Math.PI / 2; sheet.rotation.z = 0.08; sheet.position.set(-0.2, 0.035, 0); top.add(sheet);
+      const pencil = new THREE.Group(); pencil.position.set(0.3, 0.05, 0.05); pencil.rotation.y = 0.5; top.add(pencil);
+      pencil.add(meshOf([cylX(0.012, 0.32, 0, 0, 0, 6)], new THREE.MeshStandardMaterial({ color: 0xe0a830, roughness: 0.6 })), meshOf([new THREE.ConeGeometry(0.012, 0.04, 6).rotateZ(-Math.PI / 2).translate(0.18, 0, 0)], CP.white));
+      top.add(meshOf([cylY(0.045, 0.07, 0.55, 0.065, -0.22, 14)], CP.glass), meshOf([cylY(0.035, 0.05, 0.55, 0.055, -0.22, 12)], M.black));
+      const legs = []; for (const [x, z] of [[-0.66, -0.28], [0.66, -0.28], [-0.66, 0.34], [0.66, 0.34]]) legs.push(cylY(0.025, 0.82, x, 0.41, z, 8)); legs.push(box(1.32, 0.04, 0.04, 0, 0.2, -0.28), box(1.32, 0.04, 0.04, 0, 0.2, 0.34));
+      g.add(meshOf(legs, CP.iron));
+    },
+    eqs(g) { // a chalkboard on a wooden easel with the three Essential Questions chalked on
+      const board = paper((c, w, h) => {
+        c.fillStyle = '#1f2b25'; c.fillRect(0, 0, w, h); c.globalAlpha = 0.25; c.drawImage(noiseImg, 0, 0, w, h); c.globalAlpha = 1;
+        c.fillStyle = 'rgba(240,236,220,0.92)'; c.textAlign = 'center'; c.font = `700 ${w * 0.085}px ${SERIF}`; c.fillText('Our answers', w / 2, h * 0.17);
+        c.fillRect(w * 0.3, h * 0.22, w * 0.4, 3);
+        c.font = `600 ${w * 0.075}px ${SANS}`; c.textAlign = 'left';
+        [['A1', 'Individuals vs. the common good'], ['A2', 'Freedom, equality, dignity'], ['D2', 'Many perspectives']].forEach(([k, t], i) => { const y = h * (0.42 + i * 0.2); c.font = `700 ${w * 0.08}px ${SANS}`; c.fillText(k, w * 0.08, y); c.font = `400 ${w * 0.048}px ${SANS}`; c.fillText(t, w * 0.25, y - w * 0.005); });
+        c.font = `700 ${w * 0.16}px ${SERIF}`; c.textAlign = 'right'; c.fillStyle = 'rgba(240,210,140,0.85)'; c.fillText('?', w * 0.94, h * 0.2);
+      }, 512, 1.5, 1.1);
+      board.position.set(0, 1.55, 0.02); board.rotation.x = -0.1; g.add(board);
+      const fr = [box(1.62, 0.07, 0.06, 0, 0.585, 0), box(1.62, 0.07, 0.06, 0, -0.585, 0), box(0.07, 1.24, 0.06, -0.78, 0, 0), box(0.07, 1.24, 0.06, 0.78, 0, 0)].map((b) => b.rotateX(-0.1).translate(0, 1.55, 0));
+      g.add(meshOf(fr, M.darkwood));
+      const legs = [box(0.07, 2.4, 0.07).rotateX(-0.1).rotateZ(0.06).translate(-0.62, 1.2, 0.08), box(0.07, 2.4, 0.07).rotateX(-0.1).rotateZ(-0.06).translate(0.62, 1.2, 0.08), box(0.07, 2.3, 0.07).rotateX(0.35).translate(0, 1.1, -0.38), box(1.5, 0.06, 0.12, 0, 0.92, 0.12)];
+      g.add(meshOf(legs, M.wood), meshOf([box(0.09, 0.02, 0.02, -0.3, 0.965, 0.14), box(0.07, 0.02, 0.02, -0.15, 0.965, 0.15)], CP.white));
+    },
+    final(g) { // a newsstand holding the "Final Edition" front page
+      g.add(meshOf([box(1.2, 0.95, 0.6, 0, 0.475, -0.05)], M.darkwood), meshOf([box(1.26, 0.04, 0.66, 0, 0.97, -0.05), box(1.26, 0.05, 0.66, 0, 0.025, -0.05)], M.gold));
+      const rack = new THREE.Group(); rack.position.set(0, 1.0, 0.05); rack.rotation.x = -0.45; g.add(rack);
+      rack.add(meshOf([box(1.1, 1.3, 0.04, 0, 0.62, -0.03), box(1.12, 0.05, 0.08, 0, 0.0, 0.03)], M.darkwood));
+      const page = paper((c, w, h) => {
+        paperText(c, w, h, [['THE ROARING SOCIETY', `700 ${w * 0.085}px ${SERIF}`, w * 0.07], ['FINAL EDITION · 1915 - 1933', `600 ${w * 0.038}px ${SANS}`, w * 0.09]], { top: h * 0.08, bg: '#ece0c2' });
+        c.fillStyle = '#2a1a0a'; c.fillRect(w * 0.06, h * 0.165, w * 0.88, 3); c.fillRect(w * 0.06, h * 0.25, w * 0.88, 2);
+        c.textAlign = 'center'; c.font = `700 ${w * 0.11}px ${SERIF}`; c.fillText('EXTRA!', w / 2, h * 0.35);
+        c.font = `700 ${w * 0.06}px ${SERIF}`; c.fillText('THE TWENTIES IN REVIEW', w / 2, h * 0.43);
+        c.fillStyle = 'rgba(42,26,10,0.32)'; for (let col = 0; col < 3; col++) for (let i = 0; i < 16; i++) c.fillRect(w * (0.07 + col * 0.3), h * (0.5 + i * 0.03), w * (i % 5 === 4 ? 0.16 : 0.26), 3);
+      }, 512, 0.9, 1.2);
+      page.position.set(0, 0.64, 0.0); rack.add(page);
+      g.add(meshOf([box(0.5, 0.12, 0.36, -0.95, 0.06, 0.1), box(0.48, 0.1, 0.34, -0.94, 0.17, 0.12).rotateY(0.1)], CP.paper));
+    },
+  };
+  EXHIBITS.filter((e) => e.station).forEach((ex, i) => {
+    const z = zc + (i - 1.5) * gap, g = new THREE.Group(); g.position.set(wallX - 0.6, 0, z); g.rotation.y = -Math.PI / 2; scene.add(g);
+    builders[ex.station](g);
+    // the lit name board on the wall above: BIB, TEST, EQs, FINAL
+    const sc = canvasTex(drawStationSign({ bib: 'Bib', test: 'Test', eqs: 'EQs', final: 'Final' }[ex.station], { bib: 'Works Cited', test: 'Final test · 5 questions', eqs: 'Essential questions', final: 'Summary' }[ex.station]));
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.94), new THREE.MeshStandardMaterial({ map: sc, emissiveMap: sc, emissive: 0xffffff, emissiveIntensity: 0.75, roughness: 0.45 }));
+    sign.position.set(0, 3.5, -0.53); sign.userData.noHull = true; g.add(sign);
+    const halo = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.2), new THREE.MeshBasicMaterial({ map: M.softRect, color: 0xffcf7a, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
+    halo.position.set(0, 3.5, -0.585); halo.userData.noHull = true; halo.raycast = () => { }; g.add(halo);
+    const trim = meshOf([box(3.1, 0.05, 0.06, 0, 3.995, -0.56), box(3.1, 0.05, 0.06, 0, 3.005, -0.56), box(0.05, 1.0, 0.06, -1.525, 3.5, -0.56), box(0.05, 1.0, 0.06, 1.525, 3.5, -0.56)], M.brass); trim.userData.noHull = true; g.add(trim);
+    const glow = makeGlow(0.4), pick = []; g.traverse((o) => { if (o.isMesh && o.material.blending !== THREE.AdditiveBlending) pick.push(o); });
+    addHulls(g, glow); const ring = glowRing(3.1, 1.05, glow); ring.position.set(0, 3.5, -0.5); g.add(ring);
+    for (const o of pick) { o.userData.exhibit = ex; o.userData.glow = glow; interactables.push(o); }
+    colliders.boxes.push({ minx: wallX - 1.55, maxx: wallX, minz: z - 1.15, maxz: z + 1.15 });
+  });
+}
+
 // Wall pieces get a 9-slice glow ring hugging the frame; 3D centerpieces get an inverted hull
 // (back faces pushed out along smoothed normals, additive). Both pulse gently and brighten under the crosshair.
 const glows = [];
@@ -816,7 +890,7 @@ function buildExhibit(ex) {
   if (!ex.at) return; // opened from elsewhere (the Works Cited lives in the card catalog)
   const p = wallPose(...ex.at), grp = new THREE.Group(); grp.position.copy(p.pos); grp.rotation.y = p.rot; scene.add(grp);
   const glow = makeGlow(0.6);
-  // ── signage (Overview, Reference Room, Token Board): a lit enamel board with thin brass trim
+  // ── signage (Overview signs, Token Board): a lit enamel board with thin brass trim
   if (ex.sign || ex.tokenBoard) {
     let c; if (ex.tokenBoard) { drawTokenBoard(); c = tokenBoardCanvas; } else c = drawSignBoard(ex);
     const t = canvasTex(c); if (ex.tokenBoard) tokenBoardTex = t;
@@ -1229,7 +1303,8 @@ const me = { name: '', color: COLORS[0], hat: 'fedora' };
 const visited = new Set(), seenExhibits = new Set();
 let myFound = new Set();
 try { JSON.parse(localStorage.getItem('rs_seen') || '[]').forEach((i) => seenExhibits.add(i)); JSON.parse(localStorage.getItem('rs_visited') || '[]').forEach((i) => visited.add(i)); myFound = new Set(JSON.parse(localStorage.getItem('rs_found2') || '[]')); } catch (e) { }
-const save = () => { try { localStorage.setItem('rs_seen', JSON.stringify([...seenExhibits])); localStorage.setItem('rs_visited', JSON.stringify([...visited])); localStorage.setItem('rs_found2', JSON.stringify([...myFound])); } catch (e) { } };
+let testBest = {}; try { testBest = JSON.parse(localStorage.getItem('rs_tests') || '{}') || {}; } catch (e) { }
+const save = () => { try { localStorage.setItem('rs_tests', JSON.stringify(testBest)); localStorage.setItem('rs_seen', JSON.stringify([...seenExhibits])); localStorage.setItem('rs_visited', JSON.stringify([...visited])); localStorage.setItem('rs_found2', JSON.stringify([...myFound])); } catch (e) { } };
 function teleport(rk) { const r = ROOMS[rk]; const [tx, ty, yaw] = r.spawn; const c = tileCenter(tx, ty); player.x = c.x; player.z = c.z; player.yaw = yaw; player.pitch = 0; player.vx = player.vz = 0; }
 function blocked(x, z) {
   const R = 0.32;
@@ -1328,7 +1403,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 function toast(msg, ms = 3200) { const el = document.createElement('div'); el.className = 'toast'; el.innerHTML = msg; $('#toasts').appendChild(el); setTimeout(() => el.classList.add('out'), ms); setTimeout(() => el.remove(), ms + 600); }
 function updateHud() {
   $('#tok-count').textContent = `${myFound.size}/${TOKENS.length}`;
-  const real = EXHIBITS.filter((e) => !e.bibliography && !['lobby', 'speak'].includes(e.room));
+  const real = EXHIBITS.filter((e) => !e.station && !['lobby', 'speak'].includes(e.room));
   $('#seen-count').textContent = `${real.filter((e) => seenExhibits.has(e.id)).length}/${real.length}`;
 }
 let bannerTimer;
@@ -1393,15 +1468,66 @@ function openExhibit(ex) {
   if (ex.chart) extra += chartHTML(ex.chart);
   if (ex.list) extra += `<div class="listbox"><h4>${esc(ex.list.title)}</h4><ul>${ex.list.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
   if (ex.fx) extra += `<div class="effacts"><h4>WWI Effact${ex.fx.length > 1 ? 's' : ''}</h4>${ex.fx.map((n) => `<p><b>#${n}</b>${esc(EFFACTS[n - 1])}</p>`).join('')}</div>`;
+  if (ex.answers) extra += ex.answers.map((a) => `<div class="eqa"><div class="eqa-h"><span class="eq">EQ ${a.eq}</span><p>${esc(EQ[a.eq])}</p></div><p class="ans">${esc(a.answer)}</p><ul>${a.evidence.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  if (ex.recap) extra += `<div class="recap">${ex.recap.map(([rk, t]) => `<div><b>${esc(ROOMS[rk].num)} · SWBAT ${ROOMS[rk].swbat}</b><h4>${esc(ROOMS[rk].name)}</h4><p>${esc(t)}</p></div>`).join('')}</div>${visitHTML()}`;
   if (ex.effects) extra += `<div class="effects"><div><h4>Intended</h4><ul>${ex.effects.intended.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="un"><h4>Unintended</h4><ul>${ex.effects.unintended.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
   const roomEx = EXHIBITS.filter((e) => e.room === ex.room && !(e.sign && !e.body)), idx = roomEx.indexOf(ex);
-  openPanel(`${mediaHTML(ex)}
+  openPanel(`${mediaWithCTA(ex)}
     <div class="m-top"><span class="kind">${esc(ex.kind || '')}</span>${eqs}<span class="pos">${esc(ROOMS[ex.room].num)}${roomEx.length > 1 ? ` · ${idx + 1} of ${roomEx.length}` : ''}</span></div>
     <h2>${esc(ex.title)}</h2>${ex.date ? `<div class="date">${esc(ex.date)}</div>` : ''}
-    <div class="m-text">${ex.body ? `<ul class="pts">${ex.body.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}${extra}${ex.source ? `<div class="src"><b>Source</b> ${esc(ex.source)}</div>` : ''}</div>
-    <div class="m-bar"><span class="hint">${closeHint()}</span></div>`, ex.bibliography ? 'wide' : '');
+    <div class="m-text">${ex.body ? `<ul class="pts">${ex.body.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}${extra}${testCTA(ex)}${ex.source ? `<div class="src"><b>Source</b> ${esc(ex.source)}</div>` : ''}</div>
+    <div class="m-bar"><span class="hint">${closeHint()}</span></div>`, ex.bibliography || ex.answers || ex.recap ? 'wide' : '');
   openEx = ex;
-  const vid = $('#panel video'); if (vid) { vid.volume = 0.9; vid.muted = !SND.on; vid.onerror = () => { ex._hasVideo = false; vid.closest('.media').outerHTML = mediaHTML(ex); }; }
+  const wireTest = () => $('#panel').querySelectorAll('.testgo').forEach((b) => b.onclick = () => openQuiz(testKey(ex), ex)); wireTest();
+  const vid = $('#panel video'); if (vid) { vid.volume = 0.9; vid.muted = !SND.on; vid.onerror = () => { ex._hasVideo = false; vid.closest('.media').outerHTML = mediaWithCTA(ex); wireTest(); }; }
+}
+// ── Room tests (5 questions on each centerpiece) and the Final Room's final test: one question at a time,
+// feedback after each answer, then the score; the best score per test is kept (rs_tests) and shown on the Final summary.
+const testKey = (ex) => ex.station === 'test' ? 'final' : ex.centerpiece && TESTS[ex.room] ? ex.room : null;
+const testName = (k) => k === 'final' ? 'The Final Test' : `${ROOMS[k].num === 'Secret' ? ROOMS[k].short : ROOMS[k].num} Test`;
+// the test bar sits in the left (media) column when the popup has one; CSS shows only one of the two copies
+const mediaWithCTA = (ex) => { const m = mediaHTML(ex), c = testCTA(ex); return m && c ? m.replace(/<\/div>$/, c + '</div>') : m; };
+function testCTA(ex) {
+  const k = testKey(ex); if (!k) return '';
+  const best = testBest[k];
+  return `<div class="testcta"><div><b>${esc(testName(k))}</b><span>${TESTS[k].length} questions${best != null ? ` · your best: ${best}/${TESTS[k].length}` : ''}</span></div><button type="button" class="btn testgo">${best != null ? 'Take it again' : k === 'final' ? 'Start the final test' : 'Take the room test'}</button></div>`;
+}
+function openQuiz(k, fromEx) {
+  const qs = TESTS[k], marks = []; let i = 0;
+  const dots = () => `<div class="qdots">${qs.map((_, j) => `<i class="${marks[j] === true ? 'right' : marks[j] === false ? 'wrong' : j === i ? 'cur' : ''}"></i>`).join('')}</div>`;
+  const ask = () => {
+    const q = qs[i];
+    openPanel(`<div class="m-top center"><span class="kind">${esc(testName(k))}</span></div>${dots()}<h2 class="center qn">Question ${i + 1} of ${qs.length}</h2>
+      <div class="check"><p>${esc(q.q)}</p><div class="opts">${q.options.map((op, j) => `<button data-i="${j}"><b>${'ABCD'[j]}</b>${esc(op)}</button>`).join('')}</div><div class="why"></div></div>
+      <div class="m-bar"><span class="hint">${closeHint()}</span><button type="button" class="btn qnext" hidden>${i + 1 < qs.length ? 'Next question' : 'See my score'}</button></div>`, 'quiz');
+    const btns = $('#panel').querySelectorAll('.opts button');
+    btns.forEach((b) => b.onclick = () => {
+      const ok = +b.dataset.i === q.answer; marks[i] = ok;
+      btns.forEach((x) => (x.disabled = true)); b.classList.add(ok ? 'right' : 'wrong'); if (!ok) btns[q.answer].classList.add('right');
+      $('#panel .why').innerHTML = `<b>${ok ? 'Correct!' : `Not quite - the answer is ${'ABCD'[q.answer]}.`}</b> ${esc(q.why || '')}`;
+      $('#panel .qdots').outerHTML = dots();
+      const nx = $('#panel .qnext'); nx.hidden = false; nx.onclick = () => { i++; if (i < qs.length) ask(); else done(); };
+    });
+  };
+  const done = () => {
+    const score = marks.filter(Boolean).length, n = qs.length; testBest[k] = Math.max(testBest[k] ?? 0, score); save();
+    const msg = score === n ? 'Perfect score!' : score >= n - 1 ? 'Excellent - almost perfect.' : score >= n / 2 ? 'Good work. Review the exhibits you missed and try again.' : k === 'final' ? 'Walk back through the rooms, then try again.' : 'Look around this room\'s exhibits, then try again.';
+    i = -1;
+    openPanel(`<div class="m-top center"><span class="kind">${esc(testName(k))}</span></div><div class="score"><b>${score}</b><span>/ ${n}</span></div>${dots()}
+      <p class="lead center">${msg}${testBest[k] > score ? ` Your best is ${testBest[k]}/${n}.` : ''}</p>
+      <div class="qact"><button type="button" class="btn qagain">Try again</button>${fromEx ? `<button type="button" class="qback">Back to ${esc(fromEx.title)}</button>` : ''}</div>
+      <div class="m-bar"><span class="hint">${closeHint()}</span></div>`, 'quiz');
+    $('#panel .qagain').onclick = () => openQuiz(k, fromEx);
+    $('#panel .qback')?.addEventListener('click', () => openExhibit(fromEx));
+    if (score === n) toast(`<b>${esc(testName(k))}: ${score}/${n}</b>`, 2600);
+  };
+  ask();
+}
+// the Final summary's "your visit": exhibits seen, every test's best score, tokens
+function visitHTML() {
+  const real = EXHIBITS.filter((e) => !e.station && !['lobby', 'speak'].includes(e.room));
+  const rows = Object.keys(TESTS).map((k) => `<li><span>${esc(k === 'final' ? 'Final test' : ROOMS[k].num === 'Secret' ? ROOMS[k].short + ' (secret room)' : ROOMS[k].num + ' · ' + ROOMS[k].short)}</span><b>${testBest[k] != null ? `${testBest[k]}/${TESTS[k].length}` : '-'}</b></li>`).join('');
+  return `<div class="visit"><h4>Your visit</h4><ul><li><span>Exhibits opened</span><b>${real.filter((e) => seenExhibits.has(e.id)).length}/${real.length}</b></li><li><span>Game mode tokens</span><b>${myFound.size}/${TOKENS.length}</b></li>${rows}</ul></div>`;
 }
 // Pointer lock can fail (Chrome refuses a re-lock right after Esc, or without a gesture): fall back to the "click to look around" hint - a click never brings up the pause card; only Esc does
 let lockFail = null;
@@ -1541,7 +1667,7 @@ function updateHover() {
   ray.setFromCamera(CENTER, camera);
   const h = ray.intersectObjects(interactables, false).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !h.object.userData.token || h.distance < 4.5; });
   hover = h ? h.object : null; const pr = $('#prompt');
-  if (hover) { const u = hover.userData; const label = u.exhibit ? u.exhibit.title : u.gramophone ? (SND.on ? 'Stop the record' : 'Play the record') : u.token ? 'Collect token' : '';
+  if (hover) { const u = hover.userData; const label = u.exhibit ? u.exhibit.title + (u.exhibit.centerpiece && TESTS[u.exhibit.room] ? ' · reading + room test' : '') : u.gramophone ? (SND.on ? 'Stop the record' : 'Play the record') : u.token ? 'Collect token' : '';
     pr.innerHTML = `<b>${TOUCH ? 'Tap' : 'Click'}</b>${esc(label)}`; pr.classList.add('show'); $('#crosshair').classList.add('on'); }
   else { pr.classList.remove('show'); $('#crosshair').classList.remove('on'); }
 }
@@ -1756,13 +1882,28 @@ function join() {
   goLandscape(); joined = true; $('#join').classList.add('gone'); $('#hud').classList.add('show'); initSound(); $('#snd b').textContent = SND.on ? 'on' : 'off';
   if (db) { myRef = db.ref('players/' + uid); myRef.onDisconnect().remove(); lastSent.t = 0; }
   updateHud(); player.room = null;
-  setTimeout(() => $('#controls').classList.add('show'), 450);
+  showIntro();
 }
-// controls card right after entering: "Got it", a click anywhere off it, or Enter / Esc / Space dismisses it and locks the mouse
+// Every time someone enters (first visit or not): a two-step picture guide - 1. the controls, drawn (keys, mouse, glowing
+// frame, the x; thumb stick / drag / tap on touch), 2. what to expect, with real views of every room and what to do there.
+// "Next" (or Enter / Space) moves on; "Enter the museum", Esc or a click off the card closes it and locks the mouse.
+function showIntro() {
+  document.querySelectorAll('#controls img[data-src]').forEach((im) => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+  introPage(0); setTimeout(() => $('#controls').classList.add('show'), 450);
+}
+function introPage(n) {
+  document.querySelectorAll('#controls .ipage').forEach((p, i) => p.classList.toggle('on', i === n));
+  document.querySelectorAll('#controls .isteps b').forEach((b, i) => b.classList.toggle('on', i === n));
+}
+$('#i-next').addEventListener('click', () => introPage(1));
+document.querySelectorAll('#controls .isteps b').forEach((b, i) => b.addEventListener('click', () => introPage(i)));
 if (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches) enableTouch();
 function dismissControls() { if (!$('#controls').classList.contains('show')) return; $('#controls').classList.remove('show'); lock(() => lookHint(true)); }
 $('#controls').addEventListener('click', (e) => { if (e.target.id === 'got-it' || !e.target.closest('.card')) dismissControls(); });
-addEventListener('keydown', (e) => { if ($('#controls').classList.contains('show') && ['Enter', 'Escape', 'Space', 'NumpadEnter'].includes(e.code)) { e.preventDefault(); dismissControls(); } }, true);
+addEventListener('keydown', (e) => {
+  if (!$('#controls').classList.contains('show') || !['Enter', 'Escape', 'Space', 'NumpadEnter'].includes(e.code)) return;
+  e.preventDefault(); if (e.code !== 'Escape' && $('#controls .ipage.on')?.dataset.p === '0') introPage(1); else dismissControls();
+}, true);
 
 // ═════════════════════════ BOOT ═════════════════════════
 (async function boot() {

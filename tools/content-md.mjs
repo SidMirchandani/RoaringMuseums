@@ -1,7 +1,7 @@
 // Regenerates docs/CONTENT.md from js/content.js - the full history content of the museum in one readable file.
 //   node tools/content-md.mjs
 import { writeFileSync, readFileSync } from 'node:fs';
-import { ROOMS, TOUR, EXHIBITS, TOKENS, EQ, BIBLIOGRAPHY, MEDIA_CREDITS, SWBATS, EFFACTS } from '../js/content.js';
+import { ROOMS, TOUR, EXHIBITS, TOKENS, EQ, BIBLIOGRAPHY, MEDIA_CREDITS, SWBATS, EFFACTS, TESTS } from '../js/content.js';
 
 const order = [];
 for (const k of TOUR) { order.push(k); if (k === 'w2') order.push('nook'); if (k === 'w5') order.push('speak'); }
@@ -15,17 +15,17 @@ L.push('', '## SWBATs (Team C objectives)', '', "Each room's entry banner names 
 SWBATS.forEach((s, i) => L.push(`${i + 1}. ${s} - ${order.filter((k) => ROOMS[k].swbat === i + 1).map((k) => ROOMS[k].name).join(', ')}`));
 L.push('', '## Contents', '');
 for (const k of order) L.push(`- [${ROOMS[k].num === 'Secret' ? 'Secret · ' : ROOMS[k].num + ' · '}${ROOMS[k].name}](#${slug(ROOMS[k].name)})`);
-L.push('- [WWI Effacts](#wwi-effacts)', '- [Game Mode Questions](#game-mode-questions)', '- [Bibliography](#bibliography)', '');
+L.push('- [WWI Effacts](#wwi-effacts)', '- [Room Tests and the Final Test](#room-tests-and-the-final-test)', '- [Game Mode Questions](#game-mode-questions)', '- [Bibliography](#bibliography)', '');
 
 function slug(s) { return s.toLowerCase().replace(/[^a-z0-9 -]/g, '').trim().replace(/ +/g, '-'); }
-const where = (ex) => ex.centerpiece ? 'Centerpiece (3D object)' : ex.sign ? 'Sign' : ex.at ? `${{ N: 'North', S: 'South', E: 'East', W: 'West' }[ex.at[2]]} wall` : '';
+const where = (ex) => ex.station ? `Final Room station: ${{ bib: 'Bib', test: 'Test', eqs: 'EQs', final: 'Final' }[ex.station]}` : ex.centerpiece ? 'Centerpiece (3D object)' : ex.sign ? 'Sign' : ex.at ? `${{ N: 'North', S: 'South', E: 'East', W: 'West' }[ex.at[2]]} wall` : '';
 
 for (const k of order) {
   const r = ROOMS[k];
   L.push(`## ${r.name}`, '', `*${r.num === 'Secret' ? 'Secret room' : r.num} - ${r.blurb}.*`, '');
   if (r.swbat) L.push(`**SWBAT ${r.swbat}:** ${SWBATS[r.swbat - 1]}`, '');
   for (const ex of EXHIBITS.filter((e) => e.room === k)) {
-    if (ex.bibliography) { L.push(`### ${ex.title}`, '', 'Click the card catalog to open the full bibliography (below).', ''); continue; }
+    if (ex.bibliography) { L.push(`### ${ex.title}`, '', '*Final Room station: Bib.* Click the card catalog to open the full bibliography (below).', ''); continue; }
     L.push(`### ${ex.title}`, '');
     const meta = [ex.kind, ex.date, where(ex), ex.eq?.length ? 'EQ ' + ex.eq.join(', ') : ''].filter(Boolean).join(' · ');
     if (meta) L.push(`*${meta}*`, '');
@@ -41,6 +41,10 @@ for (const k of order) {
     if (ex.list) { L.push(`**${ex.list.title}**`, ''); for (const i of ex.list.items) L.push(`- ${i}`); L.push(''); }
     if (ex.effects) { L.push('| Intended effects | Unintended effects |', '|---|---|'); const n = Math.max(ex.effects.intended.length, ex.effects.unintended.length); for (let i = 0; i < n; i++) L.push(`| ${ex.effects.intended[i] || ''} | ${ex.effects.unintended[i] || ''} |`); L.push(''); }
     if (ex.fx) { for (const n of ex.fx) L.push(`> **WWI Effact #${n}:** ${EFFACTS[n - 1]}  `); L.push(''); }
+    if (ex.answers) for (const a of ex.answers) { L.push(`**EQ ${a.eq}** - ${EQ[a.eq]}`, '', `*${a.answer}*`, ''); for (const e of a.evidence) L.push(`- ${e}`); L.push(''); }
+    if (ex.recap) { for (const [rk, t] of ex.recap) L.push(`- **${ROOMS[rk].num} · ${ROOMS[rk].name} (SWBAT ${ROOMS[rk].swbat}):** ${t}`); L.push(''); }
+    if (ex.station === 'test') L.push('The questions are under [Room Tests and the Final Test](#room-tests-and-the-final-test).', '');
+    if (ex.centerpiece && TESTS[ex.room]) L.push('This centerpiece also holds the room test (see [Room Tests and the Final Test](#room-tests-and-the-final-test)).', '');
     if (ex.source) L.push(`*Source: ${ex.source}*`, '');
   }
 }
@@ -48,12 +52,17 @@ for (const k of order) {
 L.push('## WWI Effacts', '', `From the class handout "'Effacts' of WWI on America" (american-historama.org). Each exhibit's popup shows the Effacts it illustrates.`, '');
 EFFACTS.forEach((e, i) => { const at = EXHIBITS.filter((x) => x.fx?.includes(i + 1)).map((x) => x.title); L.push(`${i + 1}. ${e}${at.length ? ` - *Exhibits:* ${at.join('; ')}` : ''}`); });
 L.push('');
+L.push('## Room Tests and the Final Test', '', 'Each centerpiece holds a 5-question room test; the Final Room\'s Test station holds the final test. The correct answer is in bold.', '');
+for (const [k, qs] of Object.entries(TESTS)) {
+  L.push(`### ${k === 'final' ? 'The Final Test (Final Room)' : `${ROOMS[k].num === 'Secret' ? ROOMS[k].name + ' (secret room)' : ROOMS[k].num + ' · ' + ROOMS[k].name} test`}`, '');
+  qs.forEach((q, i) => { L.push(`${i + 1}. ${q.q}`, ''); q.options.forEach((o, j) => L.push(`   - ${'ABCD'[j]}. ${j === q.answer ? `**${o}**` : o}`)); L.push('', `   *Why:* ${q.why}`, ''); });
+}
 L.push('## Game Mode Questions', '', 'Press **G**: one token per room. Clicking a token asks its question; the correct answer is in bold.', '');
 for (const t of TOKENS) {
   L.push(`### ${t.name} (${ROOMS[t.room].num} · ${ROOMS[t.room].short})`, '', t.q, '');
   t.options.forEach((o, i) => L.push(`- ${'ABCD'[i]}. ${i === t.answer ? `**${o}**` : o}`)); L.push('');
 }
-L.push('## Bibliography', '', 'Works Cited (MLA 9th ed.), as shown in the Reference Room card catalog.', '');
+L.push('## Bibliography', '', 'Works Cited (MLA 9th ed.), as shown in the Final Room card catalog (the Bib station).', '');
 for (const b of BIBLIOGRAPHY) L.push(`- ${b}`);
 L.push('', '**Media**', '');
 for (const b of MEDIA_CREDITS) L.push(`- ${b}`);
