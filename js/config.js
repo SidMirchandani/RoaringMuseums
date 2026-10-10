@@ -5,11 +5,11 @@ window.MUSEUM_CONFIG = {
   // 1) Paste your Firebase web config here (Firebase console → Project settings → Your apps → Web).
   //    Leave apiKey empty to run in solo mode (no multiplayer, tokens saved only on this computer).
   firebase: {
-    apiKey: '',
-    authDomain: '',
-    databaseURL: '',
-    projectId: '',
-    appId: '',
+    apiKey: 'AIzaSyBCiyfTVrnk-oE4BhfZV1rnnjyZzVvRLP4',
+    authDomain: 'roaring-society.firebaseapp.com',
+    databaseURL: 'https://roaring-society-default-rtdb.firebaseio.com',
+    projectId: 'roaring-society',
+    appId: '1:869845723209:web:9092be8b2eb4762f39f798',
   },
 
   // 2) Team C names for the credits wall.

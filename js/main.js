@@ -2,18 +2,28 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js?v=1.12';
-import { IMAGES } from './images.js?v=1.12';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js?v=1.13';
+import { IMAGES } from './images.js?v=1.13';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
 // phones / tablets: on-screen joystick, drag to look, tap to open (no pointer lock), landscape only
-let TOUCH = false;
-function enableTouch() {
+let TOUCH = false, deskControls = null;
+function enableTouch(e) {
   if (TOUCH) return; TOUCH = true; document.body.classList.add('touch'); showPause(false); lookHint(false);
+  // a touchscreen tap on a computer switches to touch mode too: say so, and how to get back
+  if ((e?.type === 'touchstart' || e?.pointerType === 'touch') && matchMedia('(any-pointer: fine)').matches) toast('Touch mode on · press <b>H</b> to go back to mouse & keyboard', 4200);
+  deskControls ??= $('#controls table').innerHTML;
   $('#controls table').innerHTML = '<tr><td>Left thumb stick</td><td>Walk</td></tr><tr><td>Drag the screen</td><td>Look around</td></tr><tr><td>Tap</td><td>Open anything that glows</td></tr><tr><td>Tap outside</td><td>Close it</td></tr><tr><td><kbd>G</kbd> button</td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>♪</kbd> button</td><td>Music on / off</td></tr>';
 }
 addEventListener('touchstart', enableTouch, { once: true, passive: true });
+function disableTouch() {
+  if (!TOUCH) return; TOUCH = false; document.body.classList.remove('touch');
+  if (deskControls) $('#controls table').innerHTML = deskControls;
+  joy.x = joy.y = 0; joy.id = null; $('#joy i').style.transform = '';
+  addEventListener('touchstart', enableTouch, { once: true, passive: true }); // the next touch switches back again
+  toast('Mouse & keyboard mode · click to look around', 2400); lookHint(true);
+}
 const closeHint = () => TOUCH ? 'Tap outside to close' : '× · or click outside';
 const $ = (s) => document.querySelector(s);
 const SANS = '"Poppins", system-ui, sans-serif';
@@ -1254,7 +1264,7 @@ async function initNet() {
       for (const id of [...others.keys()]) if (!ids.has(id)) { scene.remove(others.get(id).grp); others.delete(id); }
     });
     db.ref('tokens').on('value', (snap) => { for (const k of Object.keys(tokenClaims)) delete tokenClaims[k]; Object.assign(tokenClaims, snap.val() || {}); drawTokenBoard(); });
-  } catch (e) { console.warn('Firebase failed', e); toast('Multiplayer offline - exploring solo'); }
+  } catch (e) { console.warn('Firebase failed', e); db = null; $('#online').textContent = 'Solo mode'; $('#join-online').textContent = 'Multiplayer is offline right now - you can still explore'; toast('Multiplayer offline - exploring solo'); }
 }
 function upsertOther(id, p) {
   let o = others.get(id);
@@ -1324,15 +1334,24 @@ function roomBanner(rk) {
   $('#room-chip').innerHTML = `<span>${esc(r.num)}</span>${esc(r.name)}`;
   const b = $('#banner'); b.querySelector('small').textContent = r.num; b.querySelector('h1').textContent = r.name; b.querySelector('em').textContent = r.blurb || '';
   const sw = b.querySelector('.swbat'); sw.hidden = !r.swbat; if (r.swbat) sw.innerHTML = `<b>SWBAT ${r.swbat}</b>${esc(SWBATS[r.swbat - 1])}`;
-  b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); clearTimeout(bannerTimer); bannerTimer = setTimeout(() => b.classList.remove('show'), r.swbat ? 7000 : 3200);
+  $('#btab span').textContent = (/^Room/.test(r.num) ? r.num : r.short) + (r.swbat ? ` · SWBAT ${r.swbat}` : '');
+  bannerRoom = rk; showBanner();
   if (r.hidden && !visited.has(rk)) toast(`Secret discovered: <b>${esc(r.name)}</b>`);
   visited.add(rk); save();
 }
-// the entry banner's x hides it early (with the mouse locked, a click on nothing does the same)
-const hideBanner = () => { clearTimeout(bannerTimer); $('#banner').classList.remove('show'); };
-const bannerUp = () => $('#banner').classList.contains('show');
+// The entry banner tucks itself up into a pull tab at the top edge: on its own after a few seconds, or early on any
+// click / tap anywhere (which still does its normal job too) - but clicks in its first second are ignored, so a click
+// that was already on its way doesn't flick it away. Its x always works. The tab (or B) brings it back down.
+let bannerRoom = null, bannerAt = 0;
+function showBanner() {
+  const r = ROOMS[bannerRoom], b = $('#banner'); if (!r) return;
+  $('#btab').classList.remove('show'); b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
+  bannerAt = performance.now(); clearTimeout(bannerTimer); bannerTimer = setTimeout(hideBanner, r.swbat ? 7000 : 3200);
+}
+function hideBanner() { clearTimeout(bannerTimer); if (!$('#banner').classList.contains('show')) return; $('#banner').classList.remove('show'); $('#btab').classList.add('show'); }
+addEventListener('pointerdown', (e) => { if (e.target.closest?.('#bclose, #btab')) return; if ($('#banner').classList.contains('show') && performance.now() - bannerAt > 1000) hideBanner(); }, true);
 $('#bclose').addEventListener('click', (e) => { e.stopPropagation(); hideBanner(); });
-$('#bclose').addEventListener('pointerdown', (e) => e.stopPropagation());
+$('#btab').addEventListener('click', (e) => { e.stopPropagation(); showBanner(); });
 
 // Popup card: centered, see-through blurred background, media on top of the text
 function openPanel(html, size = '') {
@@ -1473,6 +1492,8 @@ addEventListener('keydown', (e) => {
   if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
   if (!joined) return;
   if (e.code === 'KeyM' && !e.repeat) toggleSound();
+  if (e.code === 'KeyH' && !e.repeat) disableTouch();
+  if (e.code === 'KeyB' && !e.repeat && bannerRoom && !modalOpen) { if ($('#banner').classList.contains('show')) hideBanner(); else showBanner(); }
   // paused: Esc does nothing - only a click unpauses (and re-locks the mouse)
   if (!modalOpen && $('#pause').classList.contains('show') && e.code === 'Escape') { e.preventDefault(); return; }
   // Esc never closes a popup (only × or a click outside does), and never pauses while one is open
@@ -1494,7 +1515,7 @@ document.addEventListener('mousemove', (e) => { if (document.pointerLockElement 
 const mdrag = { on: false, x: 0, y: 0, moved: 0 };
 renderer.domElement.addEventListener('mousedown', (e) => {
   if (!joined || modalOpen || TOUCH || e.button !== 0) return;
-  if (document.pointerLockElement === renderer.domElement) { if (!hover && bannerUp()) hideBanner(); else interact(); return; }
+  if (document.pointerLockElement === renderer.domElement) { interact(); return; }
   Object.assign(mdrag, { on: true, x: e.clientX, y: e.clientY, moved: 0 });
 });
 addEventListener('mousemove', (e) => {
@@ -1531,7 +1552,7 @@ const joy = { x: 0, y: 0, id: null, cx: 0, cy: 0 };
   pad.addEventListener('pointermove', (e) => { if (e.pointerId === joy.id) moveJoy(e); });
   pad.addEventListener('pointerup', endJoy); pad.addEventListener('pointercancel', endJoy);
   const looks = new Map(), cv = renderer.domElement;
-  cv.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' || !joined || modalOpen) return; enableTouch(); looks.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now() }); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' || !joined || modalOpen) return; enableTouch(e); looks.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now() }); cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', (e) => { const l = looks.get(e.pointerId); if (!l) return; player.yaw -= (e.clientX - l.x) * 0.0055; player.pitch = Math.max(-1.35, Math.min(1.35, player.pitch - (e.clientY - l.y) * 0.0055)); l.x = e.clientX; l.y = e.clientY; });
   const endLook = (e) => { const l = looks.get(e.pointerId); if (!l) return; looks.delete(e.pointerId); if (e.type === 'pointerup' && performance.now() - l.t < 300 && Math.hypot(e.clientX - l.sx, e.clientY - l.sy) < 12) tapAt(e.clientX, e.clientY); };
   cv.addEventListener('pointerup', endLook); cv.addEventListener('pointercancel', endLook);
@@ -1665,16 +1686,22 @@ function filmJitter(dt) {
 // ═════════════════════════ JOIN ═════════════════════════
 const pv = {};
 function setupJoin() {
-  const sw = $('#swatches'); sw.innerHTML = COLORS.map((c, i) => `<button type="button" style="--c:${c}" data-c="${c}" class="${i === 0 ? 'on' : ''}" aria-label="color"></button>`).join('');
+  // returning visitors keep the bean they entered with last time; first-timers get a random color + hat
+  let look = null; try { look = JSON.parse(localStorage.getItem('rs_look') || 'null'); } catch (e) { }
+  // joined before looks were saved (a name is stored but no look): keep the gold fedora they always started with
+  try { if (!look && localStorage.getItem('rs_name')) look = { color: COLORS[0], hat: 'fedora' }; } catch (e) { }
+  me.color = COLORS.includes(look?.color) ? look.color : COLORS[Math.floor(Math.random() * COLORS.length)];
+  me.hat = HATS.includes(look?.hat) ? look.hat : HATS[Math.floor(Math.random() * HATS.length)];
+  const sw = $('#swatches'); sw.innerHTML = COLORS.map((c) => `<button type="button" style="--c:${c}" data-c="${c}" class="${c === me.color ? 'on' : ''}" aria-label="color"></button>`).join('');
   sw.querySelectorAll('button').forEach((b) => b.onclick = () => { sw.querySelectorAll('button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); me.color = b.dataset.c; drawPreview(); });
-  const hs = $('#hats'); hs.innerHTML = HATS.map((h, i) => `<button type="button" data-h="${h}" class="${i === 0 ? 'on' : ''}">${h === 'flatcap' ? 'Flat cap' : h[0].toUpperCase() + h.slice(1)}</button>`).join('');
+  const hs = $('#hats'); hs.innerHTML = HATS.map((h) => `<button type="button" data-h="${h}" class="${h === me.hat ? 'on' : ''}">${h === 'flatcap' ? 'Flat cap' : h[0].toUpperCase() + h.slice(1)}</button>`).join('');
   hs.querySelectorAll('button').forEach((b) => b.onclick = () => { hs.querySelectorAll('button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); me.hat = b.dataset.h; drawPreview(); });
   const allowed = (CFG.allowedNames || []).filter(Boolean);
   if (allowed.length) $('#name').outerHTML = `<select id="name">${allowed.map((n) => `<option>${esc(n)}</option>`).join('')}</select>`;
   try { const n = localStorage.getItem('rs_name'); if (n && $('#name').tagName === 'INPUT') $('#name').value = n; } catch (e) { }
   $('#join-form').onsubmit = (e) => { e.preventDefault(); const n = $('#name').value.trim().replace(/[^A-Za-z0-9 .'\-]/g, '').slice(0, 14);
     if (!n) { $('#name-err').textContent = 'Type your first name to enter.'; $('#name').focus(); return; }
-    me.name = n; try { localStorage.setItem('rs_name', n); } catch (er) { } join(); };
+    me.name = n; try { localStorage.setItem('rs_name', n); localStorage.setItem('rs_look', JSON.stringify({ color: me.color, hat: me.hat })); } catch (er) { } join(); };
   $('#name').addEventListener?.('input', () => { $('#name-err').textContent = ''; });
   $('#edit-bean').onclick = () => { const open = $('#custom').classList.toggle('open'); $('#edit-bean').classList.toggle('on', open); };
   pv.r = new THREE.WebGLRenderer({ canvas: $('#preview'), alpha: true, antialias: true }); pv.r.setPixelRatio(Math.min(devicePixelRatio, 2)); pv.r.setSize(160, 200, false); pv.r.toneMapping = THREE.ACESFilmicToneMapping; pv.r.outputColorSpace = THREE.SRGBColorSpace;

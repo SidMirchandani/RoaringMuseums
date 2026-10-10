@@ -104,8 +104,15 @@ kbd{display:inline-block;border:1px solid rgba(212,173,85,.55);border-radius:4px
 .mapcard{position:absolute;right:18px;bottom:34px;border-radius:50%;box-shadow:0 6px 24px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4)}
 #minimap{display:block;width:210px;height:210px;border-radius:50%}
 #hint{position:absolute;left:16px;bottom:30px;font-size:12px;color:rgba(246,236,210,.8);line-height:1.9;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-#banner{position:absolute;left:50%;top:14%;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .8s,transform .8s;pointer-events:none;padding:18px 48px;border-radius:16px;background:rgba(14,16,24,.5);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.45)}
+#banner{position:absolute;left:50%;top:14%;transform:translateX(-50%) translateY(-14vh) scale(.15);transform-origin:50% 0;text-align:center;opacity:0;transition:opacity .45s,transform .55s cubic-bezier(.5,0,.2,1);pointer-events:none;padding:18px 48px;border-radius:16px;background:rgba(14,16,24,.5);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.45)}
 #banner.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+/* minimized banner: a pull tab hanging from the middle of the top edge; click it (or press B) to bring the banner back */
+#btab{position:absolute;top:0;left:50%;transform:translate(-50%,-110%);transition:transform .45s cubic-bezier(.3,1.4,.5,1) .25s;display:flex;align-items:center;gap:8px;padding:6px 16px 8px;border:1px solid rgba(212,173,85,.55);border-top:none;border-radius:0 0 12px 12px;background:rgba(14,16,24,.72);backdrop-filter:blur(8px);color:var(--gold2);font:600 11px Poppins,sans-serif;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;pointer-events:none;white-space:nowrap}
+#btab.show{transform:translate(-50%,0);pointer-events:auto}
+#btab:hover{background:rgba(40,34,24,.85);color:#fff}
+#btab i{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+#btab kbd{font:600 10px Poppins,sans-serif;letter-spacing:0;padding:1px 5px;border-radius:4px;border:1px solid rgba(212,173,85,.45);color:#cdbf9d}
+body.touch #btab kbd{display:none}
 #bclose{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(212,173,85,.55);background:rgba(14,16,24,.6);color:var(--cream);cursor:pointer;padding:0;pointer-events:none}
 #banner.show #bclose{pointer-events:auto}
 #bclose:hover{background:rgba(212,173,85,.2);color:#fff}
@@ -249,7 +256,7 @@ code{font-family:monospace;color:var(--gold2)}
   #controls .card{padding:14px 22px 12px}#controls h2{font-size:22px;margin-bottom:4px}#controls table{font-size:12.5px;border-spacing:10px 3px}#controls .enter{margin-top:8px}
   .chip{top:8px;left:8px;padding:5px 10px;font-size:12px}.pills{top:8px;right:8px;gap:5px}.pill{padding:5px 9px;font-size:11px}
   body #minimap{width:118px;height:118px}body .mapcard{right:8px;bottom:22px}
-  #banner{padding:10px 36px;top:16%}#bclose{top:6px;right:6px;width:22px;height:22px}#banner h1{font-size:30px}#banner em{font-size:15px}
+  #banner{padding:10px 36px;top:16%;transform:translateX(-50%) translateY(-16vh) scale(.15)}#banner.show{transform:translateX(-50%) translateY(-6px)}#bclose{top:6px;right:6px;width:22px;height:22px}#banner h1{font-size:30px}#banner em{font-size:15px}
   .panel{max-height:calc(100vh - 44px);width:min(860px,calc(100vw - 110px));padding:14px 18px 10px}.m-text p{font-size:14px;line-height:1.55}.panel h2{font-size:24px}
   .panel:has(> .media){display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:18px;align-items:start}
   .panel:has(> .media)>*{grid-column:2}.panel:has(> .media)>.media{grid-column:1;grid-row:1 / span 8;position:sticky;top:0;margin:0}
@@ -277,7 +284,7 @@ body.touch #stage canvas{touch-action:none}
 @media (orientation:portrait){body.touch #rotate{display:grid}}
 @media (max-width:760px){#hint{display:none}#minimap{width:160px;height:160px}.effects{grid-template-columns:1fr}}
 </style>
-<script src="js/config.js?v=1.12"></script>
+<script src="js/config.js?v=1.13"></script>
 <script defer src="vendor/firebase/firebase-app-compat.js"></script>
 <script defer src="vendor/firebase/firebase-auth-compat.js"></script>
 <script defer src="vendor/firebase/firebase-database-compat.js"></script>
@@ -314,7 +321,7 @@ body.touch #stage canvas{touch-action:none}
 
 <div id="controls"><div class="card deco">
   <h2>How to explore</h2>
-  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open anything that glows</td></tr><tr><td><kbd>×</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td>Music on / off</td></tr><tr><td><kbd>Esc</kbd></td><td>Pause</td></tr></table>
+  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open anything that glows</td></tr><tr><td><kbd>×</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td>Music on / off</td></tr><tr><td><kbd>B</kbd></td><td>Show the room banner again</td></tr><tr><td><kbd>Esc</kbd></td><td>Pause</td></tr></table>
   <button class="enter" type="button" id="got-it">Got it</button>
 </div></div>
 
@@ -324,6 +331,7 @@ body.touch #stage canvas{touch-action:none}
   <div id="crosshair"></div>
   <div id="prompt"></div>
   <div id="banner"><button id="bclose" class="xbtn" aria-label="Close" title="Close"></button><small>Room</small><h1>Room</h1><div class="rule"></div><em></em><p class="swbat" hidden></p></div>
+  <button id="btab" title="Show the room banner"><span></span><i></i><kbd>B</kbd></button>
   <div id="hint"><kbd>WASD</kbd>move · <kbd>Click</kbd>open · <kbd>×</kbd>close · <kbd>G</kbd>game mode <span id="gm">● ON</span> · <kbd>M</kbd>music · <kbd>Esc</kbd>pause</div>
   <div id="joy"><i></i></div>
   <div id="tbtns"><button type="button" id="t-game" aria-label="Game mode">G</button><button type="button" id="t-snd" aria-label="Music">♪</button></div>
@@ -341,6 +349,6 @@ body.touch #stage canvas{touch-action:none}
 
 <div id="modal"><div class="pwrap"><div id="panel" class="panel"></div><button id="pclose" class="xbtn" aria-label="Close" title="Close"></button></div></div>
 
-<script type="module" src="js/main.js?v=1.12"></script>
+<script type="module" src="js/main.js?v=1.13"></script>
 </body>
 </html>
