@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js?v=1.13';
-import { IMAGES } from './images.js?v=1.13';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS } from './content.js?v=1.14';
+import { IMAGES } from './images.js?v=1.14';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -1193,6 +1193,7 @@ function buildTokens() {
 }
 
 // ═════════════════════════ AVATARS ═════════════════════════
+const AVATAR_SCALE = EYE / 1.1; // bean eye height as modelled → the camera's eye height
 const HATS = ['fedora', 'boater', 'cloche', 'flatcap'];
 const COLORS = ['#e8b04a', '#d9604a', '#4fa3a5', '#7a6fd0', '#e27fa0', '#6fb35a', '#e9e2d0', '#3b6fb6'];
 function makeLabel(text) {
@@ -1215,8 +1216,8 @@ function makeBean(color, hat, name) {
   if (hat === 'cloche') { const cm = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).offsetHSL(0.5, -0.1, -0.15), roughness: 0.8 }); h.add(new THREE.Mesh(new THREE.SphereGeometry(0.33, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, -0.1, 0), cm), new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.04, 6, 28).rotateX(Math.PI / 2).translate(0, -0.1, 0), cm), new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8).translate(0.25, 0, -0.15), band)); }
   if (hat === 'flatcap') { const cm = new THREE.MeshStandardMaterial({ color: 0x5a5046, roughness: 0.95 }); const top = new THREE.Mesh(new THREE.SphereGeometry(0.31, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), cm); top.scale.y = 0.45; top.position.y = -0.04; h.add(top); h.add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.025, 20, 1, false, Math.PI / 2, Math.PI).translate(0, -0.04, -0.2), cm)); }
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.5, 20), new THREE.MeshBasicMaterial({ map: M.washTex, color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.015; grp.add(shadow);
-  if (name) { const label = makeLabel(name); label.position.y = 2.0; grp.add(label); }
-  grp.userData = { body, bob };
+  let label = null; if (name) { label = makeLabel(name); label.position.y = 2.0; grp.add(label); }
+  grp.userData = { body, bob, label, shadow };
   return grp;
 }
 
@@ -1270,6 +1271,8 @@ function upsertOther(id, p) {
   let o = others.get(id);
   if (!o || o.data.color !== p.color || o.data.hat !== p.hat || o.data.name !== p.name) {
     if (o) scene.remove(o.grp); const grp = makeBean(p.color || COLORS[0], p.hat || 'fedora', p.name || 'Visitor'); patchTree(grp); scene.add(grp);
+    // life-size: the bean's eyes (1.1 m as modelled) are scaled up to your eye height, so looking straight ahead meets theirs
+    const u = grp.userData; u.bob.scale.setScalar(AVATAR_SCALE); u.shadow.scale.setScalar(AVATAR_SCALE); if (u.label) u.label.position.y = 1.62 * AVATAR_SCALE + 0.35;
     o = { grp, data: p, tx: p.x, tz: p.z, ry: p.ry || 0, phase: Math.random() * 6 }; grp.position.set(p.x, 0, p.z); others.set(id, o);
   }
   o.data = p; o.tx = p.x; o.tz = p.z; o.ry = p.ry || 0;
@@ -1627,7 +1630,12 @@ function setupCulling() {
 const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 function updateCulling() {
   if (!cull.on) return;
-  const groups = Object.values(cull.groups), p = camera.position, cell = roomGrid[Math.floor(p.z / T)]?.[Math.floor(p.x / T)];
+  const seen = visibleRooms(); // null = can't tell (looking steeply up / down, or outside the map): draw everything
+  for (const [k, g] of Object.entries(cull.groups)) g.visible = !seen || seen.has(k);
+  updateLights(seen);
+}
+function visibleRooms() {
+  const p = camera.position, cell = roomGrid[Math.floor(p.z / T)]?.[Math.floor(p.x / T)];
   // the view wedge, as angles around "straight ahead" (yaw): the four corner rays of the frustum, flattened onto the floor
   const dir = camera.getWorldDirection(cullD), fwd = Math.atan2(dir.z, dir.x); let lo = Infinity, hi = -Infinity, all = !cell;
   const th = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), tw = th * camera.aspect;
@@ -1636,7 +1644,7 @@ function updateCulling() {
     if (cullV.x * Math.cos(fwd) + cullV.z * Math.sin(fwd) <= 0.01) { all = true; break; } // looking steeply up / down: draw everything
     const a = wrapA(Math.atan2(cullV.z, cullV.x) - fwd); lo = Math.min(lo, a); hi = Math.max(hi, a);
   }
-  if (all) { for (const g of groups) g.visible = true; return; }
+  if (all) return null;
   lo -= 0.05; hi += 0.05;
   const span = ([x1, z1, x2, z2]) => {
     const a = wrapA(Math.atan2(z1 - p.z, x1 - p.x) - fwd), b = wrapA(Math.atan2(z2 - p.z, x2 - p.x) - fwd);
@@ -1652,8 +1660,42 @@ function updateCulling() {
   };
   if (cell === 'hall') { const d = cull.doorAt[Math.floor(p.z / T) * GW + Math.floor(p.x / T)]; if (d) { walk(d.a, d.b, lo, hi, [d.sa]); walk(d.b, d.a, lo, hi, [d.sb]); } else seen.add(null); }
   else walk(cell, null, lo, hi);
-  if (seen.has(null)) { for (const g of groups) g.visible = true; return; }
-  for (const [k, g] of Object.entries(cull.groups)) g.visible = seen.has(k);
+  return seen.has(null) ? null : seen;
+}
+
+// ═════════════════════════ LIGHT POOL ═════════════════════════
+// Every lit pixel loops over every point light in the scene, so 10 room lights cost 10x per pixel even where most can't
+// reach. Instead the shaders see a small fixed pool (LIGHT_SLOTS) and each frame we copy in just the lights that can
+// touch something you can see: their range must overlap a visible room (or its door corridors), be inside the view
+// and not lie wholly past the fog. The others light nothing on screen, so the picture is the same. (If ever more are
+// in play than slots - only in rare long views - the nearest win; the far ones would be deep in fog anyway.)
+const LIGHT_SLOTS = 5, lightPool = [], lightSrc = [], lightFr = new THREE.Frustum(), lightM = new THREE.Matrix4(), lightS = new THREE.Sphere();
+function setupLightPool() {
+  scene.traverse((o) => { if (o.isPointLight) lightSrc.push(o); });
+  for (const l of lightSrc) { l.updateMatrixWorld(); l.parent.remove(l); } // the real lights keep their settings (and flicker) off-scene
+  for (let i = 0; i < LIGHT_SLOTS; i++) { const l = new THREE.PointLight(0xffffff, 0, 1, 2); scene.add(l); lightPool.push(l); }
+  updateLights(null);
+}
+function updateLights(seen) {
+  if (!lightPool.length) return;
+  const p = camera.position, dir = cullD; camera.getWorldDirection(dir);
+  lightM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); lightFr.setFromProjectionMatrix(lightM);
+  const live = [], E = 2 * T + 0.1; // a visible room's box, grown to cover its door corridors
+  for (const L of lightSrc) {
+    if (L.intensity <= 0) continue;
+    const r = L.distance || 1e4; lightS.set(L.position, r);
+    if (!lightFr.intersectsSphere(lightS)) continue;
+    if ((L.position.x - p.x) * dir.x + (L.position.y - p.y) * dir.y + (L.position.z - p.z) * dir.z - r > scene.fog.far) continue;
+    if (seen && ![...seen].some((k) => { const R = ROOMS[k], x0 = R.x0 * T - E, x1 = (R.x1 + 1) * T + E, z0 = R.y0 * T - E, z1 = (R.y1 + 1) * T + E;
+      const dx = Math.max(x0 - L.position.x, 0, L.position.x - x1), dz = Math.max(z0 - L.position.z, 0, L.position.z - z1); return dx * dx + dz * dz < r * r; })) continue;
+    live.push([L, Math.max(0, L.position.distanceTo(p) - r)]);
+  }
+  live.sort((a, b) => a[1] - b[1]); lightPool.over = Math.max(0, live.length - LIGHT_SLOTS);
+  lightPool.forEach((slot, i) => {
+    const L = live[i]?.[0];
+    if (!L) { slot.intensity = 0; return; }
+    slot.position.copy(L.position); slot.color.copy(L.color); slot.intensity = L.intensity; slot.distance = L.distance; slot.decay = L.decay;
+  });
 }
 
 // ═════════════════════════ LOOP ═════════════════════════
@@ -1732,9 +1774,10 @@ addEventListener('keydown', (e) => { if ($('#controls').classList.contains('show
   patchTree(scene);
   scene.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if ('envMapIntensity' in m && !m.userData.envDim) { m.envMapIntensity *= 0.18; m.userData.envDim = true; } m.dithering = true; }); });
   renderer.getDrawingBufferSize(FRES.value);
+  setupLightPool();
   renderer.compile(scene, camera);
   setupCulling();
   $('#loading').classList.add('gone');
   frame();
-  window.__museum = { teleport, player, scene, camera, renderer, updateCulling, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
+  window.__museum = { teleport, player, scene, camera, renderer, updateCulling, upsertOther, lightPool, lightSrc, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
 })();
