@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.15';
-import { IMAGES } from './images.js?v=1.15';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.16';
+import { IMAGES } from './images.js?v=1.16';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -750,8 +750,9 @@ function drawStationSign(label, sub) {
   const w = 1024, h = 320, c = mkCanvas(w, h), g = c.getContext('2d');
   const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#1a2a42'); bg.addColorStop(1, '#0f1a2b'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
   g.strokeStyle = goldGrad(g, 0, h); g.lineWidth = 10; g.strokeRect(14, 14, w - 28, h - 28); g.lineWidth = 2; g.strokeRect(32, 32, w - 64, h - 64);
-  g.fillStyle = '#d4ad55'; for (const sx of [1, -1]) for (let i = 0; i < 3; i++) { g.fillRect(w / 2 + sx * (250 + i * 26) - 6, h / 2 - 50 + i * 8, 12, 100 - i * 16); }
-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = goldGrad(g, 60, 210); g.font = `700 150px ${SERIF}`; g.fillText(label, w / 2, 138);
+  g.font = `700 150px ${SERIF}`; const tw = Math.min(g.measureText(label).width, w - 260);
+  g.fillStyle = '#d4ad55'; for (const sx of [1, -1]) for (let i = 0; i < 3; i++) { g.fillRect(w / 2 + sx * (tw / 2 + 40 + i * 26) - 6, h / 2 - 50 + i * 8, 12, 100 - i * 16); }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = goldGrad(g, 60, 210); g.fillText(label, w / 2, 138, w - 200);
   g.fillStyle = '#efe2c0'; g.font = `500 40px ${SANS}`; g.fillText(sub.toUpperCase().split('').join(String.fromCharCode(8202)), w / 2, 250);
   return c;
 }
@@ -793,13 +794,13 @@ function finalStations() {
         c.fillStyle = 'rgba(240,236,220,0.92)'; c.textAlign = 'center'; c.font = `700 ${w * 0.085}px ${SERIF}`; c.fillText('Our answers', w / 2, h * 0.17);
         c.fillRect(w * 0.3, h * 0.22, w * 0.4, 3);
         c.font = `600 ${w * 0.075}px ${SANS}`; c.textAlign = 'left';
-        [['A1', 'Individuals vs. the common good'], ['A2', 'Freedom, equality, dignity'], ['D2', 'Many perspectives']].forEach(([k, t], i) => { const y = h * (0.42 + i * 0.2); c.font = `700 ${w * 0.08}px ${SANS}`; c.fillText(k, w * 0.08, y); c.font = `400 ${w * 0.048}px ${SANS}`; c.fillText(t, w * 0.25, y - w * 0.005); });
-        c.font = `700 ${w * 0.16}px ${SERIF}`; c.textAlign = 'right'; c.fillStyle = 'rgba(240,210,140,0.85)'; c.fillText('?', w * 0.94, h * 0.2);
+        [['A1', 'The individual and the common good'], ['A2', 'Freedom, equality and dignity'], ['D2', 'Many perspectives']].forEach(([k, t], i) => { const y = h * (0.42 + i * 0.19); c.font = `700 ${w * 0.07}px ${SANS}`; c.fillText(k, w * 0.12, y); c.font = `400 ${w * 0.038}px ${SANS}`; c.fillText(t, w * 0.26, y - w * 0.004, w * 0.64); });
+        c.font = `700 ${w * 0.12}px ${SERIF}`; c.textAlign = 'right'; c.fillStyle = 'rgba(240,210,140,0.85)'; c.fillText('?', w * 0.9, h * 0.2);
       }, 512, 1.5, 1.1);
       board.position.set(0, 1.55, 0.02); board.rotation.x = -0.1; g.add(board);
       const fr = [box(1.62, 0.07, 0.06, 0, 0.585, 0), box(1.62, 0.07, 0.06, 0, -0.585, 0), box(0.07, 1.24, 0.06, -0.78, 0, 0), box(0.07, 1.24, 0.06, 0.78, 0, 0)].map((b) => b.rotateX(-0.1).translate(0, 1.55, 0));
       g.add(meshOf(fr, M.darkwood));
-      const legs = [box(0.07, 2.4, 0.07).rotateX(-0.1).rotateZ(0.06).translate(-0.62, 1.2, 0.08), box(0.07, 2.4, 0.07).rotateX(-0.1).rotateZ(-0.06).translate(0.62, 1.2, 0.08), box(0.07, 2.3, 0.07).rotateX(0.35).translate(0, 1.1, -0.38), box(1.5, 0.06, 0.12, 0, 0.92, 0.12)];
+      const legs = [box(0.07, 2.4, 0.07).rotateX(-0.1).rotateZ(0.06).translate(-0.62, 1.2, -0.09), box(0.07, 2.4, 0.07).rotateX(-0.1).rotateZ(-0.06).translate(0.62, 1.2, -0.09), box(0.07, 1.85, 0.07).rotateX(0.35).translate(0, 0.88, -0.36), box(1.5, 0.06, 0.12, 0, 0.92, 0.12)];
       g.add(meshOf(legs, M.wood), meshOf([box(0.09, 0.02, 0.02, -0.3, 0.965, 0.14), box(0.07, 0.02, 0.02, -0.15, 0.965, 0.15)], CP.white));
     },
     final(g) { // a newsstand holding the "Final Edition" front page
@@ -816,12 +817,26 @@ function finalStations() {
       page.position.set(0, 0.64, 0.0); rack.add(page);
       g.add(meshOf([box(0.5, 0.12, 0.36, -0.95, 0.06, 0.1), box(0.48, 0.1, 0.34, -0.94, 0.17, 0.12).rotateY(0.1)], CP.paper));
     },
+    download(g) { // a "take one" pamphlet rack: three slanted tiers of take-home booklets
+      g.add(meshOf([box(1.5, 0.5, 0.6, 0, 0.25, -0.1), box(1.5, 1.55, 0.06, 0, 1.25, -0.37), box(0.06, 1.5, 0.5, -0.74, 1.0, -0.15), box(0.06, 1.5, 0.5, 0.74, 1.0, -0.15)], M.darkwood));
+      g.add(meshOf([box(1.56, 0.04, 0.66, 0, 0.5, -0.1), box(1.56, 0.05, 0.1, 0, 2.03, -0.37)], M.gold));
+      const covers = [['PANELS', 'Every exhibit, by SWBAT'], ['MCQs', 'Every test question'], ['TAKE ONE', 'The Roaring Society']];
+      for (let t = 0; t < 3; t++) {
+        const tier = new THREE.Group(); tier.position.set(0, 0.62 + t * 0.46, -0.12 - t * 0.06); tier.rotation.x = -0.35; g.add(tier);
+        tier.add(meshOf([box(1.4, 0.03, 0.34, 0, 0, 0), box(1.4, 0.1, 0.03, 0, 0.05, 0.17)], M.wood));
+        for (let k = 0; k < 3; k++) {
+          const [hd, sub] = covers[(t + k) % 3];
+          const b = paper((c, w, h) => { paperText(c, w, h, [['THE ROARING SOCIETY', `600 ${w * 0.07}px ${SANS}`, w * 0.16], [hd, `700 ${w * 0.17}px ${SERIF}`, w * 0.16], [sub, `400 ${w * 0.07}px ${SANS}`, w * 0.1]], { top: h * 0.2, bg: ['#e9dcbc', '#dfe6d8', '#efe0c8'][k] }); c.fillStyle = '#8a6a2a'; c.fillRect(0, h * 0.86, w, h * 0.05); }, 256, 0.34, 0.44);
+          b.rotation.x = -Math.PI / 2 + 0.25; b.position.set(-0.45 + k * 0.45, 0.2, 0.0); tier.add(b);
+        }
+      }
+    },
   };
   EXHIBITS.filter((e) => e.station).forEach((ex, i) => {
-    const z = zc + (i - 1.5) * gap, g = new THREE.Group(); g.position.set(wallX - 0.6, 0, z); g.rotation.y = -Math.PI / 2; scene.add(g);
+    const z = zc + (i - 2) * gap, g = new THREE.Group(); g.position.set(wallX - 0.6, 0, z); g.rotation.y = -Math.PI / 2; scene.add(g);
     builders[ex.station](g);
     // the lit name board on the wall above: BIB, TEST, EQs, FINAL
-    const sc = canvasTex(drawStationSign({ bib: 'Bib', test: 'Test', eqs: 'EQs', final: 'Final' }[ex.station], { bib: 'Works Cited', test: 'Final test · 5 questions', eqs: 'Essential questions', final: 'Summary' }[ex.station]));
+    const sc = canvasTex(drawStationSign({ bib: 'Bib', test: 'Test', eqs: 'EQs', final: 'Final', download: 'Download' }[ex.station], { bib: 'Works Cited', test: 'Final test · 5 questions', eqs: 'Essential questions', final: 'Summary', download: 'Panels + MCQs · PDF' }[ex.station]));
     const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.94), new THREE.MeshStandardMaterial({ map: sc, emissiveMap: sc, emissive: 0xffffff, emissiveIntensity: 0.75, roughness: 0.45 }));
     sign.position.set(0, 3.5, -0.53); sign.userData.noHull = true; g.add(sign);
     const halo = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.2), new THREE.MeshBasicMaterial({ map: M.softRect, color: 0xffcf7a, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -993,12 +1008,14 @@ function wheel(r, x, y, z, parts, rims, spokes = 10) {
   for (let i = 0; i < spokes; i++) { const a = i / spokes * Math.PI * 2; parts.push(box(0.03, r * 0.8, 0.04).translate(0, r * 0.45, 0).rotateZ(a).translate(x, y, z)); }
 }
 
+const cpModels = new Map();
 function buildCenterpiece(ex) {
   cpMats();
   const r = ROOMS[ex.room], [cx, cz] = roomCenter(r), grp = new THREE.Group(); grp.position.set(cx, 0, cz); scene.add(grp);
   const model = new THREE.Group(); grp.add(model);
   let footprint = 2.2, lectern = [-3.1, 0];
   ({ train: buildTrain, ark: buildArk, scales: buildScales, press: buildPress, still: buildStill, mimeo: buildMimeo })[ex.centerpiece](model, (f, l) => { footprint = f; if (l) lectern = l; });
+  cpModels.set(ex, model); // the popup's 3D viewer shows a copy of it
   const glow = makeGlow(0.4);
   addHulls(model, glow);
   model.traverse((o) => { if (o.isMesh && !o.userData.noHull) { o.userData.exhibit = ex; o.userData.glow = glow; interactables.push(o); } });
@@ -1411,6 +1428,7 @@ function roomBanner(rk) {
   const r = ROOMS[rk]; if (!r) return;
   $('#room-chip').innerHTML = `<span>${esc(r.num)}</span>${esc(r.name)}`;
   const b = $('#banner'); b.querySelector('small').textContent = r.num; b.querySelector('h1').textContent = r.name; b.querySelector('em').textContent = r.blurb || '';
+  b.querySelector('.bhint').textContent = TOUCH ? 'Tap anywhere to dismiss' : 'Press B or click anywhere to dismiss';
   const sw = b.querySelector('.swbat'); sw.hidden = !r.swbat; if (r.swbat) sw.innerHTML = `<b>SWBAT ${r.swbat}</b>${esc(SWBATS[r.swbat - 1])}`;
   $('#btab span').textContent = (/^Room/.test(r.num) ? r.num : r.short) + (r.swbat ? ` · SWBAT ${r.swbat}` : '');
   bannerRoom = rk; showBanner();
@@ -1438,12 +1456,13 @@ function openPanel(html, size = '') {
   $('#modal').classList.add('show');
 }
 function closePanel(relock) {
-  if (!modalOpen) return; modalOpen = false; $('#modal').classList.remove('show');
+  if (!modalOpen) return; modalOpen = false; V.on = false; $('#modal').classList.remove('show');
   setTimeout(() => { if (!modalOpen) $('#panel').querySelectorAll('iframe,video').forEach((x) => x.remove()); }, 300);
   openEx = null;
   if (relock) lock(() => lookHint(true)); else lookHint(true);
 }
 function mediaHTML(ex) {
+  if (ex.centerpiece && cpModels.has(ex)) return `<div class="media"><div class="viewer3d"><span class="vhint">${TOUCH ? 'Drag to turn it' : 'Drag to turn it · scroll to zoom'}</span></div><div class="cap">${esc(ex.title)} · a 3D model, drag it to see every side</div></div>`;
   const cap = ex.caption ? `<div class="cap">${esc(ex.caption)} <span>Public domain</span></div>` : '';
   if (ex.video && ex._hasVideo !== false) return `<div class="media"><video src="${esc(ex.video)}" ${IMAGES[ex.img] ? `poster="${IMAGES[ex.img]}"` : ''} controls autoplay playsinline></video>${cap}</div>`;
   if (ex.img && IMAGES[ex.img]) return `<div class="media"><img src="${IMAGES[ex.img]}" alt="${esc(ex.caption || ex.title)}">${cap}</div>`;
@@ -1464,12 +1483,14 @@ function openExhibit(ex) {
   if (ex.tokenBoard) extra = `<div class="tokens">${TOKENS.map((t, i) => { const c = tokenClaims[t.id]; return `<div class="trow ${c ? 'got' : ''}"><b>${i + 1}</b><div><h4>${esc(t.name)}</h4><p>${c ? 'Collected first by <b>' + esc(c.name) + '</b>' : 'Not yet collected'}</p></div></div>`; }).join('')}</div>`;
   if (ex.team) extra = `<ul class="team">${(CFG.team || []).map((m) => `<li>${m.role ? `<span>${esc(m.role)}</span>` : ''}${esc(m.name)}</li>`).join('')}</ul>`;
   if (ex.bibliography) extra = `<ul class="bib mla">${BIBLIOGRAPHY.map((b) => `<li>${esc(b).replace(/\*([^*]+)\*/g, '<i>$1</i>')}</li>`).join('')}</ul><h3 class="bib-h">Media</h3><ul class="bib mla">${MEDIA_CREDITS.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>${creditsHTML()}`;
+  if (ex.centerpiece && cpModels.has(ex) && ex.img && IMAGES[ex.img]) extra += `<figure class="photo"><img src="${IMAGES[ex.img]}" alt="${esc(ex.caption || ex.title)}"><figcaption>${esc(ex.caption || '')} <span>Public domain</span></figcaption></figure>`;
   if (ex.quote) extra += `<blockquote>“${esc(ex.quote.text)}”<cite>- ${esc(ex.quote.who)}</cite></blockquote>`;
   if (ex.chart) extra += chartHTML(ex.chart);
   if (ex.list) extra += `<div class="listbox"><h4>${esc(ex.list.title)}</h4><ul>${ex.list.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
   if (ex.fx) extra += `<div class="effacts"><h4>WWI Effact${ex.fx.length > 1 ? 's' : ''}</h4>${ex.fx.map((n) => `<p><b>#${n}</b>${esc(EFFACTS[n - 1])}</p>`).join('')}</div>`;
   if (ex.answers) extra += ex.answers.map((a) => `<div class="eqa"><div class="eqa-h"><span class="eq">EQ ${a.eq}</span><p>${esc(EQ[a.eq])}</p></div><p class="ans">${esc(a.answer)}</p><ul>${a.evidence.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
   if (ex.recap) extra += `<div class="recap">${ex.recap.map(([rk, t]) => `<div><b>${esc(ROOMS[rk].num)} · SWBAT ${ROOMS[rk].swbat}</b><h4>${esc(ROOMS[rk].name)}</h4><p>${esc(t)}</p></div>`).join('')}</div>${visitHTML()}`;
+  if (ex.station === 'download') extra += `<div class="dl"><div><h4>Download all panels</h4><p>Every exhibit's reading with its picture, film still or 3D artifact, plus quotes, data and Effacts, organized by SWBAT. Black and white, ready to print.</p><button type="button" class="btn" id="dl-panels">Download PDF</button></div><div><h4>Download all MCQs</h4><p>All ${Object.values(TESTS).reduce((n, q) => n + q.length, 0) + TOKENS.length} questions: every room test, the final test and the token questions.</p><label class="chk"><input type="checkbox" id="dl-key" checked> Include the answer key</label><button type="button" class="btn" id="dl-mcq">Download PDF</button></div></div>`;
   if (ex.effects) extra += `<div class="effects"><div><h4>Intended</h4><ul>${ex.effects.intended.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="un"><h4>Unintended</h4><ul>${ex.effects.unintended.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
   const roomEx = EXHIBITS.filter((e) => e.room === ex.room && !(e.sign && !e.body)), idx = roomEx.indexOf(ex);
   openPanel(`${mediaWithCTA(ex)}
@@ -1477,7 +1498,9 @@ function openExhibit(ex) {
     <h2>${esc(ex.title)}</h2>${ex.date ? `<div class="date">${esc(ex.date)}</div>` : ''}
     <div class="m-text">${ex.body ? `<ul class="pts">${ex.body.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}${extra}${testCTA(ex)}${ex.source ? `<div class="src"><b>Source</b> ${esc(ex.source)}</div>` : ''}</div>
     <div class="m-bar"><span class="hint">${closeHint()}</span></div>`, ex.bibliography || ex.answers || ex.recap ? 'wide' : '');
-  openEx = ex;
+  openEx = ex; if ($('#panel .viewer3d')) openViewer(ex);
+  $('#dl-panels')?.addEventListener('click', () => savePDF('Roaring-Society-Panels.pdf', panelsDoc()));
+  $('#dl-mcq')?.addEventListener('click', () => savePDF($('#dl-key').checked ? 'Roaring-Society-MCQs-with-Key.pdf' : 'Roaring-Society-MCQs.pdf', mcqDoc($('#dl-key').checked)));
   const wireTest = () => $('#panel').querySelectorAll('.testgo').forEach((b) => b.onclick = () => openQuiz(testKey(ex), ex)); wireTest();
   const vid = $('#panel video'); if (vid) { vid.volume = 0.9; vid.muted = !SND.on; vid.onerror = () => { ex._hasVideo = false; vid.closest('.media').outerHTML = mediaWithCTA(ex); wireTest(); }; }
 }
@@ -1528,6 +1551,201 @@ function visitHTML() {
   const real = EXHIBITS.filter((e) => !e.station && !['lobby', 'speak'].includes(e.room));
   const rows = Object.keys(TESTS).map((k) => `<li><span>${esc(k === 'final' ? 'Final test' : ROOMS[k].num === 'Secret' ? ROOMS[k].short + ' (secret room)' : ROOMS[k].num + ' · ' + ROOMS[k].short)}</span><b>${testBest[k] != null ? `${testBest[k]}/${TESTS[k].length}` : '-'}</b></li>`).join('');
   return `<div class="visit"><h4>Your visit</h4><ul><li><span>Exhibits opened</span><b>${real.filter((e) => seenExhibits.has(e.id)).length}/${real.length}</b></li><li><span>Game mode tokens</span><b>${myFound.size}/${TOKENS.length}</b></li>${rows}</ul></div>`;
+}
+// ── 3D viewer in a centerpiece's popup: a copy of the room's object on its own little stage. Drag to turn it,
+// scroll (or pinch-free: drag only on touch) to zoom; it turns slowly by itself when left alone. One small
+// renderer (pixel ratio 1) is made once and reused; while it is up, the museum behind the popup isn't re-rendered.
+const V = { r: null, s: null, c: null, obj: null, yaw: 0.7, pitch: 0.32, zoom: 1, dist: 5, cy: 1, drag: null, idle: 0, on: false, w: 0, h: 0 };
+function viewerSetup() {
+  if (V.r) return;
+  V.r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); V.r.setPixelRatio(1);
+  V.r.toneMapping = renderer.toneMapping; V.r.toneMappingExposure = 0.85; V.r.outputColorSpace = renderer.outputColorSpace;
+  V.s = new THREE.Scene(); V.s.environment = scene.environment;
+  V.s.add(new THREE.HemisphereLight(0xfff0d8, 0x2a2018, 2.4));
+  const key = new THREE.DirectionalLight(0xffe2b8, 3.2); key.position.set(4, 6, 5); V.s.add(key);
+  const rim = new THREE.DirectionalLight(0x9fb4ff, 1.2); rim.position.set(-5, 3, -4); V.s.add(rim);
+  V.floor = new THREE.Mesh(new THREE.CircleGeometry(1, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: M.radial || radialTex(), color: 0x000000, transparent: true, opacity: 0.55, depthWrite: false })); V.s.add(V.floor);
+  V.c = new THREE.PerspectiveCamera(35, 4 / 3, 0.05, 200);
+  const cv = V.r.domElement;
+  cv.addEventListener('pointerdown', (e) => { V.drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', (e) => { if (!V.drag) return; V.yaw -= (e.clientX - V.drag.x) * 0.01; V.pitch = Math.max(-0.15, Math.min(1.35, V.pitch + (e.clientY - V.drag.y) * 0.008)); V.drag = { x: e.clientX, y: e.clientY }; });
+  const up = () => { V.drag = null; V.idle = performance.now(); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); V.zoom = Math.max(0.55, Math.min(1.7, V.zoom * (e.deltaY > 0 ? 1.1 : 0.91))); V.idle = performance.now(); }, { passive: false });
+}
+function stageModel(ex) {
+  viewerSetup();
+  if (V.obj) V.s.remove(V.obj);
+  // a light copy: same geometry + materials, none of the click / glow data (Object3D.clone would deep-copy userData)
+  const copy = (src) => { const d = src.isMesh ? new THREE.Mesh(src.geometry, src.material) : new THREE.Group(); d.position.copy(src.position); d.quaternion.copy(src.quaternion); d.scale.copy(src.scale); d.visible = src.visible; for (const k of src.children) d.add(copy(k)); return d; };
+  const o = V.obj = copy(cpModels.get(ex)); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1);
+  o.traverse((m) => { if (m.isMesh && m.material?.side === THREE.BackSide && m.material.blending === THREE.AdditiveBlending) m.visible = false; }); // no glow outline in here
+  V.s.add(o); o.updateMatrixWorld(true);
+  const box = new THREE.Box3(); o.traverse((m) => { if (m.isMesh && m.visible) box.expandByObject(m); });
+  const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+  o.position.set(-c.x, -box.min.y, -c.z);
+  const rad = Math.max(size.x, size.z) * 0.5;
+  V.floor.scale.setScalar(rad * 1.5); V.floor.position.y = 0.005;
+  V.cy = size.y * 0.42; V.dist = Math.max(size.length() * 0.5, 0.8) / Math.sin(THREE.MathUtils.degToRad(V.c.fov / 2)) * 0.78;
+  V.yaw = 0.7; V.pitch = 0.32; V.zoom = 1; V.idle = 0; V.w = V.h = 0;
+}
+function openViewer(ex) {
+  stageModel(ex);
+  $('#panel .viewer3d').prepend(V.r.domElement);
+  if (!V.on) { V.on = true; requestAnimationFrame(viewerLoop); }
+}
+function viewerLoop() {
+  const cv = V.r.domElement;
+  if (!V.on || !cv.isConnected) { V.on = false; return; }
+  requestAnimationFrame(viewerLoop);
+  const box = cv.parentElement, w = box.clientWidth, h = box.clientHeight;
+  if (w && h && (w !== V.w || h !== V.h)) { V.w = w; V.h = h; V.r.setSize(w, h, false); V.c.aspect = w / h; V.c.updateProjectionMatrix(); }
+  if (!V.drag && performance.now() - V.idle > 2500) V.yaw += 0.004;
+  placeViewerCam(); V.r.render(V.s, V.c);
+}
+function placeViewerCam() {
+  const R = V.dist * V.zoom * Math.max(1, 1.25 / V.c.aspect);
+  V.c.position.set(Math.sin(V.yaw) * Math.cos(V.pitch) * R, V.cy + Math.sin(V.pitch) * R, Math.cos(V.yaw) * Math.cos(V.pitch) * R); V.c.lookAt(0, V.cy, 0);
+}
+// a still of a centerpiece for the panels PDF (rendered on the viewer's stage, then copied off)
+function snapModel(ex) {
+  stageModel(ex); V.on = false; V.r.setSize(800, 600, false); V.c.aspect = 4 / 3; V.c.updateProjectionMatrix(); placeViewerCam(); V.r.render(V.s, V.c);
+  const c = mkCanvas(800, 600), g = c.getContext('2d'); g.fillStyle = '#2a241c'; g.fillRect(0, 0, 800, 600); g.drawImage(V.r.domElement, 0, 0); V.w = V.h = 0; return c;
+}
+// ── Download station: two PDFs written right here in the browser (no library, nothing sent anywhere).
+// A tiny PDF writer: Letter pages in black and white, the built-in Times fonts (WinAnsi), word-wrapped with canvas text
+// metrics (Times New Roman has Times' widths), headings, bullets, quotes, pictures (JPEG, greyscale), the credit line
+// in the footer and page numbers. A doc is a list of [style, text, keep] and ['img', {src | chart | model, cap}].
+const PDF_ST = { title: [26, 2, 32], h1: [18, 2, 23], h2: [14.5, 2, 19], h3: [12.5, 2, 16], p: [11, 1, 14.5], li: [11, 1, 14.5], q: [11, 3, 14.5], meta: [9.5, 3, 12.5], opt: [11, 1, 14.5], qq: [11.5, 2, 15], key: [11, 1, 14.5], credit: [11, 1, 15] };
+const WIN = { 8216: 145, 8217: 146, 8220: 147, 8221: 148, 8226: 149, 8211: 150, 8212: 151, 8230: 133, 8364: 128, 8482: 153 };
+const pdfBytes = (t) => [...t].map((ch) => { const c = ch.codePointAt(0); return c < 128 || (c >= 160 && c < 256) ? c : WIN[c] || (c === 8202 || c === 8201 ? 32 : 63); });
+const creditLine = () => $('#credit').textContent.trim(); // "11-2 Team C - …", the same line as the bottom of every screen
+// every picture goes in as a greyscale JPEG, at most 760 px on its long side
+async function pdfImage(it) {
+  let src;
+  if (it.model) src = snapModel(it.model);
+  else if (it.chart) src = drawChart(it.chart);
+  else src = await imgLoad(it.src);
+  const s = Math.min(1, 760 / Math.max(src.width, src.height)), w = Math.round(src.width * s), h = Math.round(src.height * s), c = mkCanvas(w, h), g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.filter = 'grayscale(1)'; g.drawImage(src, 0, 0, w, h);
+  const b64 = c.toDataURL('image/jpeg', 0.78).split(',')[1], bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return { w, h, bytes };
+}
+async function savePDF(name, doc) {
+  toast('Preparing <b>' + esc(name) + '</b>…', 2000);
+  const imgs = await Promise.all(doc.map(([st, it]) => st === 'img' ? pdfImage(it).catch(() => null) : null));
+  const PW = 612, PH = 792, ML = 64, MR = 64, MT = 66, MB = 64, cv = mkCanvas(8, 8).getContext('2d');
+  const width = (t, size, f) => { cv.font = `${f === 2 ? 'bold ' : f === 3 ? 'italic ' : ''}100px "Times New Roman", Times, serif`; return cv.measureText(t).width * size / 100; };
+  const pages = []; let ops = [], used = new Set(), y = PH - MT;
+  const newPage = () => { if (ops.length) pages.push({ ops, used }); ops = []; used = new Set(); y = PH - MT; };
+  const hex = (t) => '<' + pdfBytes(t).map((b) => b.toString(16).padStart(2, '0')).join('') + '>';
+  const text = (x, yy, t, size, f) => ops.push(`BT /F${f} ${size} Tf 0 g 1 0 0 1 ${x.toFixed(1)} ${yy.toFixed(1)} Tm ${hex(t)} Tj ET`);
+  const wrap = (t, size, f, maxW) => { const lines = []; let line = ''; for (const w of t.split(' ')) { const tt = line ? line + ' ' + w : w; if (width(tt, size, f) > maxW && line) { lines.push(line); line = w; } else line = tt; } if (line) lines.push(line); return lines; };
+  doc.forEach(([st, raw, keep = 0], di) => {
+    if (st === 'page') { newPage(); return; }
+    if (st === 'img') {
+      const im = imgs[di]; if (!im) return;
+      let w = Math.min(280, PW - ML - MR), h = w * im.h / im.w; if (h > 190) { h = 190; w = h * im.w / im.h; }
+      const capL = raw.cap ? wrap(raw.cap, 9.5, 3, PW - ML - MR - 40) : [], need = 8 + h + capL.length * 12 + 6;
+      if (y - need < MB) newPage(); else y -= 8;
+      const x = (PW - w) / 2; y -= h;
+      ops.push(`q ${w.toFixed(1)} 0 0 ${h.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)} cm /Im${di} Do Q`, `0.5 G 0.5 w ${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re S`); used.add(di);
+      capL.forEach((l) => { y -= 12; text((PW - width(l, 9.5, 3)) / 2, y, l, 9.5, 3); });
+      y -= 6; return;
+    }
+    const [size, f, lh] = PDF_ST[st], t = String(raw).replace(/\*([^*]+)\*/g, '$1');
+    const ind = st === 'li' || st === 'opt' ? 16 : st === 'q' ? 18 : 0, maxW = PW - ML - MR - ind - (st === 'q' ? 18 : 0);
+    const lines = wrap(t, size, f, maxW), center = st === 'title' || st === 'credit';
+    const before = { title: 0, h1: 18, h2: 13, h3: 10, p: 3, li: 2, q: 5, meta: 1, opt: 1, qq: 10, key: 6, credit: 4 }[st];
+    const need = before + lines.length * lh + keep + (st === 'h3' ? 50 : st === 'h1' || st === 'h2' ? 90 : 0); // a heading stays with what follows, a question with its options
+    if (y - need < MB) newPage(); else if (y < PH - MT) y -= before;
+    lines.forEach((l, i) => {
+      y -= lh * (i ? 1 : 0.85);
+      if (i === 0 && st === 'li') text(ML + 4, y, '•', size, 1);
+      if (st === 'q' && i === 0) ops.push(`0.55 g ${ML + 2} ${(y - (lines.length - 1) * lh - 4).toFixed(1)} 2 ${(lines.length * lh + 2).toFixed(1)} re f`);
+      text(center ? (PW - width(l, size, f)) / 2 : ML + ind, y, l, size, f);
+      if (st === 'h1' && i === lines.length - 1) { ops.push(`0 G 0.6 w ${ML} ${(y - 6).toFixed(1)} m ${PW - MR} ${(y - 6).toFixed(1)} l S`); y -= 6; }
+    });
+    y -= st === 'q' ? 4 : 0;
+  });
+  newPage();
+  // assemble (binary, for the JPEGs): catalog, page tree, 3 fonts, the pictures, then each page + its content stream
+  const objs = [], total = pages.length, add = (o) => { objs.push(o); return objs.length; };
+  add('<< /Type /Catalog /Pages 2 0 R >>'); add('');
+  for (const bf of ['Times-Roman', 'Times-Bold', 'Times-Italic']) add(`<< /Type /Font /Subtype /Type1 /BaseFont /${bf} /Encoding /WinAnsiEncoding >>`);
+  const imObj = {};
+  imgs.forEach((im, i) => { if (im) imObj[i] = add([`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`, im.bytes, '\nendstream']); });
+  const kids = [], foot = creditLine();
+  pages.forEach((p, i) => {
+    const num = `Page ${i + 1} of ${total}`;
+    const tail = `BT /F3 8.5 Tf 0 g 1 0 0 1 ${ML} 36 Tm ${hex(foot)} Tj ET BT /F3 8.5 Tf 1 0 0 1 ${(PW - MR - width(num, 8.5, 3)).toFixed(1)} 36 Tm ${hex(num)} Tj ET 0.6 G 0.4 w ${ML} 48 m ${PW - MR} 48 l S`;
+    const body = p.ops.concat(tail).join('\n'), c = add(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`);
+    const xo = [...p.used].map((k) => `/Im${k} ${imObj[k]} 0 R`).join(' ');
+    kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>${xo ? ` /XObject << ${xo} >>` : ''} >> /Contents ${c} 0 R >>`));
+  });
+  objs[1] = `<< /Type /Pages /Kids [${kids.map((k) => k + ' 0 R').join(' ')}] /Count ${kids.length} >>`;
+  const parts = [], offs = []; let len = 0;
+  const put = (x) => { if (typeof x === 'string') x = new Uint8Array(pdfBytesRaw(x)); parts.push(x); len += x.length; };
+  put('%PDF-1.4\n');
+  objs.forEach((o, i) => { offs.push(len); put(`${i + 1} 0 obj\n`); for (const piece of Array.isArray(o) ? o : [o]) put(piece); put('\nendobj\n'); });
+  const xref = len;
+  put(`xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offs.map((o) => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(parts, { type: 'application/pdf' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast(`Downloading <b>${esc(name)}</b>`, 2400);
+}
+const pdfBytesRaw = (s) => { const b = new Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 255; return b; };
+// rooms in SWBAT order (Room 3 covers SWBAT 2, the Hideout sits with Room 2, the Speakeasy with Room 5)
+const swbatRooms = () => SWBATS.map((s, i) => [i + 1, s, ['w1', 'w2', 'nook', 'w3', 'w4', 'w5', 'speak'].filter((k) => ROOMS[k].swbat === i + 1)]);
+const roomLabel = (k) => ROOMS[k].num === 'Secret' ? `${ROOMS[k].name} (secret room)` : `${ROOMS[k].num} · ${ROOMS[k].name}`;
+// the panels file is history only: no sources, and none of the few bullets that are museum directions or game hints
+const PLAY_TIP = /Game mode|Rumor has it|Look along|look for a doorway|Look at the ship|You found the speakeasy/i;
+const pdfCap = (s) => String(s || '').replace(/\s*\((Library of Congress|Smithsonian Institution|silent|silent newsreel)\)\.?$/i, '.').replace(/\.\.$/, '.');
+function exhibitDoc(ex, d) {
+  const pic = (ex.centerpiece && cpModels.has(ex)) || (ex.img && IMAGES[ex.img]);
+  d.push(['h3', ex.title, pic ? 230 : 0]); // the title stays on the same page as its picture
+  const meta = [ex.kind, ex.date, ex.eq?.length ? 'EQ ' + ex.eq.join(', ') : ''].filter(Boolean).join(' · '); if (meta) d.push(['meta', meta, pic ? 215 : 0]);
+  if (ex.centerpiece && cpModels.has(ex)) d.push(['img', { model: ex, cap: `${ex.title} (the museum's 3D model)` }]);
+  else if (ex.img && IMAGES[ex.img]) d.push(['img', { src: IMAGES[ex.img], cap: (ex.video ? 'Film still: ' : '') + pdfCap(ex.caption) }]);
+  for (const b of ex.body || []) if (!PLAY_TIP.test(b)) d.push(['li', b]);
+  if (ex.centerpiece && ex.img && IMAGES[ex.img]) d.push(['img', { src: IMAGES[ex.img], cap: pdfCap(ex.caption) }]);
+  if (ex.quote) d.push(['q', `“${ex.quote.text}” - ${ex.quote.who}`]);
+  if (ex.chart) d.push(['img', { chart: ex.chart, cap: `${ex.chart.title}, ${ex.chart.date} (${ex.chart.unit})` }]);
+  if (ex.list) { d.push(['p', ex.list.title + ':']); for (const x of ex.list.items) d.push(['li', x]); }
+  if (ex.effects) { d.push(['p', 'Intended effects:']); ex.effects.intended.forEach((x) => d.push(['li', x])); d.push(['p', 'Unintended effects:']); ex.effects.unintended.forEach((x) => d.push(['li', x])); }
+  if (ex.fx) for (const n of ex.fx) d.push(['meta', `WWI Effact #${n}: ${EFFACTS[n - 1]}`]);
+}
+const pdfCover = (sub) => [['title', 'The Roaring Society'], ['credit', sub], ['credit', creditLine()]];
+function panelsDoc() {
+  const d = pdfCover('Every museum panel, organized by SWBAT');
+  d.push(['h1', 'Introduction']); exhibitDoc(EXHIBITS.find((e) => e.id === 'timeline'), d);
+  d.push(['h2', 'Essential Questions']); for (const [k, q] of Object.entries(EQ)) d.push(['li', `${k} - ${q}`]);
+  for (const [n, s, rooms] of swbatRooms()) {
+    d.push(['page'], ['h1', `SWBAT ${n}`], ['q', s]);
+    for (const k of rooms) { d.push(['h2', roomLabel(k)]); for (const ex of EXHIBITS.filter((e) => e.room === k)) exhibitDoc(ex, d); }
+  }
+  const eqa = EXHIBITS.find((e) => e.answers), sum = EXHIBITS.find((e) => e.recap);
+  d.push(['page'], ['h1', 'Answering the Essential Questions']);
+  for (const a of eqa.answers) { d.push(['h3', `EQ ${a.eq} - ${EQ[a.eq]}`], ['q', a.answer]); a.evidence.forEach((x) => d.push(['li', x])); }
+  d.push(['h1', 'Summary']); sum.body.forEach((x) => d.push(['li', x]));
+  for (const [k, t] of sum.recap) d.push(['p', `${roomLabel(k)} (SWBAT ${ROOMS[k].swbat}): ${t}`]);
+  return d;
+}
+function mcqDoc(withKey) {
+  const d = pdfCover('Multiple-choice questions, organized by SWBAT');
+  d.push(['meta', 'Every room test, the Game mode token questions and the final test. Choose the best answer.']);
+  const key = []; let n = 0;
+  const q = (x) => { n++; d.push(['qq', `${n}. ${x.q}`, x.options.length * 14.5 + 4]); x.options.forEach((o, i) => d.push(['opt', `${'ABCD'[i]}.  ${o}`])); key.push([n, x]); };
+  for (const [sn, , rooms] of swbatRooms()) {
+    d.push(['h1', `SWBAT ${sn}`]);
+    for (const k of rooms) {
+      if (TESTS[k]) { d.push(['h2', `${roomLabel(k)} - room test`]); TESTS[k].forEach(q); }
+      const t = TOKENS.find((t) => t.room === k); if (t) { d.push(['h2', `${roomLabel(k)} - Game mode token`]); q(t); }
+    }
+  }
+  d.push(['h1', 'The Final Test']); TESTS.final.forEach(q);
+  if (withKey) { d.push(['page'], ['h1', 'Answer Key']); for (const [i, x] of key) d.push(['key', `${i}. ${'ABCD'[x.answer]} - ${x.options[x.answer]}.${x.why ? ' ' + x.why : ''}`]); }
+  return d;
 }
 // Pointer lock can fail (Chrome refuses a re-lock right after Esc, or without a gesture): fall back to the "click to look around" hint - a click never brings up the pause card; only Esc does
 let lockFail = null;
@@ -1833,11 +2051,11 @@ function frame() {
   FTIME.value = time; filmJitter(dt);
   camera.position.set(player.x, EYE + Math.sin(player.bob * 2) * 0.04, player.z); camera.rotation.set(player.pitch, player.yaw, 0);
   const rk = roomGrid[Math.floor(player.z / T)]?.[Math.floor(player.x / T)];
-  if (joined && rk && rk !== 'hall' && rk !== player.room) { player.room = rk; roomBanner(rk); }
+  if (joined && introDone && rk && rk !== 'hall' && rk !== player.room) { player.room = rk; roomBanner(rk); } // the first banner waits until the intro guide is closed
   animated.forEach((f) => f(time, dt)); animateOthers(dt, time); netTick(performance.now()); updateHover(); updateGlows(dt, time);
   SEPIA.value += ((gameMode ? 1 : 0) - SEPIA.value) * (1 - Math.exp(-dt * 3));
   camera.updateMatrixWorld(); updateCulling();
-  renderer.render(scene, camera);
+  if (!(V.on && modalOpen)) renderer.render(scene, camera); // a 3D-viewer popup covers the museum: it holds its last frame
   mmTimer += dt; if (mmTimer > 0.1 && joined) { mmTimer = 0; drawMiniMap(); syncWallVideos(); updateSound(); }
 }
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); renderer.getDrawingBufferSize(FRES.value); });
@@ -1887,7 +2105,9 @@ function join() {
 // Every time someone enters (first visit or not): a two-step picture guide - 1. the controls, drawn (keys, mouse, glowing
 // frame, the x; thumb stick / drag / tap on touch), 2. what to expect, with real views of every room and what to do there.
 // "Next" (or Enter / Space) moves on; "Enter the museum", Esc or a click off the card closes it and locks the mouse.
+let introDone = false;
 function showIntro() {
+  introDone = false;
   document.querySelectorAll('#controls img[data-src]').forEach((im) => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
   introPage(0); setTimeout(() => $('#controls').classList.add('show'), 450);
 }
@@ -1898,7 +2118,7 @@ function introPage(n) {
 $('#i-next').addEventListener('click', () => introPage(1));
 document.querySelectorAll('#controls .isteps b').forEach((b, i) => b.addEventListener('click', () => introPage(i)));
 if (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches) enableTouch();
-function dismissControls() { if (!$('#controls').classList.contains('show')) return; $('#controls').classList.remove('show'); lock(() => lookHint(true)); }
+function dismissControls() { if (!$('#controls').classList.contains('show')) return; $('#controls').classList.remove('show'); introDone = true; lock(() => lookHint(true)); }
 $('#controls').addEventListener('click', (e) => { if (e.target.id === 'got-it' || !e.target.closest('.card')) dismissControls(); });
 addEventListener('keydown', (e) => {
   if (!$('#controls').classList.contains('show') || !['Enter', 'Escape', 'Space', 'NumpadEnter'].includes(e.code)) return;

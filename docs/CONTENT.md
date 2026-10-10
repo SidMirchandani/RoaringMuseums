@@ -56,7 +56,7 @@ Each room's entry banner names the SWBAT it covers.
 - This museum follows that fight through five rooms, one for each of Team C's SWBATs.
 - Walk straight through: Overview → Great Migration → Red Scare → ACLU → Gitlow v. New York → Prohibition → the Final Room.
 - Click anything that glows to read the evidence and its source. Each room's centerpiece also holds a 5-question room test.
-- The Final Room ends the visit: the Bib, the final Test, the answers to the EQs, and the Final summary.
+- The Final Room ends the visit: the Bib, the final Test, the answers to the EQs, the Final summary, and Download to take it all home.
 - The gramophone in the middle of this room plays (or stops) the music.
 
 > **WWI Effact #21:** The war introduced consumerism and materialism to the U.S., with massive changes to lifestyle and culture.  
@@ -1225,7 +1225,7 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 
 ## The Final Room
 
-*End - Bib · Test · EQs · Final.*
+*End - Bib · Test · EQs · Final · Download.*
 
 ### Works Cited
 
@@ -1290,6 +1290,14 @@ The questions are under [Room Tests and the Final Test](#room-tests-and-the-fina
 - **Room 3 · Birth of the ACLU (SWBAT 2):** The ACLU, founded in January 1920 weeks after the raids, defended the Bill of Rights for everyone - from deportees to the teacher John Scopes.
 - **Room 4 · Gitlow v. New York (SWBAT 4):** Gitlow lost his case, but the Court ruled that free speech limits the states too - the start of incorporation.
 - **Room 5 · Prohibition (SWBAT 5):** Prohibition cut drinking, but it also fed organized crime, bribery and poisoned liquor, and it was repealed in 1933 - intended and unintended effects side by side.
+
+### Take It With You
+
+*Download · Final Room station: Download*
+
+- Take the museum home as PDFs, to study or to print.
+- The panels file has every exhibit's reading, pictures, film stills, 3D artifacts, quotes, data and Effacts, organized by SWBAT, plus our EQ answers and the summary.
+- The MCQ file has every room test, the final test and the Game mode token questions.
 
 ## WWI Effacts
 

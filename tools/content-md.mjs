@@ -18,7 +18,7 @@ for (const k of order) L.push(`- [${ROOMS[k].num === 'Secret' ? 'Secret · ' : R
 L.push('- [WWI Effacts](#wwi-effacts)', '- [Room Tests and the Final Test](#room-tests-and-the-final-test)', '- [Game Mode Questions](#game-mode-questions)', '- [Bibliography](#bibliography)', '');
 
 function slug(s) { return s.toLowerCase().replace(/[^a-z0-9 -]/g, '').trim().replace(/ +/g, '-'); }
-const where = (ex) => ex.station ? `Final Room station: ${{ bib: 'Bib', test: 'Test', eqs: 'EQs', final: 'Final' }[ex.station]}` : ex.centerpiece ? 'Centerpiece (3D object)' : ex.sign ? 'Sign' : ex.at ? `${{ N: 'North', S: 'South', E: 'East', W: 'West' }[ex.at[2]]} wall` : '';
+const where = (ex) => ex.station ? `Final Room station: ${{ bib: 'Bib', test: 'Test', eqs: 'EQs', final: 'Final', download: 'Download' }[ex.station]}` : ex.centerpiece ? 'Centerpiece (3D object)' : ex.sign ? 'Sign' : ex.at ? `${{ N: 'North', S: 'South', E: 'East', W: 'West' }[ex.at[2]]} wall` : '';
 
 for (const k of order) {
   const r = ROOMS[k];

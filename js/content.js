@@ -16,7 +16,7 @@
 //   centerpiece: 'train' | 'ark' | 'scales' | 'press' | 'still' | 'mimeo' → the 3D object in the middle of the room
 //   body: bullet points shown as a list in the popup (aim for 5–7 short ones)
 //   source: citation string (also collected in the Final Room's Works Cited)
-//   station: 'bib' | 'test' | 'eqs' | 'final' → one of the four labeled stations at the end of the Final Room
+//   station: 'bib' | 'test' | 'eqs' | 'final' | 'download' → one of the five labeled stations at the end of the Final Room
 // ─────────────────────────────────────────────────────────────
 
 export const ROOMS = {
@@ -26,7 +26,7 @@ export const ROOMS = {
   w3: { name: 'Birth of the ACLU', short: 'ACLU', num: 'Room 3', x0: 34, x1: 42, y0: 7, y1: 15, wall: '#2c323f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [34, 11, -Math.PI / 2], blurb: 'Defending the Bill of Rights', swbat: 2 },
   w4: { name: 'Gitlow v. New York', short: 'Gitlow', num: 'Room 4', x0: 45, x1: 53, y0: 7, y1: 15, wall: '#2e382f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [45, 11, -Math.PI / 2], blurb: 'Free speech reaches the states', swbat: 4 },
   w5: { name: 'Prohibition', short: 'Prohibition', num: 'Room 5', x0: 56, x1: 64, y0: 7, y1: 15, wall: '#3a2f37', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [56, 11, -Math.PI / 2], blurb: 'The noble experiment', swbat: 5 },
-  ref: { name: 'The Final Room', short: 'Final Room', num: 'End', x0: 67, x1: 73, y0: 7, y1: 15, wall: '#362d25', accent: '#b49a62', floor: 'carpet', light: 0xffd9a0, spawn: [67, 11, -Math.PI / 2], blurb: 'Bib · Test · EQs · Final' },
+  ref: { name: 'The Final Room', short: 'Final Room', num: 'End', x0: 67, x1: 73, y0: 7, y1: 15, wall: '#362d25', accent: '#b49a62', floor: 'carpet', light: 0xffd9a0, spawn: [67, 11, -Math.PI / 2], blurb: 'Bib · Test · EQs · Final · Download' },
   speak: { name: 'The Speakeasy', short: 'Speakeasy', num: 'Secret', x0: 57, x1: 63, y0: 18, y1: 21, wall: '#2e2120', accent: '#b08a50', floor: 'darkwood', light: 0xffb070, hidden: true, spawn: [60, 18, Math.PI], blurb: 'Joe sent me', swbat: 5 },
   nook: { name: 'The Hideout', short: 'Hideout', num: 'Secret', x0: 26, x1: 28, y0: 2, y1: 4, wall: '#2a2826', accent: '#a08a5a', floor: 'stone', light: 0xffe0b0, hidden: true, spawn: [27, 4, 0], blurb: 'Where the pamphlets were hidden', swbat: 3 }
   };
@@ -124,7 +124,7 @@ export const EXHIBITS = [
       'This museum follows that fight through five rooms, one for each of Team C\'s SWBATs.',
       'Walk straight through: Overview → Great Migration → Red Scare → ACLU → Gitlow v. New York → Prohibition → the Final Room.',
       'Click anything that glows to read the evidence and its source. Each room\'s centerpiece also holds a 5-question room test.',
-      'The Final Room ends the visit: the Bib, the final Test, the answers to the EQs, and the Final summary.',
+      'The Final Room ends the visit: the Bib, the final Test, the answers to the EQs, the Final summary, and Download to take it all home.',
       'The gramophone in the middle of this room plays (or stops) the music.'] },
 
   { id: 'timeline', room: 'lobby', at: [2, 7, 'N'], fx: [1, 5, 6], kind: 'Timeline', title: 'A Decade of Fear and Reform',
@@ -851,7 +851,7 @@ export const EXHIBITS = [
       'That was one of Prohibition\'s biggest unintended effects.'],
     source: 'San Bernardino Sun, 1 June 1929; Wikimedia Commons (public domain).' },
 
-  // ───────────── THE FINAL ROOM · four labeled stations side by side on the east wall: Bib, Test, EQs, Final ─────────────
+  // ───────────── THE FINAL ROOM · five labeled stations side by side on the east wall: Bib, Test, EQs, Final, Download ─────────────
   { id: 'works', room: 'ref', station: 'bib', kind: 'Bibliography', title: 'Works Cited', bibliography: true },
 
   { id: 'finaltest', room: 'ref', station: 'test', kind: 'Final test', title: 'The Final Test',
@@ -899,6 +899,13 @@ export const EXHIBITS = [
       ['w4', 'Gitlow lost his case, but the Court ruled that free speech limits the states too - the start of incorporation.'],
       ['w5', 'Prohibition cut drinking, but it also fed organized crime, bribery and poisoned liquor, and it was repealed in 1933 - intended and unintended effects side by side.'],
     ] },
+
+  // the popup offers two PDFs, built in the browser: every history panel (organized by SWBAT) and every MCQ (answer key optional)
+  { id: 'download', room: 'ref', station: 'download', kind: 'Download', title: 'Take It With You',
+    body: [
+      'Take the museum home as PDFs, to study or to print.',
+      'The panels file has every exhibit\'s reading, pictures, film stills, 3D artifacts, quotes, data and Effacts, organized by SWBAT, plus our EQ answers and the summary.',
+      'The MCQ file has every room test, the final test and the Game mode token questions.'] },
 ];
 
 // Room tests: 5 questions on each room's centerpiece (click it, then "Take the room test"), plus the Final Room's final test.
