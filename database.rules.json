@@ -9,14 +9,23 @@
     },
     "tokens": {
       ".read": true,
-      "$tid": {
-        ".write": "auth != null && !data.exists() && $tid.matches(/^t[1-5]$/)",
-        ".validate": "newData.child('uid').val() === auth.uid && newData.child('name').isString()"
+      "$day": {
+        ".validate": "$day.matches(/^[0-9]+-[0-9]+-[0-9]+$/)",
+        "$tid": {
+          ".write": "auth != null && !data.exists() && $tid.matches(/^t[1-5]$/)",
+          ".validate": "newData.child('uid').val() === auth.uid && newData.child('name').isString()"
+        }
       }
     },
     "finds": {
       ".read": true,
-      "$tid": { "$uid": { ".write": "auth != null && auth.uid === $uid && !data.exists()" } }
+      "$day": {
+        "$tid": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists()"
+          }
+        }
+      }
     }
   }
 }

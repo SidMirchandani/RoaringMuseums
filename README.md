@@ -74,7 +74,7 @@ Debug helpers in the browser console: `__museum.at(x, z, yaw, pitch)`, `__museum
    ```
    You get a public link like `https://<project>.web.app`. That's what the class opens.
 
-**Who won the tokens?** Firebase console → Realtime Database → `tokens/t1 … t5` holds the first collector of each; `finds/` lists everyone who collected each one, with timestamps.
+**Who won the tokens?** The token hunt resets every day at 12 AM (each visitor's local midnight). Firebase console → Realtime Database → `tokens/<YYYY-MM-DD>/t1 … t5` holds each day's first collector of each token; `finds/<YYYY-MM-DD>/` lists everyone who collected each one that day, with timestamps.
 
 ---
 

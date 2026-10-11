@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.18';
-import { IMAGES } from './images.js?v=1.18';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.19';
+import { IMAGES } from './images.js?v=1.19';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -58,14 +58,14 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'hi
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1));
 renderer.setSize(innerWidth, innerHeight, false); // the canvas's CSS size (fixed, full screen) is the truth; fitRenderer keeps the buffer matching it
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.5;
+renderer.toneMappingExposure = 0.85; // "golden hour" (owner pick from four brighter mockups)
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 $('#stage').appendChild(renderer.domElement);
 const ANISO = Math.min(4, renderer.capabilities.getMaxAnisotropy());
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#0e0c0a');
-scene.fog = new THREE.Fog('#120e0b', 24, 95);
+scene.fog = new THREE.Fog('#4a3020', 34, 130);
 const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 260);
 camera.rotation.order = 'YXZ';
 
@@ -169,9 +169,18 @@ function buildWallColor(tint, accent) {
   g.fillStyle = goldGrad(g, Y('crown', 0), Y('crown', 1)); g.fillRect(0, 0, cw, Y('crown', 1));
   g.fillStyle = shade(tint, 0.7); g.fillRect(0, Y('frieze', 0), cw, Y('frieze', 1) - Y('frieze', 0));
   g.strokeStyle = accent; g.lineWidth = 6; for (let x = -32; x < cw + 64; x += 64) { g.beginPath(); g.moveTo(x, Y('frieze', 1) - 10); g.lineTo(x + 32, Y('frieze', 0) + 10); g.lineTo(x + 64, Y('frieze', 1) - 10); g.stroke(); }
-  { const y0 = Y('plaster', 0), y1 = Y('plaster', 1); damask(g, y0, y1); g.globalCompositeOperation = 'multiply'; g.fillStyle = shade(tint, 1.35); g.fillRect(0, y0, cw, y1 - y0); g.globalCompositeOperation = 'source-over'; }
+  { const y0 = Y('plaster', 0), y1 = Y('plaster', 1); damask(g, y0, y1); g.globalCompositeOperation = 'multiply'; g.fillStyle = shade(tint, 1.6); g.fillRect(0, y0, cw, y1 - y0); g.globalCompositeOperation = 'source-over'; }
   g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 8; g.strokeRect(46, Y('plaster', 0) + 46, cw - 92, Y('plaster', 1) - Y('plaster', 0) - 92);
   g.strokeStyle = accent; g.lineWidth = 4; g.strokeRect(58, Y('plaster', 0) + 58, cw - 116, Y('plaster', 1) - Y('plaster', 0) - 116);
+  g.lineWidth = 2; g.globalAlpha = 0.6; g.strokeRect(76, Y('plaster', 0) + 76, cw - 152, Y('plaster', 1) - Y('plaster', 0) - 152); g.globalAlpha = 1;
+  { // a small gold Art Deco fan in each corner of the panel frame
+    const x0 = 58, x1 = cw - 58, y0 = Y('plaster', 0) + 58, y1 = Y('plaster', 1) - 58; g.strokeStyle = accent; g.fillStyle = accent; g.lineWidth = 3;
+    for (const [x, y, a0] of [[x0, y0, 0], [x1, y0, Math.PI / 2], [x1, y1, Math.PI], [x0, y1, Math.PI * 1.5]]) {
+      g.save(); g.translate(x, y); g.rotate(a0);
+      for (let i = 1; i < 6; i++) { const a = Math.PI / 2 * i / 6; g.beginPath(); g.moveTo(Math.cos(a) * 10, Math.sin(a) * 10); g.lineTo(Math.cos(a) * 46, Math.sin(a) * 46); g.stroke(); }
+      g.beginPath(); g.arc(0, 0, 54, 0, Math.PI / 2); g.stroke(); g.beginPath(); g.arc(0, 0, 9, 0, Math.PI * 2); g.fill(); g.restore();
+    }
+  }
   g.fillStyle = goldGrad(g, 0, 40); g.fillRect(0, Y('plaster', 0), 14, Y('plaster', 1) - Y('plaster', 0)); g.fillRect(cw - 14, Y('plaster', 0), 14, Y('plaster', 1) - Y('plaster', 0));
   g.fillStyle = goldGrad(g, Y('rail', 0), Y('rail', 1)); g.fillRect(0, Y('rail', 0), cw, Y('rail', 1) - Y('rail', 0));
   const wy0 = Y('wains', 0), wy1 = Y('wains', 1); g.save(); g.beginPath(); g.rect(0, wy0, cw, wy1 - wy0); g.clip();
@@ -180,23 +189,53 @@ function buildWallColor(tint, accent) {
   g.fillStyle = '#2a1c12'; g.fillRect(0, Y('base', 0), cw, ch - Y('base', 0));
   return canvasTex(c);
 }
-// Upper wall (5.2 m → 11 m): tall plaster, gold pilasters, glowing clerestory windows
+// Upper wall (5.2 m → 11 m), one 3 m bay per tile: Art Deco plaster - a dentil cornice, fluted gold-edged pilasters with stepped capitals,
+// a sunburst fan and keystone over a deep-set arched clerestory window, a sill panel with a diamond, and a chevron frieze above the rail
 function buildUpperWall(tint) {
-  const w = 256, h = 512, c = mkCanvas(w, h), g = c.getContext('2d'), e = mkCanvas(w, h), eg = e.getContext('2d');
-  const light = new THREE.Color(tint).lerp(new THREE.Color('#bdb3a2'), 0.1).multiplyScalar(1.05); // matches the damask panel below so there's no step at the rail
-  g.fillStyle = '#' + light.getHexString(); g.fillRect(0, 0, w, h);
-  g.globalCompositeOperation = 'multiply'; { const p = g.createPattern(stuccoImg, 'repeat'); p.setTransform(new DOMMatrix().scale(0.25)); g.fillStyle = p; } g.fillRect(0, 0, w, h);
-  g.globalAlpha = 0.14; g.drawImage(noiseImg, 0, 0, w, h); g.globalAlpha = 1;
-  { const fade = g.createLinearGradient(0, h, 0, 0); for (let i = 0; i <= 8; i++) { const v = Math.round(255 * (1 - 0.5 * Math.pow(i / 8, 1.4))); fade.addColorStop(i / 8, `rgb(${v},${v},${v})`); } g.fillStyle = fade; g.fillRect(0, 0, w, h); } // eases darker toward the ceiling
-  g.globalCompositeOperation = 'source-over';
-  g.fillStyle = goldGrad(g, 0, 30); g.fillRect(0, 0, w, 14); g.fillRect(0, h - 10, w, 10);
-  g.fillStyle = '#d8b25c'; g.fillRect(0, 0, 6, h); g.fillRect(w - 6, 0, 6, h);
-  eg.fillStyle = '#000'; eg.fillRect(0, 0, w, h);
-  const wx = 70, ww = w - 140, wy = 110, wh = 300;
-  const arch = (ctx) => { ctx.beginPath(); ctx.moveTo(wx, wy + wh); ctx.lineTo(wx, wy + ww / 2); ctx.arc(wx + ww / 2, wy + ww / 2, ww / 2, Math.PI, 0); ctx.lineTo(wx + ww, wy + wh); ctx.closePath(); };
-  g.fillStyle = '#7e715a'; arch(g); g.fill(); g.strokeStyle = '#b08a38'; g.lineWidth = 6; arch(g); g.stroke();
-  g.strokeStyle = 'rgba(150,115,50,0.8)'; g.lineWidth = 3; g.beginPath(); g.moveTo(wx + ww / 2, wy + 10); g.lineTo(wx + ww / 2, wy + wh); for (let y = wy + 90; y < wy + wh; y += 70) { g.moveTo(wx, y); g.lineTo(wx + ww, y); } g.stroke();
-  eg.fillStyle = '#c8b48e'; arch(eg); eg.fill();
+  const w = 512, h = 1024, c = mkCanvas(w, h), g = c.getContext('2d'), e = mkCanvas(w, h), eg = e.getContext('2d');
+  const base = new THREE.Color(tint).lerp(new THREE.Color('#bdb3a2'), 0.1).multiplyScalar(1.05); // matches the damask panel below so there's no step at the rail
+  const hex = (k) => '#' + base.clone().multiplyScalar(k).getHexString(), gold = '#d8b25c', goldDim = 'rgba(216,178,92,0.55)';
+  g.fillStyle = hex(1); g.fillRect(0, 0, w, h);
+  g.globalCompositeOperation = 'multiply'; { const p = g.createPattern(stuccoImg, 'repeat'); p.setTransform(new DOMMatrix().scale(0.5)); g.fillStyle = p; } g.fillRect(0, 0, w, h);
+  g.globalAlpha = 0.14; g.drawImage(noiseImg, 0, 0, w, h); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  // cornice: gold band, dentil row, fine gold line
+  g.fillStyle = goldGrad(g, 0, 40); g.fillRect(0, 0, w, 24);
+  g.fillStyle = hex(0.55); g.fillRect(0, 24, w, 30); g.fillStyle = hex(1.35); for (let x = 4; x < w; x += 24) g.fillRect(x, 28, 14, 20);
+  g.fillStyle = gold; g.fillRect(0, 54, w, 4);
+  // frieze above the rail: darker band of gold chevrons between two gold lines
+  const fy0 = h - 92, fy1 = h - 18; g.fillStyle = hex(0.62); g.fillRect(0, fy0, w, fy1 - fy0);
+  g.strokeStyle = goldDim; g.lineWidth = 4; g.beginPath(); for (let x = -32; x < w + 64; x += 64) { g.moveTo(x, fy1 - 14); g.lineTo(x + 32, fy0 + 14); g.lineTo(x + 64, fy1 - 14); } g.stroke();
+  g.fillStyle = gold; g.fillRect(0, fy0 - 4, w, 5); g.fillRect(0, fy1, w, 4); g.fillStyle = goldGrad(g, h - 14, h); g.fillRect(0, h - 14, w, 14);
+  // pilasters: half of one on each edge, so neighbouring bays join into a full fluted pilaster
+  for (const [x0, dir] of [[0, 1], [w, -1]]) {
+    const pw = 40, X = (d) => x0 + dir * d, rect = (a, b, y, hh) => g.fillRect(Math.min(X(a), X(b)), y, Math.abs(b - a), hh);
+    g.fillStyle = hex(0.78); rect(0, pw, 58, fy0 - 62);
+    g.fillStyle = hex(0.58); for (const f of [8, 20, 32]) rect(f, f + 5, 120, fy0 - 160);
+    g.fillStyle = gold; rect(pw - 3, pw, 58, fy0 - 62);
+    g.fillStyle = goldGrad(g, 58, 120); rect(0, pw + 10, 62, 12); rect(0, pw + 6, 74, 10); rect(0, pw + 2, 84, 8); // stepped capital
+    g.fillStyle = goldGrad(g, fy0 - 40, fy0); rect(0, pw + 6, fy0 - 30, 26); // plinth
+  }
+  // window: deep-set arch with a dark reveal, gold moulding, keystone and a sunburst fan above
+  const wx = 150, ww = w - 300, wy = 250, wh = 520, cx = wx + ww / 2, r = ww / 2;
+  const arch = (ctx, k) => { ctx.beginPath(); ctx.moveTo(wx - k, wy + wh + k * 0.3); ctx.lineTo(wx - k, wy + r); ctx.arc(cx, wy + r, r + k, Math.PI, 0); ctx.lineTo(wx + ww + k, wy + wh + k * 0.3); ctx.closePath(); };
+  g.fillStyle = hex(0.5); arch(g, 26); g.fill();
+  g.strokeStyle = gold; g.lineWidth = 5; arch(g, 26); g.stroke(); g.strokeStyle = goldDim; g.lineWidth = 2; arch(g, 36); g.stroke();
+  g.save(); g.translate(cx, wy + r); g.strokeStyle = goldDim; g.lineWidth = 3;
+  for (let i = 1; i < 12; i++) { const a = Math.PI + Math.PI * i / 12; g.beginPath(); g.moveTo(Math.cos(a) * (r + 46), Math.sin(a) * (r + 46)); g.lineTo(Math.cos(a) * (r + 96 + (i % 2 ? 0 : 26)), Math.sin(a) * (r + 96 + (i % 2 ? 0 : 26))); g.stroke(); }
+  g.beginPath(); g.arc(0, 0, r + 128, Math.PI * 1.08, Math.PI * 1.92); g.stroke(); g.restore();
+  g.fillStyle = goldGrad(g, wy - 40, wy + 20); g.beginPath(); g.moveTo(cx - 18, wy - 38); g.lineTo(cx + 18, wy - 38); g.lineTo(cx + 11, wy + 4); g.lineTo(cx - 11, wy + 4); g.closePath(); g.fill();
+  g.fillStyle = '#7e715a'; arch(g, 0); g.fill(); g.strokeStyle = '#b08a38'; g.lineWidth = 8; arch(g, 0); g.stroke();
+  g.strokeStyle = 'rgba(150,115,50,0.8)'; g.lineWidth = 5; g.beginPath(); g.moveTo(cx, wy + 16); g.lineTo(cx, wy + wh); for (let y = wy + 170; y < wy + wh; y += 120) { g.moveTo(wx, y); g.lineTo(wx + ww, y); } g.stroke();
+  g.save(); g.translate(cx, wy + r); g.lineWidth = 3; for (let i = 1; i < 6; i++) { const a = Math.PI + Math.PI * i / 6; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); g.stroke(); } g.restore(); // fanlight glazing bars
+  g.fillStyle = goldGrad(g, wy + wh, wy + wh + 20); g.fillRect(wx - 44, wy + wh + 8, ww + 88, 14); // sill
+  // sill panel: recessed rectangle with a gold diamond
+  const py0 = wy + wh + 40, py1 = fy0 - 22; g.fillStyle = hex(0.7); g.fillRect(wx - 20, py0, ww + 40, py1 - py0);
+  g.strokeStyle = goldDim; g.lineWidth = 3; g.strokeRect(wx - 10, py0 + 10, ww + 20, py1 - py0 - 20);
+  g.fillStyle = goldDim; g.beginPath(); const my = (py0 + py1) / 2; g.moveTo(cx, my - 30); g.lineTo(cx + 46, my); g.lineTo(cx, my + 30); g.lineTo(cx - 46, my); g.closePath(); g.fill();
+  // eases darker toward the ceiling
+  g.globalCompositeOperation = 'multiply'; { const fade = g.createLinearGradient(0, h, 0, 0); for (let i = 0; i <= 8; i++) { const v = Math.round(255 * (1 - 0.45 * Math.pow(i / 8, 1.4))); fade.addColorStop(i / 8, `rgb(${v},${v},${v})`); } g.fillStyle = fade; g.fillRect(0, 0, w, h); } g.globalCompositeOperation = 'source-over';
+  eg.fillStyle = '#000'; eg.fillRect(0, 0, w, h); eg.fillStyle = '#c8b48e'; arch(eg, 0); eg.fill();
+  eg.fillStyle = '#2a2010'; eg.fillRect(0, 0, w, 24); eg.fillRect(0, h - 14, w, 14); // a faint glint on the gold bands
   return { map: canvasTex(c), emissive: canvasTex(e) };
 }
 function buildCeiling() {
@@ -314,7 +353,8 @@ function drawTokenBoard() {
     g.fillStyle = cl ? '#3a2a08' : '#7d8796'; g.font = `700 40px ${SERIF}`; g.fillText(String(i + 1), 110, y + 50);
     g.textAlign = 'left'; g.fillStyle = '#f6ecd2'; g.font = `700 34px ${SERIF}`; g.fillText(t.name, 180, y + 26);
     g.font = `400 26px ${SANS}`; g.fillStyle = cl ? '#f0c96a' : '#9a9078'; g.fillText(cl ? 'Collected first by ' + cl.name : 'Not yet collected', 180, y + 66); g.textAlign = 'center'; });
-  g.fillStyle = '#9a9078'; g.font = `500 24px ${SERIF}`; g.fillText(fbOn ? 'Live - updates for everyone' : 'Solo mode - saved on this computer', w / 2, h - 60);
+  g.fillStyle = '#9a9078'; g.font = `500 24px ${SERIF}`; if (!fbOn) g.fillText('Solo mode - saved on this computer', w / 2, h - 82);
+  g.fillStyle = '#7d8796'; g.font = `500 20px ${SANS}`; g.fillText('RESETS EVERY DAY AT 12 AM', w / 2, h - 52);
   if (tokenBoardTex) tokenBoardTex.needsUpdate = true;
 }
 
@@ -331,7 +371,7 @@ async function buildWorld() {
   // image-based ambient light (Poly Haven "lobby" HDRI) + soft fill
   const pmrem = new THREE.PMREMGenerator(renderer);
   new EXRLoader(manager).load(LOBBY_EXR, (t) => { t.mapping = THREE.EquirectangularReflectionMapping; scene.environment = pmrem.fromEquirectangular(t).texture; t.dispose(); pmrem.dispose(); });
-  scene.add(new THREE.HemisphereLight(0xf2e2c8, 0x221a14, 0.08));
+  scene.add(new THREE.HemisphereLight(0xffd9a8, 0x221a14, 0.32));
 
   // floors
   M.marble = new THREE.MeshStandardMaterial({ map: tex('assets/tex/FloorsCheckerboard_S_Diffuse.jpg'), normalMap: tex('assets/tex/FloorsCheckerboard_S_Normal.jpg', false), normalScale: new THREE.Vector2(0.35, 0.35), roughness: 0.12, envMapIntensity: 0.6, color: 0x837e76 });
@@ -683,7 +723,7 @@ function furnishRoom(rk, r) {
   const [cx, cz] = roomCenter(r), w = (r.x1 - r.x0 + 1) * T, d = (r.y1 - r.y0 + 1) * T;
   const M2 = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 });
   if (rk === 'nook') {
-    addLight(cx, cz, 0xffd8a0, 30, 14, 3.5);
+    addLight(cx, cz, 0xffc979, 57, 17.5, 3.5);
     const crate = M2(0x6a523a);
     for (const [x, z, y, rot] of [[0.8, 7.9, 0, 0.2], [1.5, 7.6, 0, -0.3], [1.0, 7.8, 0.6, 0.6], [8.1, 7.9, 0, 0.1], [7.5, 8.0, 0, -0.5]]) {
       const b = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.6, 0.6), crate); b.position.set(r.x0 * T + x, 0.3 + y, r.y0 * T + z); b.rotation.y = rot; scene.add(b);
@@ -712,7 +752,7 @@ function furnishRoom(rk, r) {
     return;
   }
   chandelier(cx, cz, rk === 'lobby' ? 1.3 : 1.1);
-  addLight(cx, cz, r.light, rk === 'lobby' ? 300 : 250, 40, 6.2, 2); // steep falloff: a bright pool under the chandelier, darker edges
+  addLight(cx, cz, 0xffc979, rk === 'lobby' ? 570 : 475, 50, 6.2, 2); // warm amber chandelier light; steep falloff: a bright pool in the middle, softer edges
   sconces(r);
   if (rk === 'ref') { finalStations(); runner(r); return; }
   for (const [fx, fz] of [[0.2, 0.22], [0.8, 0.22], [0.2, 0.78], [0.8, 0.78]]) column(r.x0 * T + w * fx, r.y0 * T + d * fz);
@@ -1324,10 +1364,13 @@ const keys = {};
 let joined = false, modalOpen = false, gameMode = false;
 const me = { name: '', color: COLORS[0], hat: 'fedora' };
 const visited = new Set(), seenExhibits = new Set();
+// The token hunt resets every day at 12 AM (the visitor's local midnight): claims live under tokens/<day>, and your own finds are kept per day.
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+let tokenDay = today();
 let myFound = new Set();
-try { JSON.parse(localStorage.getItem('rs_seen') || '[]').forEach((i) => seenExhibits.add(i)); JSON.parse(localStorage.getItem('rs_visited') || '[]').forEach((i) => visited.add(i)); myFound = new Set(JSON.parse(localStorage.getItem('rs_found2') || '[]')); } catch (e) { }
+try { JSON.parse(localStorage.getItem('rs_seen') || '[]').forEach((i) => seenExhibits.add(i)); JSON.parse(localStorage.getItem('rs_visited') || '[]').forEach((i) => visited.add(i)); const f = JSON.parse(localStorage.getItem('rs_found3') || 'null'); if (f && f.day === tokenDay) myFound = new Set(f.ids); } catch (e) { }
 let testBest = {}; try { testBest = JSON.parse(localStorage.getItem('rs_tests') || '{}') || {}; } catch (e) { }
-const save = () => { try { localStorage.setItem('rs_tests', JSON.stringify(testBest)); localStorage.setItem('rs_seen', JSON.stringify([...seenExhibits])); localStorage.setItem('rs_visited', JSON.stringify([...visited])); localStorage.setItem('rs_found2', JSON.stringify([...myFound])); } catch (e) { } };
+const save = () => { try { localStorage.setItem('rs_tests', JSON.stringify(testBest)); localStorage.setItem('rs_seen', JSON.stringify([...seenExhibits])); localStorage.setItem('rs_visited', JSON.stringify([...visited])); localStorage.setItem('rs_found3', JSON.stringify({ day: tokenDay, ids: [...myFound] })); } catch (e) { } };
 function teleport(rk) { const r = ROOMS[rk]; const [tx, ty, yaw] = r.spawn; const c = tileCenter(tx, ty); player.x = c.x; player.z = c.z; player.yaw = yaw; player.pitch = 0; player.vx = player.vz = 0; }
 function blocked(x, z) {
   const R = 0.32;
@@ -1352,7 +1395,7 @@ const fbOn = !!(CFG.firebase && CFG.firebase.apiKey && window.firebase);
 let db = null, uid = 'local-' + Math.random().toString(36).slice(2, 9), myRef = null;
 const others = new Map(), tokenClaims = {};
 async function initNet() {
-  if (!fbOn) { try { Object.assign(tokenClaims, JSON.parse(localStorage.getItem('rs_claims2') || '{}')); } catch (e) { } drawTokenBoard(); $('#online').textContent = 'Solo mode'; $('#join-online').textContent = 'Solo preview · multiplayer needs Firebase'; return; }
+  if (!fbOn) { try { const c = JSON.parse(localStorage.getItem('rs_claims3') || 'null'); if (c && c.day === tokenDay) Object.assign(tokenClaims, c.claims); } catch (e) { } drawTokenBoard(); $('#online').textContent = 'Solo mode'; $('#join-online').textContent = 'Solo preview · multiplayer needs Firebase'; return; }
   try {
     firebase.initializeApp(CFG.firebase); const cred = await firebase.auth().signInAnonymously(); uid = cred.user.uid; db = firebase.database();
     db.ref('players').on('value', (snap) => {
@@ -1362,9 +1405,22 @@ async function initNet() {
       const ids = new Set(); for (const [id, p] of live) { if (id === uid) continue; ids.add(id); upsertOther(id, p); }
       for (const id of [...others.keys()]) if (!ids.has(id)) { scene.remove(others.get(id).grp); others.delete(id); }
     });
-    db.ref('tokens').on('value', (snap) => { for (const k of Object.keys(tokenClaims)) delete tokenClaims[k]; Object.assign(tokenClaims, snap.val() || {}); drawTokenBoard(); });
+    watchTokens();
   } catch (e) { console.warn('Firebase failed', e); db = null; $('#online').textContent = 'Solo mode'; $('#join-online').textContent = 'Multiplayer is offline right now - you can still explore'; toast('Multiplayer offline - exploring solo'); }
 }
+let tokenRef = null;
+function watchTokens() { // today's board only
+  if (tokenRef) tokenRef.off();
+  tokenRef = db.ref('tokens/' + tokenDay); tokenRef.on('value', (snap) => { for (const k of Object.keys(tokenClaims)) delete tokenClaims[k]; Object.assign(tokenClaims, snap.val() || {}); drawTokenBoard(); });
+}
+// at midnight the board clears and the tokens come back, even for someone still inside
+setInterval(() => {
+  if (today() === tokenDay) return; tokenDay = today(); myFound.clear(); save();
+  for (const k of Object.keys(tokenClaims)) delete tokenClaims[k];
+  if (db) watchTokens(); drawTokenBoard(); updateHud();
+  for (const o of Object.values(tokenObjs)) o.grp.visible = gameMode;
+  if (joined) toast('<b>New day</b> - the Token Board has reset');
+}, 20000);
 function upsertOther(id, p) {
   let o = others.get(id);
   if (!o || o.data.color !== p.color || o.data.hat !== p.hat || o.data.name !== p.name) {
@@ -1414,8 +1470,8 @@ function openTokenQuestion(t) {
 async function claimToken(t) {
   if (myFound.has(t.id)) return; myFound.add(t.id); save(); tokenObjs[t.id].grp.visible = false; burst(tokenObjs[t.id].grp.position);
   let first = false;
-  if (db) { const res = await db.ref('tokens/' + t.id).transaction((cur) => (cur ? undefined : { name: me.name, uid, at: Date.now() })); first = res.committed; db.ref('finds/' + t.id + '/' + uid).set({ name: me.name, at: Date.now() }).catch(() => { }); }
-  else if (!tokenClaims[t.id]) { tokenClaims[t.id] = { name: me.name, at: Date.now() }; first = true; try { localStorage.setItem('rs_claims2', JSON.stringify(tokenClaims)); } catch (e) { } drawTokenBoard(); }
+  if (db) { try { const res = await db.ref('tokens/' + tokenDay + '/' + t.id).transaction((cur) => (cur ? undefined : { name: me.name, uid, at: Date.now() })); first = res.committed; } catch (e) { console.warn('token claim failed', e); } db.ref('finds/' + tokenDay + '/' + t.id + '/' + uid).set({ name: me.name, at: Date.now() }).catch(() => { }); }
+  else if (!tokenClaims[t.id]) { tokenClaims[t.id] = { name: me.name, at: Date.now() }; first = true; try { localStorage.setItem('rs_claims3', JSON.stringify({ day: tokenDay, claims: tokenClaims })); } catch (e) { } drawTokenBoard(); }
   const el = $('#tokencard'); el.querySelector('h2').textContent = t.name;
   el.querySelector('p').innerHTML = first ? 'You collected it <b>first</b>! Your name is on the Token Board in the Overview room.' : `Collected! ${tokenClaims[t.id] ? '<b>' + esc(tokenClaims[t.id].name) + '</b> got there first, but your find is logged.' : ''}`;
   el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 4200); updateHud();
@@ -2151,7 +2207,7 @@ addEventListener('keydown', (e) => {
   initNet();
   await new Promise((r) => { const chk = () => (loadDone >= loadTotal && scene.environment ? r() : setTimeout(chk, 100)); chk(); setTimeout(r, 12000); });
   patchTree(scene);
-  scene.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if ('envMapIntensity' in m && !m.userData.envDim) { m.envMapIntensity *= 0.18; m.userData.envDim = true; } m.dithering = true; }); });
+  scene.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if ('envMapIntensity' in m && !m.userData.envDim) { m.envMapIntensity *= 0.36; m.userData.envDim = true; } m.dithering = true; }); });
   renderer.getDrawingBufferSize(FRES.value);
   setupLightPool();
   renderer.compile(scene, camera);
