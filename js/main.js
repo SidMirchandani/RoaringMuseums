@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.16';
-import { IMAGES } from './images.js?v=1.16';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.17';
+import { IMAGES } from './images.js?v=1.17';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};

@@ -114,6 +114,8 @@ Each room's entry banner names the SWBAT it covers.
 > M - music on / off  
 > G - GAME MODE  
 > Five gold tokens, one per room.  
+> Mouse stuck? Click to look around.  
+> Still stuck? Reload the page (F5).  
 
 - Everything that glows can be clicked: portraits, cartoons and films on the walls, and each room's centerpiece.
 - Every exhibit has a short reading, its WWI Effacts and a source. Close it with the × button or a click outside.
@@ -122,6 +124,7 @@ Each room's entry banner names the SWBAT it covers.
 - Other visitors appear as beans in hats; the minimap labels every room. Press M for music on / off.
 - Press G for Game mode: the museum turns into an old film and five gold tokens appear, one per room.
 - Answer a token's question to collect it. The first collector is recorded on the Token Board.
+- Stuck? If the view will not turn, click the screen to look around again. If anything freezes or will not load, reload the page (F5): your tokens and test scores are kept.
 
 ### The Questions We Answer
 
@@ -1253,7 +1256,7 @@ The questions are under [Room Tests and the Final Test](#room-tests-and-the-fina
 
 *In the 1920s the balance tipped hard toward "the common good" as fearful majorities defined it - and then citizens pushed it back through the courts and the ballot.*
 
-- Room 5: citizen groups (the WCTU, the Anti-Saloon League, Wayne Wheeler) won the 18th Amendment for the common good. It cut drinking but fed organized crime, so voters repealed it in 1933.
+- Room 5: citizen groups (the WCTU, the Anti-Saloon League, Wayne Wheeler) won the 18th Amendment for the common good. It cut drinking but fed organized crime, so the states repealed it in 1933.
 - Room 2: in the name of national safety, the Palmer Raids arrested thousands, often without warrants, and the "Soviet Ark" deported 249 people, few convicted of anything.
 - Room 4: New York's Criminal Anarchy Law made words a crime, and the Supreme Court upheld Gitlow's conviction 7-2.
 - Room 3: the ACLU answered with the courts - defend every individual's rights, because a power used on one unpopular group can be used on anyone.
@@ -1372,9 +1375,9 @@ Each centerpiece holds a 5-question room test; the Final Room's Test station hol
 
 5. How did the success of Black communities like Tulsa's Greenwood connect to the violence against them?
 
-   - A. Greenwood's banks were accused of cheating white customers
+   - A. **White resentment of its wealth, set off by a single accusation**
    - B. The federal government ordered the district cleared for a railroad
-   - C. **White resentment of its wealth, set off by a single accusation**
+   - C. Greenwood's banks were accused of cheating white customers
    - D. An accidental fire spread from the railroad yards into homes
 
    *Why:* "Black Wall Street" was one of the richest Black communities in America; after one accusation, mobs burned about 35 blocks and over 1,200 homes.
@@ -1420,9 +1423,9 @@ Each centerpiece holds a 5-question room test; the Final Room's Test station hol
 5. What argument does the 1919 "Close the Gate" cartoon make?
 
    - A. America should welcome more immigrants from Europe
-   - B. **Immigrants are dangerous radicals, so shut them out**
+   - B. Factories need more workers from across the ocean
    - C. The government should ban the making of all bombs
-   - D. Factories need more workers from across the ocean
+   - D. **Immigrants are dangerous radicals, so shut them out**
 
    *Why:* It draws an immigrant as a bomb-carrying anarchist slipping under the gate - linking immigrants with violence, though almost all were neither radical nor violent.
 
@@ -1432,8 +1435,8 @@ Each centerpiece holds a 5-question room test; the Final Room's Test station hol
 
    - A. The law required radicals to register their presses
    - B. Big newspapers paid radicals to print their leaflets for them
-   - C. **It printed thousands of leaflets cheaply and quietly**
-   - D. Police had no way to trace a leaflet made on one
+   - C. Police had no way to trace a leaflet made on one
+   - D. **It printed thousands of leaflets cheaply and quietly**
 
    *Why:* Radicals could not buy ads, so a back-room copier became their press.
 
@@ -1450,8 +1453,8 @@ Each centerpiece holds a 5-question room test; the Final Room's Test station hol
 
    - A. Printed leaflets are not protected the way speech is
    - B. Only American citizens have any right to free speech
-   - C. States may ban any speech that their voters dislike
-   - D. **Truth is best tested when ideas compete in the open**
+   - C. **Truth is best tested when ideas compete in the open**
+   - D. States may ban any speech that their voters dislike
 
    *Why:* "The best test of truth is the power of the thought to get itself accepted in the competition of the market."
 
@@ -1466,9 +1469,9 @@ Each centerpiece holds a 5-question room test; the Final Room's Test station hol
 
 5. What did Emma Goldman and Alexander Berkman argue in "Deportation: Its Meaning and Menace"?
 
-   - A. Immigrants should quietly accept the new quota laws
+   - A. **Deporting people for ideas threatens everyone's speech**
    - B. They had nothing to do with the bombings of 1919
-   - C. **Deporting people for ideas threatens everyone's speech**
+   - C. Immigrants should quietly accept the new quota laws
    - D. Soviet Russia was a far better place to live than America
 
    *Why:* They wrote it at Ellis Island, days before being deported on the Buford.
@@ -1513,8 +1516,8 @@ Each centerpiece holds a 5-question room test; the Final Room's Test station hol
 
 5. Why did the Scopes trial mean such different things to different Americans?
 
-   - A. Most Americans never heard anything about the trial
-   - B. **City papers backed Darrow; rural readers backed Bryan**
+   - A. **City papers backed Darrow; rural readers backed Bryan**
+   - B. Most Americans never heard anything about the trial
    - C. The whole trial was held in secret, away from all the reporters
    - D. Both sides were actually hoping for the same verdict
 
@@ -1533,19 +1536,19 @@ Each centerpiece holds a 5-question room test; the Final Room's Test station hol
 
 2. What did New York's Criminal Anarchy Law (1902) make a felony?
 
-   - A. **Urging the overthrow of government, in speech or print**
+   - A. Voting for a Socialist Party candidate for office
    - B. Owning a printing press without a state license
    - C. Joining any labor union that had ever gone out on a strike
-   - D. Voting for a Socialist Party candidate for office
+   - D. **Urging the overthrow of government, in speech or print**
 
    *Why:* The law made words a crime - passed after an anarchist killed President McKinley.
 
 3. How was Schenck v. United States (1919) different from Gitlow's case?
 
-   - A. Schenck won his case, while Gitlow lost his
+   - A. **Schenck was federal; Gitlow was about a STATE law**
    - B. Schenck was about Prohibition, not about speech
    - C. The Supreme Court never ruled in Schenck's case
-   - D. **Schenck was federal; Gitlow was about a STATE law**
+   - D. Schenck won his case, while Gitlow lost his
 
    *Why:* Schenck created "clear and present danger" for federal law; Gitlow was convicted under a state law.
 
@@ -1562,8 +1565,8 @@ Each centerpiece holds a 5-question room test; the Final Room's Test station hol
 
    - A. Gitlow should have been deported instead of jailed
    - B. The manifesto was a clear and present danger
-   - C. **Dangerous ideas should be met with more speech**
-   - D. Each state should write its own Bill of Rights
+   - C. Each state should write its own Bill of Rights
+   - D. **Dangerous ideas should be met with more speech**
 
    *Why:* Their view won in Brandenburg v. Ohio (1969): only speech meant to incite "imminent lawless action" can be punished.
 
@@ -1571,8 +1574,8 @@ Each centerpiece holds a 5-question room test; the Final Room's Test station hol
 
 1. What did the Volstead Act do?
 
-   - A. It made drinking alcohol at home a federal crime
-   - B. **It defined "intoxicating" as over 0.5% alcohol**
+   - A. **It defined "intoxicating" as over 0.5% alcohol**
+   - B. It made drinking alcohol at home a federal crime
    - C. It repealed Prohibition after the stock market crash
    - D. It put a tax on beer to help pay for World War I
 
@@ -1582,25 +1585,25 @@ Each centerpiece holds a 5-question room test; the Final Room's Test station hol
 
    - A. Organized crime grew rich and powerful
    - B. Police and politicians took bribes
-   - C. Poisoned liquor blinded and killed drinkers
-   - D. **Drinking and drunkenness arrests dropped**
+   - C. **Drinking and drunkenness arrests dropped**
+   - D. Poisoned liquor blinded and killed drinkers
 
    *Why:* Drinking really did fall, especially early on. The other three were unintended effects.
 
 3. Why was Prohibition so hard to enforce?
 
-   - A. **Too few agents, many bribed, and long borders**
+   - A. Alcohol stayed legal on Sundays and holidays
    - B. It was only a law in a handful of states
    - C. The Supreme Court struck it down at first
-   - D. Alcohol stayed legal on Sundays and holidays
+   - D. **Too few agents, many bribed, and long borders**
 
    *Why:* The "Too Many Holes to Watch" cartoon shows it: the border was too long and the smugglers too many.
 
 4. What crime finally sent Al Capone to prison in 1931?
 
    - A. Bootlegging
-   - B. The St. Valentine's Day Massacre
-   - C. **Income-tax evasion**
+   - B. **Income-tax evasion**
+   - C. The St. Valentine's Day Massacre
    - D. Bribing a Chicago judge
 
    *Why:* He earned an estimated $100 million a year but was never convicted of bootlegging or murder.
@@ -1608,58 +1611,58 @@ Each centerpiece holds a 5-question room test; the Final Room's Test station hol
 5. Why was Prohibition repealed in 1933?
 
    - A. Doctors proved that alcohol was good for health
-   - B. **The Depression made jobs and taxes matter more**
+   - B. Every speakeasy in the country had already closed
    - C. The Anti-Saloon League asked Congress for repeal
-   - D. Every speakeasy in the country had already closed
+   - D. **The Depression made jobs and taxes matter more**
 
-   *Why:* The 21st Amendment is the only amendment ever to cancel another.
+   *Why:* Legal alcohol would create jobs and bring in tax money the Depression-era government badly needed.
 
 ### The Final Test (Final Room)
 
 1. How did the Red Scare (Room 2) lead to the 1924 Immigration Act?
 
    - A. Immigrants themselves had asked Congress for strict quotas
-   - B. Factories wanted fewer workers after the war
-   - C. **Fear of foreign radicals fed nativism in Congress**
+   - B. **Fear of foreign radicals fed nativism in Congress**
+   - C. Factories wanted fewer workers after the war
    - D. The law was meant to stop rum-runners at sea
 
    *Why:* Cartoons like "Close the Gate" linked immigrants with radicals; the 1890 census quotas then targeted the "new" immigrants.
 
 2. How did the Palmer Raids (Room 2) help create the ACLU (Room 3)?
 
-   - A. **Arrests without warrants pushed activists to act**
+   - A. The raids had been the ACLU's idea from the start
    - B. Palmer founded the ACLU to help run the raids
-   - C. The raids had been the ACLU's idea from the start
+   - C. **Arrests without warrants pushed activists to act**
    - D. The ACLU was founded to speed up deportations
 
    *Why:* The ACLU was born in January 1920, right after the raids of November 1919 and January 1920.
 
 3. Which pair best shows a government limiting individual freedom in the name of the common good (EQ A1)?
 
-   - A. Ida B. Wells and the Chicago Defender paper
+   - A. **The Volstead Act and New York's anarchy law**
    - B. The 21st Amendment and the Gitlow incorporation
    - C. The founding of the ACLU and of the NAACP
-   - D. **The Volstead Act and New York's anarchy law**
+   - D. Ida B. Wells and the Chicago Defender paper
 
    *Why:* One banned selling alcohol, the other made words a crime - both "for the common good."
 
 4. Which development EXPANDED Americans' rights by the end of the era (EQ A2)?
 
    - A. The Immigration Act of 1924
-   - B. **Gitlow v. New York (1925)**
+   - B. The Palmer Raids of 1919-1920
    - C. The Ku Klux Klan's rebirth
-   - D. The Palmer Raids of 1919-1920
+   - D. **Gitlow v. New York (1925)**
 
    *Why:* Gitlow began incorporation, which later protected a free press, a lawyer and more from the states.
 
 5. Which conclusion does the whole museum support best?
 
-   - A. The 1920s were a decade of peace and agreement
+   - A. **Freedom was both restricted and newly defended**
    - B. The decade's laws all worked just as intended
-   - C. **Freedom was both restricted and newly defended**
+   - C. The 1920s were a decade of peace and agreement
    - D. Only Congress shaped American life in the 1920s
 
-   *Why:* From Prohibition's gangsters to Gitlow's accidental win for free speech, results kept surprising the people who made the decisions.
+   *Why:* The Palmer Raids and quotas restricted freedom; the ACLU and Gitlow defended and expanded it.
 
 ## Game Mode Questions
 
@@ -1696,8 +1699,8 @@ Why did the ACLU defend communists, anarchists and others whose ideas most Ameri
 
 Benjamin Gitlow lost his case. How did Gitlow v. New York still expand Americans' rights?
 
-- A. It made the Communist Party legal in every state
-- B. **Free speech now limited STATE governments too**
+- A. **Free speech now limited STATE governments too**
+- B. It made the Communist Party legal in every state
 - C. It struck down every state law against sedition
 - D. It created the "clear and present danger" test
 
@@ -1707,8 +1710,8 @@ Why did Prohibition end up making organized crime MORE powerful?
 
 - A. Gangsters got government licenses to sell liquor
 - B. Police stopped enforcing all other laws instead
-- C. **A banned product millions wanted made gangs rich**
-- D. The 18th Amendment also legalized gambling
+- C. The 18th Amendment also legalized gambling
+- D. **A banned product millions wanted made gangs rich**
 
 ## Bibliography
 
