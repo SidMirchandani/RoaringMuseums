@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.17';
-import { IMAGES } from './images.js?v=1.17';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.18';
+import { IMAGES } from './images.js?v=1.18';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -56,7 +56,7 @@ const ni = (a) => a.map((g) => (g.index ? g.toNonIndexed() : g));
 // ═════════════════════════ RENDERER (lightweight: no post-processing, no shadows) ═════════════════════════
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1));
-renderer.setSize(innerWidth, innerHeight);
+renderer.setSize(innerWidth, innerHeight, false); // the canvas's CSS size (fixed, full screen) is the truth; fitRenderer keeps the buffer matching it
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.5;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1009,6 +1009,7 @@ function wheel(r, x, y, z, parts, rims, spokes = 10) {
 }
 
 const cpModels = new Map();
+const quizTags = [];
 function buildCenterpiece(ex) {
   cpMats();
   const r = ROOMS[ex.room], [cx, cz] = roomCenter(r), grp = new THREE.Group(); grp.position.set(cx, 0, cz); scene.add(grp);
@@ -1016,6 +1017,11 @@ function buildCenterpiece(ex) {
   let footprint = 2.2, lectern = [-3.1, 0];
   ({ train: buildTrain, ark: buildArk, scales: buildScales, press: buildPress, still: buildStill, mimeo: buildMimeo })[ex.centerpiece](model, (f, l) => { footprint = f; if (l) lectern = l; });
   cpModels.set(ex, model); // the popup's 3D viewer shows a copy of it
+  if (TESTS[ex.room]) { // a floating QUIZ tag, like a player's name tag, marks every centerpiece that holds a room test
+    grp.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(model), mid = bb.getCenter(new THREE.Vector3()), top = bb.max.y + 0.75;
+    const tag = makeLabel('QUIZ'); tag.scale.set(2.4, 0.6, 1); tag.position.set(mid.x - grp.position.x, top, mid.z - grp.position.z); grp.add(tag); quizTags.push(tag);
+    animated.push((time) => { tag.position.y = top + Math.sin(time * 1.4) * 0.05; });
+  }
   const glow = makeGlow(0.4);
   addHulls(model, glow);
   model.traverse((o) => { if (o.isMesh && !o.userData.noHull) { o.userData.exhibit = ex; o.userData.glow = glow; interactables.push(o); } });
@@ -1388,6 +1394,7 @@ function animateOthers(dt, time) {
 function setGameMode(on) {
   gameMode = on; document.body.classList.toggle('game', on);
   for (const o of Object.values(tokenObjs)) o.grp.visible = on && !myFound.has(o.t.id);
+  quizTags.forEach((t) => { t.visible = !on; }); // like the glows, gone in Game mode
   $('#tok-pill').style.display = on ? '' : 'none';
   toast(on ? '<b>Game Mode On</b> - Find the Tokens!' : 'Game Mode Off');
 }
@@ -1924,7 +1931,10 @@ function tapAt(x, y) {
   if (h) { hover = h.object; interact(); }
 }
 // phones: on Enter, go full screen and hold landscape where the browser allows it
-function goLandscape() { if (!TOUCH) return; const el = document.documentElement; Promise.resolve(el.requestFullscreen?.({ navigationUI: 'hide' })).then(() => screen.orientation?.lock?.('landscape')).catch(() => { }); }
+function goLandscape() { if (!TOUCH || document.fullscreenElement) return; const el = document.documentElement; Promise.resolve(el.requestFullscreen?.({ navigationUI: 'hide' })).then(() => screen.orientation?.lock?.('landscape')).catch(() => { }); }
+// browsers only allow full screen from a tap, so on a phone every tap puts it back if it was left (swiped away, app switch)
+const PHONE = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+addEventListener('touchend', () => { if (joined && PHONE) goLandscape(); }, { passive: true });
 function interact() {
   if (!hover) return; const u = hover.userData;
   if (u.exhibit) openExhibit(u.exhibit);
@@ -2045,7 +2055,7 @@ function updateLights(seen) {
 // ═════════════════════════ LOOP ═════════════════════════
 const clock = new THREE.Clock(); let mmTimer = 0;
 function frame() {
-  requestAnimationFrame(frame);
+  requestAnimationFrame(frame); fitRenderer();
   const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
   updatePlayer(dt);
   FTIME.value = time; filmJitter(dt);
@@ -2058,7 +2068,15 @@ function frame() {
   if (!(V.on && modalOpen)) renderer.render(scene, camera); // a 3D-viewer popup covers the museum: it holds its last frame
   mmTimer += dt; if (mmTimer > 0.1 && joined) { mmTimer = 0; drawMiniMap(); syncWallVideos(); updateSound(); }
 }
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); renderer.getDrawingBufferSize(FRES.value); });
+// Phones often fire resize before the new size is known (rotating, entering full screen), so the canvas is checked every frame
+// against the size it is actually shown at, and the buffer and camera follow it.
+let fitW = 0, fitH = 0;
+function fitRenderer() {
+  const c = renderer.domElement, w = c.clientWidth || innerWidth, h = c.clientHeight || innerHeight;
+  if (w === fitW && h === fitH) return; fitW = w; fitH = h;
+  camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false); renderer.getDrawingBufferSize(FRES.value);
+}
+addEventListener('resize', fitRenderer); addEventListener('orientationchange', () => setTimeout(fitRenderer, 250)); document.addEventListener('fullscreenchange', fitRenderer);
 // Game mode: slight frame jitter / gate weave of an old projector (a CSS nudge, no extra render pass)
 let jitT = 0;
 function filmJitter(dt) {

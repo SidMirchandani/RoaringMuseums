@@ -23,7 +23,7 @@
 :root{--gold:#d4ad55;--gold2:#f6e2a0;--cream:#f6ecd2;--muted:#b9ab88;--red:#d9604a;--green:#7cc46a;--glass:rgba(14,16,24,.58)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#1a1714;color:var(--cream);font-family:"Poppins",system-ui,sans-serif}
-#stage canvas{display:block;width:100vw;height:100vh}
+#stage canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 button{font-family:inherit;cursor:pointer}
 .deco{position:relative;border:1px solid rgba(212,173,85,.6);outline:1px solid rgba(212,173,85,.22);outline-offset:6px}
 .deco:before,.deco:after{content:"";position:absolute;width:24px;height:24px;border:2px solid var(--gold);pointer-events:none}
@@ -394,7 +394,7 @@ body.touch #stage canvas{touch-action:none}
 @media (orientation:portrait){body.touch #rotate{display:grid}}
 @media (max-width:760px){#hint{display:none}#minimap{width:160px;height:160px}.effects{grid-template-columns:1fr}}
 </style>
-<script src="js/config.js?v=1.17"></script>
+<script src="js/config.js?v=1.18"></script>
 <script defer src="vendor/firebase/firebase-app-compat.js"></script>
 <script defer src="vendor/firebase/firebase-auth-compat.js"></script>
 <script defer src="vendor/firebase/firebase-database-compat.js"></script>
@@ -495,6 +495,6 @@ body.touch #stage canvas{touch-action:none}
 
 <div id="modal"><div class="pwrap"><div id="panel" class="panel"></div><button id="pclose" class="xbtn" aria-label="Close" title="Close"></button></div></div>
 
-<script type="module" src="js/main.js?v=1.17"></script>
+<script type="module" src="js/main.js?v=1.18"></script>
 </body>
 </html>
