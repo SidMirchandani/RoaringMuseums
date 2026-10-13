@@ -43,6 +43,8 @@ export const SWBATS = [
 
 // The class handout "\"Effacts\" of WWI on America" (facts based on the effects), from american-historama.org.
 // An exhibit's `fx: [n, …]` lists the Effacts it shows; they appear in a box inside its popup.
+// recorded readings of a WWI Effact, played from the Effacts box in a popup
+export const EFFACT_AUDIO = { 16: 'assets/audio/tour/effact-16.m4a' };
 export const EFFACTS = [
   'Unlike the war-torn cities of Europe, the homes and industries of the nation were relatively unscathed by the war. The late entry of the US meant that fewer men had lost their lives than in Europe.',
   'Production and efficiency in industries and factories had increased. Technology had advanced and the nation had entered the age of steel and electricity.',
@@ -312,7 +314,7 @@ export const EXHIBITS = [
     source: 'Glencoe, American Issues 21.2 "The Revived KKK"; Library of Congress via Wikimedia Commons.' },
 
   // ───────────── ROOM 2 · RED SCARE & NATIVISM ─────────────
-  { id: 'ark', room: 'w2', centerpiece: 'ark', fx: [16, 17], kind: 'Object', eq: ['A1', 'A2'], title: 'The "Soviet Ark"', date: 'December 21, 1919',
+  { id: 'ark', audio: 'assets/audio/tour/ark.m4a', room: 'w2', centerpiece: 'ark', fx: [16, 17], kind: 'Object', eq: ['A1', 'A2'], title: 'The "Soviet Ark"', date: 'December 21, 1919',
     img: 'U.S. Army transport BUFORD, the "Soviet Ark," used to deport aliens to Russia, Dec. 21, 1919 - broadside view LCCN2001704475.jpg',
     caption: 'The U.S. Army transport Buford, nicknamed the "Soviet Ark" (Library of Congress).',
     body: [
@@ -325,7 +327,7 @@ export const EXHIBITS = [
       'The Ark showed how far the government would go: not just arrest, but expel.'],
     source: 'Library of Congress via Wikimedia Commons (public domain); ushistory.org, ch. 46.' },
 
-  { id: 'strikes', room: 'w2', at: [24, 7, 'N'], fx: [12, 13, 14, 15], kind: 'Photograph', eq: ['A1'], title: 'The Year of Strikes', date: '1919',
+  { id: 'strikes', audio: 'assets/audio/tour/strikes.m4a', room: 'w2', at: [24, 7, 'N'], fx: [12, 13, 14, 15], kind: 'Photograph', eq: ['A1'], title: 'The Year of Strikes', date: '1919',
     img: 'Coolidge inspects militia.jpg',
     caption: 'Massachusetts Governor Calvin Coolidge inspects militia during the Boston police strike, 1919.',
     body: [
@@ -339,7 +341,7 @@ export const EXHIBITS = [
     quote: { text: 'There is no right to strike against the public safety by anybody, anywhere, any time.', who: 'Calvin Coolidge, 1919' },
     source: 'Savvas, Topic 12.6; Wikimedia Commons (public domain).' },
 
-  { id: 'palmer', room: 'w2', at: [30, 7, 'N'], fx: [17], kind: 'Portrait', eq: ['A1', 'A2'], title: 'The Palmer Raids', date: 'Nov 1919 – Jan 1920',
+  { id: 'palmer', audio: 'assets/audio/tour/palmer.m4a', room: 'w2', at: [30, 7, 'N'], fx: [17], kind: 'Portrait', eq: ['A1', 'A2'], title: 'The Palmer Raids', date: 'Nov 1919 – Jan 1920',
     img: 'PALMER, A. MITCHELL. HONORABLE LCCN2016857358 (cropped).jpg',
     caption: 'Attorney General A. Mitchell Palmer, c. 1919.',
     body: [
@@ -352,7 +354,7 @@ export const EXHIBITS = [
       'But the fear lingered.'],
     source: 'ushistory.org, ch. 46; Library of Congress via Wikimedia Commons.' },
 
-  { id: 'goldman', room: 'w2', at: [31, 8, 'E'], fx: [16], kind: 'Portrait', eq: ['A2'], title: 'Emma Goldman, Deported', date: '1919',
+  { id: 'goldman', audio: 'assets/audio/tour/goldman.m4a', room: 'w2', at: [31, 8, 'E'], fx: [16], kind: 'Portrait', eq: ['A2'], title: 'Emma Goldman, Deported', date: '1919',
     img: 'Emma Goldman seated.jpg',
     caption: 'Anarchist Emma Goldman, c. 1911.',
     body: [
@@ -364,7 +366,7 @@ export const EXHIBITS = [
       'Look at the ship in the middle of this room.'],
     source: 'Library of Congress via Wikimedia Commons (public domain).' },
 
-  { id: 'hoover', room: 'w2', at: [31, 14, 'E'], fx: [18], kind: 'Portrait', eq: ['A1'], title: 'J. Edgar Hoover\'s Card Files', date: '1919–1924',
+  { id: 'hoover', audio: 'assets/audio/tour/hoover.m4a', room: 'w2', at: [31, 14, 'E'], fx: [18], kind: 'Portrait', eq: ['A1'], title: 'J. Edgar Hoover\'s Card Files', date: '1919–1924',
     img: 'J.E. Hoover, Bu. of Investigation, Dept. of Justice, (12-22-24) LCCN2016849877.jpg',
     caption: 'J. Edgar Hoover of the Bureau of Investigation, December 22, 1924.',
     body: [
@@ -375,7 +377,7 @@ export const EXHIBITS = [
       'He ran it for 48 years.'],
     source: 'Savvas, Topic 12.6; Library of Congress via Wikimedia Commons (public domain).' },
 
-  { id: 'sacco', room: 'w2', at: [23, 8, 'W'], fx: [10], kind: 'Photograph', eq: ['A2', 'D2'], title: 'Sacco and Vanzetti', date: '1920–1927',
+  { id: 'sacco', audio: 'assets/audio/tour/sacco.m4a', room: 'w2', at: [23, 8, 'W'], fx: [10], kind: 'Photograph', eq: ['A2', 'D2'], title: 'Sacco and Vanzetti', date: '1920–1927',
     img: 'Sacvan.jpg',
     caption: 'Bartolomeo Vanzetti and Nicola Sacco, handcuffed together, 1923.',
     body: [
@@ -387,7 +389,7 @@ export const EXHIBITS = [
       'In 1977, Massachusetts Governor Michael Dukakis declared they had not received a fair trial.'],
     source: 'Savvas, Topic 12.6; Wikimedia Commons (public domain).' },
 
-  { id: 'quota21', room: 'w2', at: [23, 14, 'W'], fx: [7], kind: 'Political cartoon', eq: ['A1', 'A2', 'D2'], title: 'The Emergency Quota Act', date: 'May 1921',
+  { id: 'quota21', audio: 'assets/audio/tour/quota21.m4a', room: 'w2', at: [23, 14, 'W'], fx: [7], kind: 'Political cartoon', eq: ['A1', 'A2', 'D2'], title: 'The Emergency Quota Act', date: 'May 1921',
     img: 'Illus. for article "an alien anti-dumping bill" in The Literary Digest, May 7, 1921, p. 13, reprinting a cartoon by Hallhan for Providence Evening Bulletin, showing funnel bridging Atlantic LCCN2007680185.jpg',
     caption: '"The Only Way to Handle It": Uncle Sam narrows the funnel from Europe. Providence Evening Bulletin, reprinted in The Literary Digest, May 7, 1921.',
     body: [
@@ -399,7 +401,7 @@ export const EXHIBITS = [
     quote: { text: 'The number of aliens of any nationality who may be admitted … shall be limited to 3 per centum of the number of foreign-born persons of such nationality resident in the United States as determined by the United States census of 1910.', who: 'Emergency Quota Act, May 19, 1921, sec. 2' },
     source: 'Emergency Quota Act of 1921 (42 Stat. 5); Library of Congress via Wikimedia Commons.' },
 
-  { id: 'act24', room: 'w2', at: [24, 15, 'S'], fx: [7], kind: 'Primary source · newspaper', eq: ['A2', 'D2'], title: 'The Immigration Act of 1924', date: '1924',
+  { id: 'act24', audio: 'assets/audio/tour/act24.m4a', room: 'w2', at: [24, 15, 'S'], fx: [7], kind: 'Primary source · newspaper', eq: ['A2', 'D2'], title: 'The Immigration Act of 1924', date: '1924',
     img: 'America of the melting pot comes to end.png',
     caption: 'New York Times coverage of the 1924 Immigration Act.',
     body: [
@@ -413,7 +415,7 @@ export const EXHIBITS = [
     chart: { title: 'Immigration Shut Down', date: '1921–1926', unit: 'thousand immigrants', groups: ['1921', '1922', '1923', '1924', '1925', '1926'], series: [{ name: 'Immigrants admitted', values: [805, 310, 523, 707, 294, 304] }] },
     source: 'Immigration Act of 1924 (43 Stat. 153); Annual Reports of the Commissioner General of Immigration, 1921–1926; Wikimedia Commons.' },
 
-  { id: 'svfilm', room: 'w2', at: [27, 15, 'S'], fx: [16], kind: 'Film', eq: ['A2', 'D2'], title: 'The World Protests', date: '1921–1927',
+  { id: 'svfilm', audio: 'assets/audio/tour/svfilm.m4a', room: 'w2', at: [27, 15, 'S'], fx: [16], kind: 'Film', eq: ['A2', 'D2'], title: 'The World Protests', date: '1921–1927',
     video: 'assets/video/sacco-vanzetti.mp4', img: 'Save Sacco and Vanzetti.jpg',
     caption: 'The funeral procession for Sacco and Vanzetti, Hanover Street, Boston, August 28, 1927 (silent newsreel).',
     body: [
@@ -425,7 +427,7 @@ export const EXHIBITS = [
       'Two perspectives on the same trial (D2).'],
     source: '1927 newsreel footage (public domain), via the Internet Archive; Wikimedia Commons.' },
 
-  { id: 'gate', room: 'w2', at: [30, 15, 'S'], fx: [7, 10, 16], kind: 'Political cartoon', eq: ['A1', 'D2'], title: '"Close the Gate"', date: 'July 1919',
+  { id: 'gate', audio: 'assets/audio/tour/gate.m4a', room: 'w2', at: [30, 15, 'S'], fx: [7, 10, 16], kind: 'Political cartoon', eq: ['A1', 'D2'], title: '"Close the Gate"', date: 'July 1919',
     img: 'Close the gate - First Red Scare political cartoon.jpg',
     caption: '"Close the Gate," Chicago Tribune, 1919. A bomb-carrying "undesirable" slips under the gate.',
     body: [
@@ -439,7 +441,7 @@ export const EXHIBITS = [
     source: 'Chicago Tribune, 1919; Wikimedia Commons (public domain).' },
 
   // ───────────── SECRET · THE HIDEOUT (off Room 2's north wall): a radical print shop ─────────────
-  { id: 'mimeo', room: 'nook', centerpiece: 'mimeo', fx: [16], kind: 'Object', eq: ['A1'], title: 'The Hidden Press', date: '1918–1920',
+  { id: 'mimeo', audio: 'assets/audio/tour/mimeo.m4a', room: 'nook', centerpiece: 'mimeo', fx: [16], kind: 'Object', eq: ['A1'], title: 'The Hidden Press', date: '1918–1920',
     body: [
       'Radicals could not buy newspaper ads, so they made their own.',
       'A stencil copier like this mimeograph could turn out thousands of leaflets in a back room, cheaply and quietly.',
@@ -451,7 +453,7 @@ export const EXHIBITS = [
     quote: { text: 'The best test of truth is the power of the thought to get itself accepted in the competition of the market.', who: 'Justice Oliver Wendell Holmes, dissenting in Abrams v. United States (1919)' },
     source: 'Abrams v. United States, 250 U.S. 616 (1919) (Holmes, J., dissenting).' },
 
-  { id: 'raids', room: 'nook', at: [27, 2, 'N'], fx: [17], kind: 'Primary source · newspaper', eq: ['A1', 'A2'], title: '"Deportation for All Radicals"', date: 'November 8, 1919',
+  { id: 'raids', audio: 'assets/audio/tour/raids.m4a', room: 'nook', at: [27, 2, 'N'], fx: [17], kind: 'Primary source · newspaper', eq: ['A1', 'A2'], title: '"Deportation for All Radicals"', date: 'November 8, 1919',
     img: 'The Evening World November 8 1919.jpg',
     caption: 'The Evening World (New York), November 8, 1919.',
     body: [
@@ -462,7 +464,7 @@ export const EXHIBITS = [
       'Owning the wrong literature, or belonging to the wrong group, was often the only charge.'],
     source: 'The Evening World, 8 Nov. 1919; Wikimedia Commons (public domain).' },
 
-  { id: 'manifesto', room: 'nook', at: [26, 2, 'W'], fx: [17], kind: 'Primary source · pamphlet', eq: ['A1'], title: '"Deportation: Its Meaning and Menace"', date: 'December 1919',
+  { id: 'manifesto', audio: 'assets/audio/tour/manifesto.m4a', room: 'nook', at: [26, 2, 'W'], fx: [17], kind: 'Primary source · pamphlet', eq: ['A1'], title: '"Deportation: Its Meaning and Menace"', date: 'December 1919',
     img: 'Alexander Berkman and Emma Goldman - Deportation, Its Meaning and Menance - 1919.djvu',
     caption: 'Pamphlet by Alexander Berkman and Emma Goldman, Ellis Island, December 1919.',
     body: [
@@ -473,7 +475,7 @@ export const EXHIBITS = [
       'Pamphlets like this one were exactly what agents seized in the raids.'],
     source: 'Berkman, Alexander, and Emma Goldman. Deportation: Its Meaning and Menace, 1919; Wikimedia Commons (public domain).' },
 
-  { id: 'ellis', room: 'nook', at: [28, 2, 'E'], fx: [17], kind: 'Photograph', eq: ['A1', 'A2'], title: 'Waiting at Ellis Island', date: 'January 3, 1920',
+  { id: 'ellis', audio: 'assets/audio/tour/ellis.m4a', room: 'nook', at: [28, 2, 'E'], fx: [17], kind: 'Photograph', eq: ['A1', 'A2'], title: 'Waiting at Ellis Island', date: 'January 3, 1920',
     img: 'Radicals awaiting deportation.jpg',
     caption: 'People arrested in the January 1920 raids wait at Ellis Island for deportation hearings.',
     body: [
@@ -604,7 +606,7 @@ export const EXHIBITS = [
     source: 'Library of Congress via Wikimedia Commons (public domain).' },
 
   // ───────────── ROOM 4 · GITLOW ─────────────
-  { id: 'press', room: 'w4', centerpiece: 'press', fx: [16], kind: 'Object', eq: ['A1', 'A2'], title: 'The Printing Press', date: '1919',
+  { id: 'press', audio: 'assets/audio/tour/press.m4a', room: 'w4', centerpiece: 'press', fx: [16], kind: 'Object', eq: ['A1', 'A2'], title: 'The Printing Press', date: '1919',
     body: [
       'In 1919, Benjamin Gitlow helped print and distribute 16,000 copies of the "Left Wing Manifesto."',
       'It ran in a socialist newspaper called The Revolutionary Age.',
@@ -614,7 +616,7 @@ export const EXHIBITS = [
       'The question in this room: can the government punish you for printing an idea, before anyone acts on it?'],
     source: 'Gitlow v. New York, 268 U.S. 652 (1925).' },
 
-  { id: 'gitlow', room: 'w4', at: [46, 7, 'N'], fx: [16], kind: 'Portrait', eq: ['A1', 'A2'], title: 'Who Was Benjamin Gitlow?', date: '1919',
+  { id: 'gitlow', audio: 'assets/audio/tour/gitlow.m4a', room: 'w4', at: [46, 7, 'N'], fx: [16], kind: 'Portrait', eq: ['A1', 'A2'], title: 'Who Was Benjamin Gitlow?', date: '1919',
     img: 'Benjamin Gitlow 1924 Edit.jpg',
     caption: 'Benjamin Gitlow, c. 1924–25.',
     body: [
@@ -626,7 +628,7 @@ export const EXHIBITS = [
       'He was convicted under New York\'s Criminal Anarchy Law.'],
     source: 'Gitlow v. New York, 268 U.S. 652 (1925); Wikimedia Commons (public domain).' },
 
-  { id: 'schenck', room: 'w4', at: [49, 7, 'N'], fx: [16], kind: 'Primary source · leaflet', eq: ['A1'], title: 'Before Gitlow: Schenck', date: '1919',
+  { id: 'schenck', audio: 'assets/audio/tour/schenck.m4a', room: 'w4', at: [49, 7, 'N'], fx: [16], kind: 'Primary source · leaflet', eq: ['A1'], title: 'Before Gitlow: Schenck', date: '1919',
     img: 'Schenck v. United States Leaflet (Obverse).jpg',
     caption: 'The anti-draft leaflet at the center of Schenck v. United States.',
     body: [
@@ -639,7 +641,7 @@ export const EXHIBITS = [
     quote: { text: 'The most stringent protection of free speech would not protect a man in falsely shouting fire in a theatre and causing a panic.', who: 'Justice Oliver Wendell Holmes, Schenck v. United States (1919)' },
     source: 'Schenck v. United States, 249 U.S. 47 (1919); National Archives via Wikimedia Commons.' },
 
-  { id: 'anarchylaw', room: 'w4', at: [52, 7, 'N'], fx: [16], kind: 'Political cartoon', eq: ['A1', 'D2'], title: 'Words as a Crime', date: '1919',
+  { id: 'anarchylaw', audio: 'assets/audio/tour/anarchylaw.m4a', room: 'w4', at: [52, 7, 'N'], fx: [16], kind: 'Political cartoon', eq: ['A1', 'D2'], title: 'Words as a Crime', date: '1919',
     img: 'Satterfield- Bolsheviks of the garden.jpg',
     caption: '"Bolsheviks of the Garden," Bob Satterfield, 1919. Uncle Sam hoes out radical "pests."',
     body: [
@@ -652,7 +654,7 @@ export const EXHIBITS = [
     quote: { text: 'Criminal anarchy is the doctrine that organized government should be overthrown by force or violence … The advocacy of such doctrine either by word of mouth or writing is a felony.', who: 'New York Criminal Anarchy Law, 1902 (Penal Law §§160–161)' },
     source: 'N.Y. Penal Law §§160–161, as quoted in Gitlow v. New York; Satterfield, 1919, via Wikimedia Commons.' },
 
-  { id: 'decision', room: 'w4', at: [46, 15, 'S'], fx: [16], kind: 'Portrait', eq: ['A1', 'A2'], title: 'The Decision: June 8, 1925', date: '7–2',
+  { id: 'decision', audio: 'assets/audio/tour/decision.m4a', room: 'w4', at: [46, 15, 'S'], fx: [16], kind: 'Portrait', eq: ['A1', 'A2'], title: 'The Decision: June 8, 1925', date: '7–2',
     img: 'Justice Edward Terry Sanford LCCN2016849750.jpg',
     caption: 'Justice Edward Terry Sanford, who wrote the majority opinion, 1924.',
     body: [
@@ -665,7 +667,7 @@ export const EXHIBITS = [
     quote: { text: 'We may and do assume that freedom of speech and of the press … are among the fundamental personal rights and "liberties" protected by the due process clause of the Fourteenth Amendment from impairment by the States.', who: 'Justice Edward Sanford, Gitlow v. New York (1925)' },
     source: 'Gitlow v. New York, 268 U.S. 652 (1925); Library of Congress via Wikimedia Commons.' },
 
-  { id: 'holmes', room: 'w4', at: [49, 15, 'S'], fx: [16], kind: 'Portrait', eq: ['D2'], title: 'The Dissent', date: '1925',
+  { id: 'holmes', audio: 'assets/audio/tour/holmes.m4a', room: 'w4', at: [49, 15, 'S'], fx: [16], kind: 'Portrait', eq: ['D2'], title: 'The Dissent', date: '1925',
     img: 'HOLMES, OLIVER W. JUSTICE (cropped).jpg',
     caption: 'Justice Oliver Wendell Holmes Jr.',
     body: [
@@ -677,7 +679,7 @@ export const EXHIBITS = [
     quote: { text: 'Every idea is an incitement. It offers itself for belief and if believed it is acted on unless some other belief outweighs it.', who: 'Justice Holmes, dissenting, Gitlow v. New York (1925)' },
     source: 'Gitlow v. New York (1925), Holmes dissenting; Library of Congress via Wikimedia Commons.' },
 
-  { id: 'legacy', room: 'w4', at: [52, 15, 'S'], fx: [16], kind: 'Photograph', eq: ['A1', 'A2'], title: 'Legacy: Incorporation', date: '1925 → today',
+  { id: 'legacy', audio: 'assets/audio/tour/legacy.m4a', room: 'w4', at: [52, 15, 'S'], fx: [16], kind: 'Photograph', eq: ['A1', 'A2'], title: 'Legacy: Incorporation', date: '1925 → today',
     img: 'The Supreme Court of the United States in 1923.jpg',
     caption: 'The Supreme Court in 1923 - the same nine justices who decided Gitlow two years later.',
     body: [
@@ -689,7 +691,7 @@ export const EXHIBITS = [
     list: { title: 'One case, a chain reaction', items: ['1925 Gitlow v. New York - free speech', '1931 Near v. Minnesota - free press', '1940 Cantwell v. Connecticut - free exercise of religion', '1961 Mapp v. Ohio - no unreasonable search and seizure', '1963 Gideon v. Wainwright - the right to a lawyer', '1969 Brandenburg v. Ohio - only "imminent lawless action" can be punished'] },
     source: 'Near v. Minnesota (1931); Brandenburg v. Ohio (1969); Savvas, Topic 12.6; Wikimedia Commons.' },
 
-  { id: 'brandeis', room: 'w4', at: [53, 8, 'E'], fx: [16], kind: 'Portrait', eq: ['A1', 'D2'], title: 'Louis Brandeis: More Speech', date: '1927',
+  { id: 'brandeis', audio: 'assets/audio/tour/brandeis.m4a', room: 'w4', at: [53, 8, 'E'], fx: [16], kind: 'Portrait', eq: ['A1', 'D2'], title: 'Louis Brandeis: More Speech', date: '1927',
     img: 'Louis Brandeis, head-and-shoulders studio portrait, facing front LCCN2004673443.jpg',
     caption: 'Justice Louis D. Brandeis, 1916.',
     body: [

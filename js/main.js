@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.21';
-import { IMAGES } from './images.js?v=1.21';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=1.22';
+import { IMAGES } from './images.js?v=1.22';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -1617,7 +1617,7 @@ function openExhibit(ex, autoplay = false) {
   if (ex.quote) extra += `<blockquote>“${esc(ex.quote.text)}”<cite>- ${esc(ex.quote.who)}</cite></blockquote>`;
   if (ex.chart) extra += chartHTML(ex.chart);
   if (ex.list) extra += `<div class="listbox"><h4>${esc(ex.list.title)}</h4><ul>${ex.list.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
-  if (ex.fx) extra += `<div class="effacts"><h4>WWI Effact${ex.fx.length > 1 ? 's' : ''}</h4>${ex.fx.map((n) => `<p><b>#${n}</b>${esc(EFFACTS[n - 1])}</p>`).join('')}</div>`;
+  if (ex.fx) extra += `<div class="effacts"><h4>WWI Effact${ex.fx.length > 1 ? 's' : ''}</h4>${ex.fx.map((n) => `<p>${EFFACT_AUDIO[n] ? `<button type="button" class="fxplay" data-n="${n}" aria-label="Play the reading of Effact ${n}" title="Listen"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></button>` : ''}<b>#${n}</b>${esc(EFFACTS[n - 1])}</p>`).join('')}</div>`;
   if (ex.answers) extra += ex.answers.map((a) => `<div class="eqa"><div class="eqa-h"><span class="eq">EQ ${a.eq}</span><p>${esc(EQ[a.eq])}</p></div><p class="ans">${esc(a.answer)}</p><ul>${a.evidence.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
   if (ex.recap) extra += `<div class="recap">${ex.recap.map(([rk, t]) => `<div><b>${esc(ROOMS[rk].num)} · SWBAT ${ROOMS[rk].swbat}</b><h4>${esc(ROOMS[rk].name)}</h4><p>${esc(t)}</p></div>`).join('')}</div>${visitHTML()}`;
   if (ex.station === 'download') extra += `<div class="dl"><div><h4>Download all panels</h4><p>Every exhibit's reading with its picture, film still or 3D artifact, plus quotes, data and Effacts, organized by SWBAT. Black and white, ready to print.</p><button type="button" class="btn" id="dl-panels">Download PDF</button></div><div><h4>Download all MCQs</h4><p>All ${Object.values(TESTS).reduce((n, q) => n + q.length, 0) + TOKENS.length} questions: every room test, the final test and the token questions.</p><label class="chk"><input type="checkbox" id="dl-key" checked> Include the answer key</label><button type="button" class="btn" id="dl-mcq">Download PDF</button></div></div>`;
@@ -1646,7 +1646,17 @@ function roomTour(rk) {
 }
 const narr = new Audio(); narr.preload = 'metadata'; let narrFor = null;
 const mmss = (t) => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}` : '0:00';
-function tourOff() { $('#tour').classList.remove('on'); narr.pause(); }
+function tourOff() { $('#tour').classList.remove('on'); narr.pause(); fxAud.pause(); }
+// a recorded reading of a WWI Effact plays from the small button in the popup's Effacts box (it and the narration take turns)
+const fxAud = new Audio(); fxAud.preload = 'none';
+fxAud.addEventListener('play', () => { narr.pause(); fxBtns(); }); fxAud.addEventListener('pause', fxBtns); fxAud.addEventListener('ended', fxBtns);
+function fxBtns() { $('#panel').querySelectorAll('.fxplay').forEach((b) => b.classList.toggle('on', !fxAud.paused && fxAud.dataset.n === b.dataset.n)); }
+$('#panel').addEventListener('click', (e) => {
+  const b = e.target.closest('.fxplay'); if (!b) return;
+  if (!fxAud.paused && fxAud.dataset.n === b.dataset.n) { fxAud.pause(); return; }
+  if (fxAud.dataset.n !== b.dataset.n) { fxAud.src = EFFACT_AUDIO[b.dataset.n]; fxAud.dataset.n = b.dataset.n; } else fxAud.currentTime = fxAud.ended ? 0 : fxAud.currentTime;
+  fxAud.play().catch(() => { });
+});
 function tourOn(ex, autoplay) {
   const list = TOUR_ROOMS.includes(ex.room) ? roomTour(ex.room) : [], i = list.indexOf(ex), el = $('#tour');
   if (i < 0) return;
@@ -1658,7 +1668,7 @@ function tourOn(ex, autoplay) {
   el.classList.add('on'); tourPlaying();
   if (autoplay && ex.audio) narrPlay();
 }
-function narrPlay() { narr.play().then(() => $('#tour').classList.add('started')).catch(() => { }); }
+function narrPlay() { fxAud.pause(); narr.play().then(() => $('#tour').classList.add('started')).catch(() => { }); }
 function tourPlaying() { $('#tour').classList.toggle('playing', !narr.paused); }
 function tourTime() {
   const d = narr.duration, t = narr.currentTime || 0, el = $('#tour');
@@ -1982,7 +1992,7 @@ function updateSound() {
   if (R === 'speak') { jazz = 0.55; cut = 16000; crackle = 0.1; }
   if (R === 'nook') { jazz = 0.05; cut = 450; }
   if (gameMode) { proj = 0.3; jazz *= 0.6; }
-  const pv = modalOpen && $('#panel video'), duck = (pv && !pv.paused) || !narr.paused ? 0.1 : modalOpen ? 0.7 : 1;
+  const pv = modalOpen && $('#panel video'), duck = (pv && !pv.paused) || !narr.paused || !fxAud.paused ? 0.1 : modalOpen ? 0.7 : 1;
   const set = (k, v) => SND.tracks[k]?.gain.gain.setTargetAtTime(v * duck, now, 0.35);
   set('jazz', jazz); set('crackle', crackle); set('room', room); set('proj', proj);
   SND.filter?.frequency.setTargetAtTime(cut, now, 0.4);
