@@ -74,6 +74,8 @@ Debug helpers in the browser console: `__museum.at(x, z, yaw, pitch)`, `__museum
    ```
    You get a public link like `https://<project>.web.app`. That's what the class opens.
 
+**Guided tour narration:** each exhibit's recording lives in `assets/audio/tour/<exhibit id>.m4a` and is linked by the `audio` field on that exhibit in `js/content.js`. To add one: copy the file in under the exhibit's id and add `audio: 'assets/audio/tour/<id>.m4a',` to that exhibit. Record in the popup's numbering ("Room 1 · 3 of 11"), where the centerpiece is always last.
+
 **Who won the tokens?** The token hunt resets every day at 12 AM (each visitor's local midnight). Firebase console → Realtime Database → `tokens/<YYYY-MM-DD>/t1 … t5` holds each day's first collector of each token; `finds/<YYYY-MM-DD>/` lists everyone who collected each one that day, with timestamps.
 
 ---

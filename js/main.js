@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.20';
-import { IMAGES } from './images.js?v=1.20';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.21';
+import { IMAGES } from './images.js?v=1.21';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -12,7 +12,7 @@ let TOUCH = false;
 function enableTouch(e) {
   if (TOUCH) return; TOUCH = true; document.body.classList.add('touch'); showPause(false); lookHint(false);
   // a touchscreen tap on a computer switches to touch mode too: say so, and how to get back
-  if ((e?.type === 'touchstart' || e?.pointerType === 'touch') && matchMedia('(any-pointer: fine)').matches) toast('Touch mode on · press <b>H</b> to go back to mouse & keyboard', 4200);
+  if ((e?.type === 'touchstart' || e?.pointerType === 'touch') && matchMedia('(any-pointer: fine)').matches) toast('Touch mode on · press <b>H</b> (or just use W A S D) to go back to mouse & keyboard', 4200);
 }
 addEventListener('touchstart', enableTouch, { once: true, passive: true });
 function disableTouch() {
@@ -1064,6 +1064,7 @@ function buildCenterpiece(ex) {
   let footprint = 2.2, lectern = [-3.1, 0];
   ({ train: buildTrain, ark: buildArk, scales: buildScales, press: buildPress, still: buildStill, mimeo: buildMimeo })[ex.centerpiece](model, (f, l) => { footprint = f; if (l) lectern = l; });
   cpModels.set(ex, model); // the popup's 3D viewer shows a copy of it
+  { const l = Math.hypot(lectern[0], lectern[1]) || 1, k = (l + 1.3) / l; ex._stand = { x: cx + lectern[0] * k, z: cz + lectern[1] * k, cx, cz }; } // the guided tour stands you here
   if (TESTS[ex.room]) { // a floating QUIZ tag, like a player's name tag, marks every centerpiece that holds a room test
     grp.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(model), mid = bb.getCenter(new THREE.Vector3()), top = bb.max.y + 0.75;
     const tag = makeLabel('QUIZ'); tag.scale.set(2.4, 0.6, 1); tag.position.set(mid.x - grp.position.x, top, mid.z - grp.position.z); grp.add(tag); quizTags.push(tag);
@@ -1458,14 +1459,17 @@ function hitPlayer(id) {
   const dx = o.grp.position.x - player.x, dz = o.grp.position.z - player.z, d = Math.hypot(dx, dz) || 1;
   if (d - BEAN_R > HIT_REACH + 0.6) { if (performance.now() - lastFar > 1600) { lastFar = performance.now(); toast(`Get closer to hit ${esc(o.data.name || 'them')}`, 1600); } return; } // same reach as the hover prompt (measured to their body, not their middle)
   const now = performance.now(); if (now - lastHit < HIT_COOLDOWN) return; lastHit = now;
-  o.hitT = animT; o.kx = dx / d * HIT_PUSH; o.kz = dz / d * HIT_PUSH; // on your screen they slide back right away, the same shove their own page gives them
+  o.hitT = animT; o.kx = dx / d * HIT_PUSH; o.kz = dz / d * HIT_PUSH; o.holdUntil = performance.now() + 4000; o.holdT = o.data.t || 0; // keep them where they flew until their own page reports the new spot // on your screen they slide back right away, the same shove their own page gives them
   burst(new THREE.Vector3(o.grp.position.x - dx / d * 0.4, 1.3, o.grp.position.z - dz / d * 0.4), 0xfff0c0, 24); thwack();
   if (db) db.ref('hits/' + id).push({ from: uid, name: me.name, dx: +(dx / d).toFixed(3), dz: +(dz / d).toFixed(3), t: Date.now() }).catch(() => { });
 }
 function gotHit(h) {
   if (!h || Math.abs(Date.now() - (h.t || 0)) > 15000) return; // ignore hits left over from long ago
   player.kx += (h.dx || 0) * HIT_PUSH; player.kz += (h.dz || 0) * HIT_PUSH;
-  startKnockback();
+  // a window that's in the background (or just not the one you're using) gets its timers slowed down by the browser,
+  // so there the whole slide is worked out at once and the landing spot is sent straight away; in front, you watch it slide
+  if (document.hidden || !document.hasFocus()) { for (let i = 0; i < 120 && (player.kx || player.kz); i++) knockback(1 / 60); player.kx = player.kz = 0; lastSent.t = 0; netTick(performance.now()); }
+  else startKnockback();
   player.shake = 1; thwack(); $('#hitfx').classList.remove('on'); void $('#hitfx').offsetWidth; $('#hitfx').classList.add('on');
   toast(`<b>${esc(h.name || 'Someone')}</b> hit you!`, 1800);
 }
@@ -1485,7 +1489,8 @@ function upsertOther(id, p) {
     o = { grp, data: p, tx: p.x, tz: p.z, ry: p.ry || 0, phase: Math.random() * 6, hitT: -9 }; grp.position.set(p.x, 0, p.z); others.set(id, o);
     grp.traverse((m) => { if (m.isMesh) { m.userData.player = id; interactables.push(m); } }); // click / tap someone to hit them
   }
-  o.data = p; o.tx = p.x; o.tz = p.z; o.ry = p.ry || 0;
+  if (o.holdUntil && performance.now() < o.holdUntil && (p.t || 0) <= o.holdT) { o.data = p; return; } // an old position from before the hit: don't pull them back
+  o.holdUntil = 0; o.data = p; o.tx = p.x; o.tz = p.z; o.ry = p.ry || 0;
 }
 let lastSent = { x: 0, z: 0, ry: 0, t: 0 };
 function netTick(now) {
@@ -1552,6 +1557,7 @@ function roomBanner(rk) {
   $('#room-chip').innerHTML = `<span>${esc(r.num)}</span>${esc(r.name)}`;
   const b = $('#banner'); b.querySelector('small').textContent = r.num; b.querySelector('h1').textContent = r.name; b.querySelector('em').textContent = r.blurb || '';
   b.querySelector('.bhint').textContent = TOUCH ? 'Tap anywhere to dismiss' : 'Press B or click anywhere to dismiss';
+  const bt = $('#btour'); bt.hidden = !TOUR_ROOMS.includes(rk); bt.querySelector('span').textContent = TOUCH ? 'Tap here for a guided tour of this room' : 'for a guided tour of this room';
   const sw = b.querySelector('.swbat'); sw.hidden = !r.swbat; if (r.swbat) sw.innerHTML = `<b>SWBAT ${r.swbat}</b>${esc(SWBATS[r.swbat - 1])}`;
   $('#btab span').textContent = (/^Room/.test(r.num) ? r.num : r.short) + (r.swbat ? ` · SWBAT ${r.swbat}` : '');
   bannerRoom = rk; showBanner();
@@ -1570,16 +1576,17 @@ function showBanner() {
 function hideBanner() { clearTimeout(bannerTimer); if (!$('#banner').classList.contains('show')) return; $('#banner').classList.remove('show'); $('#btab').classList.add('show'); }
 addEventListener('pointerdown', (e) => { if (e.target.closest?.('#bclose, #btab')) return; if ($('#banner').classList.contains('show') && performance.now() - bannerAt > 1000) hideBanner(); }, true);
 $('#bclose').addEventListener('click', (e) => { e.stopPropagation(); hideBanner(); });
+$('#btour').addEventListener('click', (e) => { e.stopPropagation(); hideBanner(); startTour(); });
 $('#btab').addEventListener('click', (e) => { e.stopPropagation(); showBanner(); });
 
 // Popup card: centered, see-through blurred background, media on top of the text
 function openPanel(html, size = '') {
-  modalOpen = true; document.exitPointerLock?.();
+  modalOpen = true; document.exitPointerLock?.(); tourOff();
   const p = $('#panel'); p.className = 'panel ' + size; p.innerHTML = html; p.scrollTop = 0;
   $('#modal').classList.add('show');
 }
 function closePanel(relock) {
-  if (!modalOpen) return; modalOpen = false; V.on = false; $('#modal').classList.remove('show');
+  if (!modalOpen) return; modalOpen = false; V.on = false; $('#modal').classList.remove('show'); tourOff();
   setTimeout(() => { if (!modalOpen) $('#panel').querySelectorAll('iframe,video').forEach((x) => x.remove()); }, 300);
   openEx = null;
   if (relock) lock(() => lookHint(true)); else lookHint(true);
@@ -1599,7 +1606,7 @@ function creditsHTML() {
   return `<h3 class="bib-h">Images and films</h3><ol class="bib credits">${rows.join('')}</ol>`;
 }
 let openEx = null;
-function openExhibit(ex) {
+function openExhibit(ex, autoplay = false) {
   seenExhibits.add(ex.id); save(); updateHud();
   const eqs = (ex.eq || []).map((q) => `<span class="eq" title="${esc(EQ[q])}">EQ ${q}</span>`).join('');
   let extra = '';
@@ -1615,18 +1622,95 @@ function openExhibit(ex) {
   if (ex.recap) extra += `<div class="recap">${ex.recap.map(([rk, t]) => `<div><b>${esc(ROOMS[rk].num)} · SWBAT ${ROOMS[rk].swbat}</b><h4>${esc(ROOMS[rk].name)}</h4><p>${esc(t)}</p></div>`).join('')}</div>${visitHTML()}`;
   if (ex.station === 'download') extra += `<div class="dl"><div><h4>Download all panels</h4><p>Every exhibit's reading with its picture, film still or 3D artifact, plus quotes, data and Effacts, organized by SWBAT. Black and white, ready to print.</p><button type="button" class="btn" id="dl-panels">Download PDF</button></div><div><h4>Download all MCQs</h4><p>All ${Object.values(TESTS).reduce((n, q) => n + q.length, 0) + TOKENS.length} questions: every room test, the final test and the token questions.</p><label class="chk"><input type="checkbox" id="dl-key" checked> Include the answer key</label><button type="button" class="btn" id="dl-mcq">Download PDF</button></div></div>`;
   if (ex.effects) extra += `<div class="effects"><div><h4>Intended</h4><ul>${ex.effects.intended.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="un"><h4>Unintended</h4><ul>${ex.effects.unintended.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
-  const roomEx = EXHIBITS.filter((e) => e.room === ex.room && !(e.sign && !e.body)), idx = roomEx.indexOf(ex);
+  const roomEx = roomTour(ex.room), idx = roomEx.indexOf(ex);
   openPanel(`${mediaWithCTA(ex)}
     <div class="m-top"><span class="kind">${esc(ex.kind || '')}</span>${eqs}<span class="pos">${esc(ROOMS[ex.room].num)}${roomEx.length > 1 ? ` · ${idx + 1} of ${roomEx.length}` : ''}</span></div>
     <h2>${esc(ex.title)}</h2>${ex.date ? `<div class="date">${esc(ex.date)}</div>` : ''}
     <div class="m-text">${ex.body ? `<ul class="pts">${ex.body.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}${extra}${testCTA(ex)}${ex.source ? `<div class="src"><b>Source</b> ${esc(ex.source)}</div>` : ''}</div>
-    <div class="m-bar"><span class="hint">${closeHint()}</span></div>`, ex.bibliography || ex.answers || ex.recap ? 'wide' : '');
-  openEx = ex; if ($('#panel .viewer3d')) openViewer(ex);
+    <div class="m-bar"><span class="hint">${closeHint()}</span></div>`, (ex.bibliography || ex.answers || ex.recap ? 'wide' : '') + (TOUR_ROOMS.includes(ex.room) && idx >= 0 ? ' hastour' : ''));
+  openEx = ex; tourOn(ex, autoplay); if ($('#panel .viewer3d')) openViewer(ex);
   $('#dl-panels')?.addEventListener('click', () => savePDF('Roaring-Society-Panels.pdf', panelsDoc()));
   $('#dl-mcq')?.addEventListener('click', () => savePDF($('#dl-key').checked ? 'Roaring-Society-MCQs-with-Key.pdf' : 'Roaring-Society-MCQs.pdf', mcqDoc($('#dl-key').checked)));
   const wireTest = () => $('#panel').querySelectorAll('.testgo').forEach((b) => b.onclick = () => openQuiz(testKey(ex), ex)); wireTest();
   const vid = $('#panel video'); if (vid) { vid.volume = 0.9; vid.muted = !SND.on; vid.onerror = () => { ex._hasVideo = false; vid.closest('.media').outerHTML = mediaWithCTA(ex); wireTest(); }; }
 }
+// ── Guided tour: in each exhibit room the popup has back · play/pause · forward controls floating over its bottom edge.
+// The arrows step through the room in tour order (the centerpiece, which holds the room test, always last - there the
+// arrows fold into a QUIZ button) and glide you over to stand in front of each item; play / pause runs that item's recorded
+// narration (`audio` in content.js) with a seek bar above, and the music ducks under it. Items with no recording yet show a
+// faded play button. The Speakeasy is its own short tour. Space starts the tour when you're in one of these rooms.
+const TOUR_ROOMS = ['w1', 'w2', 'nook', 'w3', 'w4', 'w5', 'speak'];
+function roomTour(rk) {
+  const list = EXHIBITS.filter((e) => e.room === rk && !e.station && !(e.sign && !e.body));
+  return list.filter((e) => !e.centerpiece).concat(list.filter((e) => e.centerpiece));
+}
+const narr = new Audio(); narr.preload = 'metadata'; let narrFor = null;
+const mmss = (t) => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}` : '0:00';
+function tourOff() { $('#tour').classList.remove('on'); narr.pause(); }
+function tourOn(ex, autoplay) {
+  const list = TOUR_ROOMS.includes(ex.room) ? roomTour(ex.room) : [], i = list.indexOf(ex), el = $('#tour');
+  if (i < 0) return;
+  const quiz = !!testKey(ex) && i === list.length - 1;
+  el.querySelector('.tprev').disabled = i === 0; el.querySelector('.tnext').disabled = i === list.length - 1;
+  el.querySelector('.tnext').classList.remove('nudge'); el.classList.toggle('atquiz', quiz); el.classList.toggle('noaudio', !ex.audio);
+  const play = el.querySelector('.tplay'); play.title = ex.audio ? 'Play the narration' : 'Narration coming soon'; play.setAttribute('aria-disabled', !ex.audio);
+  if (narrFor !== ex) { narr.pause(); narrFor = ex; if (ex.audio) { narr.src = ex.audio; narr.load(); } else narr.removeAttribute('src'); el.classList.remove('started'); tourTime(); }
+  el.classList.add('on'); tourPlaying();
+  if (autoplay && ex.audio) narrPlay();
+}
+function narrPlay() { narr.play().then(() => $('#tour').classList.add('started')).catch(() => { }); }
+function tourPlaying() { $('#tour').classList.toggle('playing', !narr.paused); }
+function tourTime() {
+  const d = narr.duration, t = narr.currentTime || 0, el = $('#tour');
+  el.querySelector('.tcur').textContent = mmss(t); el.querySelector('.tdur').textContent = mmss(d);
+  if (!el.dataset.seeking) el.querySelector('.tscrub input').value = d ? Math.round(t / d * 1000) : 0;
+}
+narr.addEventListener('timeupdate', tourTime); narr.addEventListener('loadedmetadata', tourTime);
+narr.addEventListener('play', tourPlaying); narr.addEventListener('pause', tourPlaying);
+narr.addEventListener('ended', () => { tourPlaying(); $('#tour .tnext:not(:disabled)')?.classList.add('nudge'); }); // done: the forward button glows
+{
+  const el = $('#tour'), sk = el.querySelector('.tscrub input');
+  el.querySelector('.tplay').addEventListener('click', () => { if (!narrFor?.audio) { toast('Narration for this item is coming soon', 1800); return; } if (narr.paused) narrPlay(); else narr.pause(); });
+  el.querySelector('.tprev').addEventListener('click', () => tourStep(-1));
+  el.querySelector('.tnext').addEventListener('click', () => tourStep(1));
+  el.querySelector('.tquiz').addEventListener('click', () => { const ex = narrFor; if (ex && testKey(ex)) openQuiz(testKey(ex), ex); });
+  sk.addEventListener('input', () => { el.dataset.seeking = 1; if (narr.duration) { narr.currentTime = sk.value / 1000 * narr.duration; tourTime(); } });
+  sk.addEventListener('change', () => { delete el.dataset.seeking; });
+}
+// step to the previous / next item: the card cross-fades and you glide over to it (narration only starts when you press play)
+let tourBusy = 0;
+function tourStep(dir) {
+  if (performance.now() < tourBusy) return; // one step at a time (a second click mid-fade would skip an item)
+  const ex = openEx; if (!ex || !modalOpen) return; const list = roomTour(ex.room), to = list[list.indexOf(ex) + dir]; if (!to) return;
+  const p = $('#panel');
+  tourBusy = performance.now() + 320; glideTo(to); p.classList.add('swap');
+  setTimeout(() => { openExhibit(to); p.scrollTop = 0; requestAnimationFrame(() => p.classList.remove('swap')); }, 170);
+}
+// Space (or the banner's pill): start the tour at the room's first item
+function startTour() {
+  if (!joined || modalOpen || !TOUR_ROOMS.includes(player.room)) return false;
+  const first = roomTour(player.room)[0]; if (!first) return false;
+  hideBanner(); glideTo(first); openExhibit(first); return true;
+}
+// where to stand to look at an item: a few steps out from its wall (or just behind a centerpiece's lectern), facing it
+function standFor(ex) {
+  if (ex._stand) { const s = ex._stand; return { x: s.x, z: s.z, yaw: Math.atan2(s.x - s.cx, s.z - s.cz), pitch: -0.12 }; }
+  if (!ex.at) return null;
+  const w = wallPose(...ex.at), fx = Math.sin(w.rot), fz = Math.cos(w.rot);
+  for (const d of [2.9, 3.4, 2.4, 3.9]) { const x = w.pos.x + fx * d, z = w.pos.z + fz * d; if (!blocked(x, z)) return { x, z, yaw: w.rot, pitch: 0.22 }; }
+  return { x: player.x, z: player.z, yaw: Math.atan2(player.x - w.pos.x, player.z - w.pos.z), pitch: 0.22 };
+}
+let glide = null;
+function glideTo(ex) {
+  const s = standFor(ex); if (!s) return;
+  glide = { t0: performance.now(), dur: 750, x0: player.x, z0: player.z, y0: player.yaw, p0: player.pitch, s, dy: Math.atan2(Math.sin(s.yaw - player.yaw), Math.cos(s.yaw - player.yaw)) };
+}
+animated.push(() => {
+  if (!glide) return; const g = glide, u = Math.min(1, (performance.now() - g.t0) / g.dur), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  player.x = g.x0 + (g.s.x - g.x0) * e; player.z = g.z0 + (g.s.z - g.z0) * e; player.yaw = g.y0 + g.dy * e; player.pitch = g.p0 + (g.s.pitch - g.p0) * e; player.vx = player.vz = 0;
+  if (u >= 1) glide = null;
+});
+
 // ── Room tests (5 questions on each centerpiece) and the Final Room's final test: one question at a time,
 // feedback after each answer, then the score; the best score per test is kept (rs_tests) and shown on the Final summary.
 const testKey = (ex) => ex.station === 'test' ? 'final' : ex.centerpiece && TESTS[ex.room] ? ex.room : null;
@@ -1898,7 +1982,7 @@ function updateSound() {
   if (R === 'speak') { jazz = 0.55; cut = 16000; crackle = 0.1; }
   if (R === 'nook') { jazz = 0.05; cut = 450; }
   if (gameMode) { proj = 0.3; jazz *= 0.6; }
-  const pv = modalOpen && $('#panel video'), duck = (pv && !pv.paused) ? 0.1 : modalOpen ? 0.7 : 1;
+  const pv = modalOpen && $('#panel video'), duck = (pv && !pv.paused) || !narr.paused ? 0.1 : modalOpen ? 0.7 : 1;
   const set = (k, v) => SND.tracks[k]?.gain.gain.setTargetAtTime(v * duck, now, 0.35);
   set('jazz', jazz); set('crackle', crackle); set('room', room); set('proj', proj);
   SND.filter?.frequency.setTargetAtTime(cut, now, 0.4);
@@ -1963,14 +2047,21 @@ addEventListener('keydown', (e) => {
   if (!joined) return;
   if (e.code === 'KeyM' && !e.repeat) toggleSound();
   if (e.code === 'KeyH' && !e.repeat) disableTouch();
+  // in touch mode by accident (a tap on a touchscreen laptop)? Using the keyboard to move or act switches back to mouse & keyboard
+  if (TOUCH && !e.repeat && /^(Key[WASDEGMB]|Arrow|Space|Enter|NumpadEnter|Escape)/.test(e.code)) disableTouch();
   if (e.code === 'KeyB' && !e.repeat && bannerRoom && !modalOpen) { if ($('#banner').classList.contains('show')) hideBanner(); else showBanner(); }
   // paused: Esc does nothing - only a click unpauses (and re-locks the mouse)
   if (!modalOpen && $('#pause').classList.contains('show') && e.code === 'Escape') { e.preventDefault(); return; }
   // Esc never closes a popup (only × or a click outside does), and never pauses while one is open
   if (modalOpen) {
     if (e.code === 'Escape') e.preventDefault();
+    if ($('#tour').classList.contains('on') && !e.repeat) {
+      if (e.code === 'Space') { e.preventDefault(); $('#tour .tplay').click(); }
+      if (e.code === 'ArrowLeft') tourStep(-1); if (e.code === 'ArrowRight') tourStep(1);
+    }
     return;
   }
+  if (e.code === 'Space' && !e.repeat && startTour()) { e.preventDefault(); return; }
   keys[e.code] = true;
   if (e.code === 'KeyG') setGameMode(!gameMode);
   if (e.code === 'KeyE' || e.code === 'Enter') interact();
@@ -2000,7 +2091,7 @@ addEventListener('mouseup', () => {
 $('#pause').addEventListener('click', (e) => { if (e.target.closest('#pause-snd')) { toggleSound(); return; } showPause(false); lock(); });
 $('#snd').addEventListener('click', () => toggleSound());
 // clicking anywhere outside the card fades it out and drops you back into the museum
-$('#modal').addEventListener('mousedown', (e) => { if (!e.target.closest('#panel')) closePanel(true); });
+$('#modal').addEventListener('mousedown', (e) => { if (!e.target.closest('#panel, #tour')) closePanel(true); }); // the tour controls float just outside the card but belong to it
 
 let hover = null; const ray = new THREE.Raycaster(); ray.far = 7; const CENTER = new THREE.Vector2(0, 0);
 function updateHover() {

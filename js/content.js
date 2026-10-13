@@ -702,7 +702,7 @@ export const EXHIBITS = [
     source: 'Whitney v. California, 274 U.S. 357 (1927); Library of Congress via Wikimedia Commons.' },
 
   // ───────────── ROOM 5 · PROHIBITION ─────────────
-  { id: 'still', room: 'w5', centerpiece: 'still', fx: [20], kind: 'Object', eq: ['A1'], title: 'The Moonshine Still', date: '1920–1933',
+  { id: 'still', audio: 'assets/audio/tour/still.m4a', room: 'w5', centerpiece: 'still', fx: [20], kind: 'Object', eq: ['A1'], title: 'The Moonshine Still', date: '1920–1933',
     body: [
       'Prohibition did not stop Americans from making alcohol - it moved the factory into barns, basements and backwoods.',
       'A copper pot still like this heated a fermented mash of corn, sugar and water.',
@@ -715,7 +715,7 @@ export const EXHIBITS = [
       unintended: ['Home stills and bootleg liquor spread everywhere', 'Poisoned and badly made alcohol blinded and killed drinkers'] },
     source: 'Glencoe American Issues 21.7; Savvas, Topic 12.6.' },
 
-  { id: 'asl', room: 'w5', at: [57, 7, 'N'], fx: [19], kind: 'Photograph', eq: ['A1'], title: 'The Dry Crusade', date: '1874–1919',
+  { id: 'asl', audio: 'assets/audio/tour/asl.m4a', room: 'w5', at: [57, 7, 'N'], fx: [19], kind: 'Photograph', eq: ['A1'], title: 'The Dry Crusade', date: '1874–1919',
     img: 'Anti-Saloon League at White House, 1-16-24 LCCN2016848554.jpg',
     caption: 'An Anti-Saloon League delegation at the White House, January 16, 1924.',
     body: [
@@ -727,7 +727,7 @@ export const EXHIBITS = [
       'And many big brewers had German names.'],
     source: 'Glencoe American Issues 21.7 "The Impact of Prohibition"; Library of Congress via Wikimedia Commons.' },
 
-  { id: 'volstead', room: 'w5', at: [60, 7, 'N'], fx: [19], kind: 'Portrait', eq: ['A1'], title: 'The 18th Amendment & Volstead Act', date: '1919–1920',
+  { id: 'volstead', audio: 'assets/audio/tour/volstead.m4a', room: 'w5', at: [60, 7, 'N'], fx: [19], kind: 'Portrait', eq: ['A1'], title: 'The 18th Amendment & Volstead Act', date: '1919–1920',
     img: 'VOLSTEAD, ANDREW H. HONORABLE LCCN2016857711 (cropped).jpg',
     caption: 'Congressman Andrew Volstead of Minnesota.',
     body: [
@@ -739,7 +739,7 @@ export const EXHIBITS = [
       'There were loopholes for church wine and doctors\' prescriptions.'],
     source: 'U.S. Const. amend. XVIII; National Prohibition Act (1919); Library of Congress via Wikimedia Commons.' },
 
-  { id: 'pour', room: 'w5', at: [63, 7, 'N'], fx: [20], kind: 'Film', eq: ['A1'], title: 'Pouring It Out', date: '1920s',
+  { id: 'pour', audio: 'assets/audio/tour/pour.m4a', room: 'w5', at: [63, 7, 'N'], fx: [20], kind: 'Film', eq: ['A1'], title: 'Pouring It Out', date: '1920s',
     video: 'assets/video/prohibition-raid.mp4', img: '5 Prohibition Disposal(9) (cropped).jpg',
     caption: '"Capital Stirred by Biggest Hooch Raid," newsreel, Washington, D.C., 1923 (silent).',
     body: [
@@ -751,7 +751,7 @@ export const EXHIBITS = [
       'Others brought it in boats from the Caribbean.'],
     source: 'Glencoe American Issues 21.7; 1923 newsreel via the Internet Archive (public domain).' },
 
-  { id: 'wheeler', room: 'w5', at: [56, 8, 'W'], fx: [19], kind: 'Portrait', eq: ['A1'], title: 'Wayne Wheeler, the Dry Boss', date: '1920',
+  { id: 'wheeler', audio: 'assets/audio/tour/wheeler.m4a', room: 'w5', at: [56, 8, 'W'], fx: [19], kind: 'Portrait', eq: ['A1'], title: 'Wayne Wheeler, the Dry Boss', date: '1920',
     img: 'Wayne Bidwell Wheeler, half-length portrait (cropped).png',
     caption: 'Wayne B. Wheeler of the Anti-Saloon League, 1920.',
     body: [
@@ -763,7 +763,7 @@ export const EXHIBITS = [
       'Citizens\' groups shaping laws in the name of the common good (A1).'],
     source: 'Library of Congress via Wikimedia Commons (public domain); Daniel Okrent, Last Call (2010).' },
 
-  { id: 'lastlap', room: 'w5', at: [56, 14, 'W'], fx: [19], kind: 'Political cartoon', eq: ['A1', 'D2'], title: '"The Last Lap!"', date: 'January 2, 1918',
+  { id: 'lastlap', audio: 'assets/audio/tour/lastlap.m4a', room: 'w5', at: [56, 14, 'W'], fx: [19], kind: 'Political cartoon', eq: ['A1', 'D2'], title: '"The Last Lap!"', date: 'January 2, 1918',
     img: '"The Last Lap" ("Nationwide Prohibition") January 2, 1918 cartoon by Satterfield.jpg',
     caption: 'Bob Satterfield, January 2, 1918: the 18th Amendment heads to the state legislatures.',
     body: [
@@ -774,7 +774,7 @@ export const EXHIBITS = [
       'Most Americans in 1919 believed Prohibition would make the country healthier and safer.'],
     source: 'Bob Satterfield, 2 Jan. 1918; Wikimedia Commons (public domain).' },
 
-  { id: 'speakeasy', room: 'w5', at: [64, 8, 'E'], fx: [20], kind: 'Painting', eq: ['A1', 'D2'], title: 'The Speakeasy', date: '1925',
+  { id: 'speakeasy', audio: 'assets/audio/tour/speakeasy.m4a', room: 'w5', at: [64, 8, 'E'], fx: [20], kind: 'Painting', eq: ['A1', 'D2'], title: 'The Speakeasy', date: '1925',
     img: 'Speakeasy, by Guy Pene du Bois.png',
     caption: 'Speakeasy by Guy Pène du Bois, 1925.',
     body: [
@@ -787,7 +787,7 @@ export const EXHIBITS = [
       'There is one just off this room - look for a doorway on the south wall.'],
     source: 'Glencoe American Issues 21.7; Guy Pène du Bois via Wikimedia Commons (public domain).' },
 
-  { id: 'capone', room: 'w5', at: [57, 15, 'S'], fx: [20], kind: 'Photograph', eq: ['A1'], title: 'Al Capone and Organized Crime', date: '1925–1931',
+  { id: 'capone', audio: 'assets/audio/tour/capone.m4a', room: 'w5', at: [57, 15, 'S'], fx: [20], kind: 'Photograph', eq: ['A1'], title: 'Al Capone and Organized Crime', date: '1925–1931',
     img: 'Al Capone in 1930 (manually dusted).jpg',
     caption: 'Al Capone at the Chicago Detective Bureau, 1930.',
     body: [
@@ -800,7 +800,7 @@ export const EXHIBITS = [
       'He went to prison in 1931 for income-tax evasion.'],
     source: 'Savvas, Topic 12.6; Wikimedia Commons (public domain).' },
 
-  { id: 'effects', room: 'w5', at: [63, 15, 'S'], fx: [19, 20], kind: 'Political cartoon', eq: ['A1', 'D2'], title: 'Intended vs. Unintended Effects', date: 'August 26, 1923',
+  { id: 'effects', audio: 'assets/audio/tour/effects.m4a', room: 'w5', at: [63, 15, 'S'], fx: [19, 20], kind: 'Political cartoon', eq: ['A1', 'D2'], title: 'Intended vs. Unintended Effects', date: 'August 26, 1923',
     img: 'Too Many Holes to Watch-August 26, 1923 cartoon by Edwin Marcus.png',
     caption: '"Too Many Holes to Watch," Edwin Marcus, The New York Times, August 26, 1923. The Prohibition cat can\'t guard every rum-runner\'s hole along the Canadian border.',
     effects: { intended: ['Alcohol consumption dropped, especially early on', 'Deaths from liver disease and arrests for drunkenness fell', 'Supporters believed families and workplaces were safer'],
@@ -814,7 +814,7 @@ export const EXHIBITS = [
       'The A1 question in action: when does the government\'s idea of the common good justify limiting individual choices?'],
     source: 'Edwin Marcus, The New York Times, 26 Aug. 1923; Glencoe American Issues 21.7; Savvas, Topic 12.6.' },
 
-  { id: 'repeal', room: 'w5', at: [64, 14, 'E'], fx: [19, 24], kind: 'Photograph', eq: ['A1'], title: 'Repeal: The 21st Amendment', date: '1933',
+  { id: 'repeal', audio: 'assets/audio/tour/repeal.m4a', room: 'w5', at: [64, 14, 'E'], fx: [19, 24], kind: 'Photograph', eq: ['A1'], title: 'Repeal: The 21st Amendment', date: '1933',
     img: 'F.D. Roosevelt signing beer bill, March 22?, 1933 LCCN2016851306.jpg',
     caption: 'President Franklin D. Roosevelt signs the beer bill, March 1933.',
     body: [
@@ -828,7 +828,7 @@ export const EXHIBITS = [
     source: 'U.S. Const. amend. XXI; Library of Congress via Wikimedia Commons.' },
 
   // ───────────── SPEAKEASY ─────────────
-  { id: 'joe', room: 'speak', at: [57, 19, 'W'], fx: [20], kind: 'Photograph', eq: ['A1'], title: '"Joe Sent Me": Izzy and Moe', date: '1920–1925',
+  { id: 'joe', audio: 'assets/audio/tour/joe.m4a', room: 'speak', at: [57, 19, 'W'], fx: [20], kind: 'Photograph', eq: ['A1'], title: '"Joe Sent Me": Izzy and Moe', date: '1920–1925',
     img: 'Izzy Einstein and Moe Smith.jpg',
     caption: 'Former Prohibition agents Izzy Einstein (left) and Moe Smith share a legal toast, 1935.',
     body: [
@@ -841,7 +841,7 @@ export const EXHIBITS = [
       'In Game mode, look around - the bartender left something behind.'],
     source: 'Glencoe American Issues 21.7; Library of Congress via Wikimedia Commons (public domain).' },
 
-  { id: 'flappers', room: 'speak', at: [63, 19, 'E'], fx: [20], kind: 'Political cartoon', eq: ['D2'], title: '"What For?"', date: 'June 1, 1929',
+  { id: 'flappers', audio: 'assets/audio/tour/flappers.m4a', room: 'speak', at: [63, 19, 'E'], fx: [20], kind: 'Political cartoon', eq: ['D2'], title: '"What For?"', date: 'June 1, 1929',
     img: 'Bootlegger cartoon San Bernardino Sun, 1 June 1929.jpg',
     caption: 'San Bernardino Sun, June 1, 1929.',
     body: [

@@ -177,6 +177,31 @@ body.touch #btab kbd{display:none}
 #banner .swbat b{display:block;font-size:10.5px;letter-spacing:3px;color:var(--gold2);font-weight:600;margin-bottom:3px}
 #hitfx{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;box-shadow:inset 0 0 120px 30px rgba(200,40,30,.55)}#hitfx.on{animation:hitfx .5s ease-out}
 @keyframes hitfx{0%{opacity:1}100%{opacity:0}}
+#btour{display:inline-flex;white-space:nowrap;align-items:center;gap:10px;margin:14px auto 0;padding:8px 18px 8px 8px;border-radius:30px;border:1px solid rgba(240,210,140,.8);background:linear-gradient(180deg,rgba(233,201,122,.95),rgba(184,144,58,.95));color:#1a1206;font:600 14.5px Poppins,sans-serif;cursor:pointer;box-shadow:0 0 24px rgba(233,201,122,.35);animation:tpulse 2.2s ease-in-out infinite}
+#btour[hidden]{display:none}#banner.show #btour{pointer-events:auto}#btour:hover{filter:brightness(1.08)}
+#btour kbd{font:700 11px Poppins,sans-serif;letter-spacing:1.5px;padding:5px 10px;border-radius:20px;background:#1a1206;color:#f2d68e}
+body.touch #btour kbd{display:none}body.touch #btour{padding-left:18px}
+@keyframes tpulse{50%{box-shadow:0 0 40px rgba(233,201,122,.6)}}
+/* guided tour controls: back · play/pause · forward, floating over the middle of the popup's bottom edge */
+#tour{position:absolute;left:50%;bottom:-23px;transform:translateX(-50%) translateY(8px);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,1,.3,1)}
+#tour.on{opacity:1;transform:translateX(-50%);pointer-events:auto}
+#tour .tbtns{display:flex;align-items:center;gap:10px;padding:5px;border-radius:40px;background:rgba(14,16,24,.82);border:1px solid rgba(212,173,85,.5);backdrop-filter:blur(10px);box-shadow:0 8px 26px rgba(0,0,0,.45)}
+#tour .tb{width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,173,85,.45);background:rgba(255,255,255,.04);color:var(--cream);display:grid;place-items:center;padding:0;cursor:pointer;overflow:hidden;transition:opacity .3s,width .35s cubic-bezier(.4,0,.2,1),margin .35s,border-color .2s,background .2s,transform .15s}
+#tour .tb svg{width:16px;height:16px;fill:currentColor}#tour .tb:hover:not(:disabled){background:rgba(212,173,85,.22);color:#fff}#tour .tb:active:not(:disabled){transform:scale(.92)}
+#tour .tplay{width:46px;height:46px;background:linear-gradient(180deg,#e9c97a,#b8903a);border:none;color:#1a1206}#tour .tplay svg{width:20px;height:20px}#tour .tplay:hover:not(:disabled){background:linear-gradient(180deg,#f2d68e,#c49a42);color:#1a1206}
+#tour .tplay .i-pause,#tour.playing .tplay .i-play{display:none}#tour.playing .tplay .i-pause{display:block}
+#tour .tb:disabled{opacity:.28;cursor:default}#tour.noaudio .tplay{opacity:.35;filter:saturate(.3)}
+#tour .tquiz{width:0;padding:0;margin-left:-10px;height:36px;border-radius:20px;border:none;overflow:hidden;opacity:0;background:linear-gradient(180deg,#e9c97a,#b8903a);color:#1a1206;font:700 12.5px Poppins,sans-serif;letter-spacing:2.5px;cursor:pointer;white-space:nowrap;transition:width .4s cubic-bezier(.4,0,.2,1),padding .4s,margin .4s,opacity .3s}
+#tour.atquiz .tprev,#tour.atquiz .tnext{width:0;margin:0 -5px;opacity:0;border-width:0;pointer-events:none}
+#tour.atquiz .tquiz{width:92px;padding:0 14px;margin-left:0;opacity:1}#tour .tquiz:hover{filter:brightness(1.08)}
+#tour .tnext.nudge{animation:tnudge 1.4s ease-in-out infinite}@keyframes tnudge{50%{border-color:#f2d68e;box-shadow:0 0 14px rgba(242,214,142,.55)}}
+#tour .tscrub{display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:20px;background:rgba(14,16,24,.82);border:1px solid rgba(212,173,85,.35);backdrop-filter:blur(10px);font:500 11px Poppins,sans-serif;color:#cdbf9d;font-variant-numeric:tabular-nums;opacity:0;transform:translateY(6px);max-height:0;margin-bottom:-8px;overflow:hidden;transition:opacity .25s,transform .3s,max-height .3s,margin .3s}
+#tour.started .tscrub{opacity:1;transform:none;max-height:40px;margin-bottom:0}
+#tour .tscrub input{width:min(260px,40vw);accent-color:#d4ad55;height:4px;cursor:pointer}
+.panel.hastour{padding-bottom:40px}
+@media (max-height:500px){#tour{bottom:-8px;gap:4px}#tour .tbtns{gap:6px;padding:3px}#tour .tb{width:30px;height:30px}#tour .tplay{width:36px;height:36px}#tour.atquiz .tquiz{width:78px}#tour .tquiz{height:30px}#tour .tscrub{padding:3px 10px}.panel.hastour{padding-bottom:30px}}
+/* a guided-tour step: the card's contents cross-fade to the next item */
+#panel>*{transition:opacity .16s}#panel.swap>*{opacity:0}
 #banner .bhint{margin-top:12px;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,220,196,.6)}
 #banner .rule{width:220px;height:1px;margin:10px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 #toasts{position:fixed;top:64px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:30;pointer-events:none}
@@ -396,7 +421,7 @@ body.touch #stage canvas{touch-action:none}
 @media (orientation:portrait){body.touch #rotate{display:grid}}
 @media (max-width:760px){#hint{display:none}#minimap{width:160px;height:160px}.effects{grid-template-columns:1fr}}
 </style>
-<script src="js/config.js?v=1.20"></script>
+<script src="js/config.js?v=1.21"></script>
 <script defer src="vendor/firebase/firebase-app-compat.js"></script>
 <script defer src="vendor/firebase/firebase-auth-compat.js"></script>
 <script defer src="vendor/firebase/firebase-database-compat.js"></script>
@@ -479,7 +504,7 @@ body.touch #stage canvas{touch-action:none}
   <div class="pills"><div class="pill" id="snd" title="Music (M)">♪ Music <b>on</b></div><div class="pill" id="online">Solo mode</div><div class="pill">Exhibits <b id="seen-count">0</b></div><div class="pill" id="tok-pill" style="display:none">Tokens <b id="tok-count">0/5</b></div></div>
   <div id="crosshair"></div>
   <div id="prompt"></div>
-  <div id="banner"><button id="bclose" class="xbtn" aria-label="Close" title="Close"></button><small>Room</small><h1>Room</h1><div class="rule"></div><em></em><p class="swbat" hidden></p><p class="bhint"></p></div>
+  <div id="banner"><button id="bclose" class="xbtn" aria-label="Close" title="Close"></button><small>Room</small><h1>Room</h1><div class="rule"></div><em></em><p class="swbat" hidden></p><button type="button" id="btour" hidden><kbd>SPACE</kbd><span>Guided tour of this room</span></button><p class="bhint"></p></div>
   <button id="btab" title="Show the room banner"><span></span><i></i><kbd>B</kbd></button>
   <div id="hint"><kbd>WASD</kbd>move · <kbd>Click</kbd>open · <kbd>×</kbd>close · <kbd>G</kbd>game mode <span id="gm">● ON</span> · <kbd>M</kbd>music · <kbd>Esc</kbd>pause</div>
   <div id="joy"><i></i></div>
@@ -496,8 +521,11 @@ body.touch #stage canvas{touch-action:none}
   <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open an exhibit</td></tr><tr><td><kbd>×</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td><span id="pause-snd" style="cursor:pointer;text-decoration:underline dotted">Music on / off</span></td></tr></table>
 </div></div>
 
-<div id="modal"><div class="pwrap"><div id="panel" class="panel"></div><button id="pclose" class="xbtn" aria-label="Close" title="Close"></button></div></div>
+<div id="modal"><div class="pwrap"><div id="panel" class="panel"></div><button id="pclose" class="xbtn" aria-label="Close" title="Close"></button>
+  <div id="tour"><div class="tscrub"><span class="tcur">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Seek"><span class="tdur">0:00</span></div>
+    <div class="tbtns"><button type="button" class="tb tprev" aria-label="Previous item" title="Previous item"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5.6v12.8L9.6 12z"/></svg></button><button type="button" class="tb tplay" aria-label="Play the narration" title="Play the narration"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><button type="button" class="tb tnext" aria-label="Next item" title="Next item"><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM5 5.6l9.4 6.4L5 18.4z"/></svg></button><button type="button" class="tquiz" aria-label="Take the room test">QUIZ</button></div></div>
+</div></div>
 
-<script type="module" src="js/main.js?v=1.20"></script>
+<script type="module" src="js/main.js?v=1.21"></script>
 </body>
 </html>
