@@ -175,6 +175,8 @@ body.touch #btab kbd{display:none}
 #banner em{font-family:"Playfair Display",serif;font-style:italic;color:var(--gold2);font-size:19px;text-shadow:0 2px 12px rgba(0,0,0,.9)}
 #banner .swbat{max-width:560px;margin:12px auto 0;font-size:14px;line-height:1.5;color:#efe6d0;font-weight:300;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 #banner .swbat b{display:block;font-size:10.5px;letter-spacing:3px;color:var(--gold2);font-weight:600;margin-bottom:3px}
+#hitfx{position:fixed;inset:0;pointer-events:none;z-index:6;opacity:0;box-shadow:inset 0 0 120px 30px rgba(200,40,30,.55)}#hitfx.on{animation:hitfx .5s ease-out}
+@keyframes hitfx{0%{opacity:1}100%{opacity:0}}
 #banner .bhint{margin-top:12px;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,220,196,.6)}
 #banner .rule{width:220px;height:1px;margin:10px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 #toasts{position:fixed;top:64px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:30;pointer-events:none}
@@ -394,7 +396,7 @@ body.touch #stage canvas{touch-action:none}
 @media (orientation:portrait){body.touch #rotate{display:grid}}
 @media (max-width:760px){#hint{display:none}#minimap{width:160px;height:160px}.effects{grid-template-columns:1fr}}
 </style>
-<script src="js/config.js?v=1.19"></script>
+<script src="js/config.js?v=1.20"></script>
 <script defer src="vendor/firebase/firebase-app-compat.js"></script>
 <script defer src="vendor/firebase/firebase-auth-compat.js"></script>
 <script defer src="vendor/firebase/firebase-database-compat.js"></script>
@@ -407,6 +409,7 @@ body.touch #stage canvas{touch-action:none}
 </head>
 <body>
 <div id="stage"></div>
+<div id="hitfx"></div>
 <div id="credit">11-2 Team C - Manroop Khabra, Aarav Kumar, Siddharth Mirchandani, Malvika Mishra</div>
 <div id="film"></div>
 
@@ -495,6 +498,6 @@ body.touch #stage canvas{touch-action:none}
 
 <div id="modal"><div class="pwrap"><div id="panel" class="panel"></div><button id="pclose" class="xbtn" aria-label="Close" title="Close"></button></div></div>
 
-<script type="module" src="js/main.js?v=1.19"></script>
+<script type="module" src="js/main.js?v=1.20"></script>
 </body>
 </html>

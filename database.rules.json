@@ -26,6 +26,15 @@
           }
         }
       }
+    },
+    "hits": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$hid": {
+          ".write": "auth != null && ((!data.exists() && newData.child('from').val() === auth.uid) || (auth.uid === $uid && !newData.exists()))",
+          ".validate": "!newData.exists() || (newData.hasChildren(['from','name','dx','dz','t']) && newData.child('name').isString() && newData.child('dx').isNumber() && newData.child('dz').isNumber())"
+        }
+      }
     }
   }
 }

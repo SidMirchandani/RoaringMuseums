@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.19';
-import { IMAGES } from './images.js?v=1.19';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, TESTS } from './content.js?v=1.20';
+import { IMAGES } from './images.js?v=1.20';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -879,7 +879,7 @@ function finalStations() {
     const sc = canvasTex(drawStationSign({ bib: 'Bib', test: 'Test', eqs: 'EQs', final: 'Final', download: 'Download' }[ex.station], { bib: 'Works Cited', test: 'Final test · 5 questions', eqs: 'Essential questions', final: 'Summary', download: 'Panels + MCQs · PDF' }[ex.station]));
     const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.94), new THREE.MeshStandardMaterial({ map: sc, emissiveMap: sc, emissive: 0xffffff, emissiveIntensity: 0.75, roughness: 0.45 }));
     sign.position.set(0, 3.5, -0.53); sign.userData.noHull = true; g.add(sign);
-    const halo = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.2), new THREE.MeshBasicMaterial({ map: M.softRect, color: 0xffcf7a, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const halo = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.2), M.signHalo ||= new THREE.MeshBasicMaterial({ map: M.softRect, color: 0xffcf7a, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
     halo.position.set(0, 3.5, -0.585); halo.userData.noHull = true; halo.raycast = () => { }; g.add(halo);
     const trim = meshOf([box(3.1, 0.05, 0.06, 0, 3.995, -0.56), box(3.1, 0.05, 0.06, 0, 3.005, -0.56), box(0.05, 1.0, 0.06, -1.525, 3.5, -0.56), box(0.05, 1.0, 0.06, 1.525, 3.5, -0.56)], M.brass); trim.userData.noHull = true; g.add(trim);
     const glow = makeGlow(0.4), pick = []; g.traverse((o) => { if (o.isMesh && o.material.blending !== THREE.AdditiveBlending) pick.push(o); });
@@ -960,6 +960,7 @@ function buildExhibit(ex) {
   }
   // ── framed portrait / cartoon / film
   const maxW = 2.46, maxH = 2.0, cy = 2.65;
+  let settled; (roomSettle[ex.room] ||= []).push(new Promise((r) => { settled = r; })); // the room's static meshes are merged once every frame in it has its final shape
   const frameGrp = new THREE.Group(); grp.add(frameGrp);
   const picMat = new THREE.MeshStandardMaterial({ roughness: 0.6, envMapIntensity: 0.3, color: 0x333333, emissive: 0xffffff, emissiveIntensity: 0 });
   const pic = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), picMat); pic.position.set(0, cy, 0.06); grp.add(pic);
@@ -970,11 +971,11 @@ function buildExhibit(ex) {
   let frameMesh = null;
   const fit = (aspect) => {
     let w = maxW, h = w / aspect; if (h > maxH) { h = maxH; w = h * aspect; }
-    pic.scale.set(w, h, 1); frameGrp.clear(); if (frameMesh) { const i = interactables.indexOf(frameMesh); if (i >= 0) interactables.splice(i, 1); }
+    pic.scale.set(w, h, 1); frameGrp.clear(); settledLater(); if (frameMesh) { const i = interactables.indexOf(frameMesh); if (i >= 0) interactables.splice(i, 1); }
     glow.mats.length = 0;
     const fw = 0.12, mat = 0.16, dd = 0.1, W = w + mat * 2, H = h + mat * 2;
     // warm glow behind every artifact so it pops off the wall
-    const halo = new THREE.Mesh(new THREE.PlaneGeometry(W + 1.6, H + 1.6), new THREE.MeshBasicMaterial({ map: M.softRect, color: 0xffcf7a, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const halo = new THREE.Mesh(new THREE.PlaneGeometry(W + 1.6, H + 1.6), M.artHalo ||= new THREE.MeshBasicMaterial({ map: M.softRect, color: 0xffcf7a, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })); // one shared material, so a room's halos merge into one draw
     halo.position.set(0, cy, 0.012); frameGrp.add(halo);
     const matte = new THREE.Mesh(new THREE.PlaneGeometry(W, H), M.mat); matte.position.set(0, cy, 0.045); frameGrp.add(matte);
     const fg = [[W + fw * 2, fw, 0, H / 2 + fw / 2], [W + fw * 2, fw, 0, -H / 2 - fw / 2], [fw, H, -W / 2 - fw / 2, 0], [fw, H, W / 2 + fw / 2, 0]].map(([pw, ph, px, py]) => new THREE.BoxGeometry(pw, ph, dd).translate(px, cy + py, dd / 2));
@@ -986,10 +987,10 @@ function buildExhibit(ex) {
     placard.position.set(0, cy - H / 2 - 0.45, 0.03);
     patchTree(frameGrp);
   };
-  fit(4 / 3);
+  let settledLater = () => { }; fit(4 / 3); settledLater = () => setTimeout(settled, 0);
   const showImage = () => {
-    const src = IMAGES[ex.img]; if (!src) { console.warn('missing image', ex.img); return; }
-    texLoader.load(src, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; picMat.map = t; picMat.emissiveMap = t; picMat.color.set(0xffffff); picMat.emissiveIntensity = 0.28; picMat.needsUpdate = true; fit(t.image.width / t.image.height); });
+    const src = IMAGES[ex.img]; if (!src) { console.warn('missing image', ex.img); settled(); return; }
+    texLoader.load(src, (t) => { t.image = gpuSize(t.image); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; picMat.map = t; picMat.emissiveMap = t; picMat.color.set(0xffffff); picMat.emissiveIntensity = 0.28; picMat.needsUpdate = true; fit(t.image.width / t.image.height); }, undefined, () => settled());
   };
   if (!ex.video) { showImage(); return; }
   // film: plays muted and looping on the wall (only while you're in its room); with sound in the popup
@@ -1003,6 +1004,12 @@ function buildExhibit(ex) {
   }, { once: true });
   v.addEventListener('error', () => { ex._hasVideo = false; showImage(); }, { once: true });
   v.src = ex.video; v.load();
+}
+// A wall picture is at most ~2.5 m wide and never seen from much closer than arm's length, so its GPU copy is capped at 768 px
+// (the popup still shows the full-size file): about a third of the texture memory, the same picture on screen.
+function gpuSize(img, max = 768) {
+  const k = max / Math.max(img.width, img.height); if (!(k < 1) || /nomerge/.test(location.search)) return img;
+  const c = mkCanvas(Math.round(img.width * k), Math.round(img.height * k)), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height); return c;
 }
 function syncWallVideos() {
   for (const { ex, v } of wallVideos) { const want = joined && player.room === ex.room && !(modalOpen && openEx === ex); if (want && v.paused) v.play().catch(() => { }); else if (!want && !v.paused) v.pause(); }
@@ -1359,7 +1366,7 @@ function makeBean(color, hat, name) {
 }
 
 // ═════════════════════════ PLAYER ═════════════════════════
-const player = { x: 0, z: 0, yaw: 0, pitch: 0, vx: 0, vz: 0, bob: 0, room: null };
+const player = { x: 0, z: 0, yaw: 0, pitch: 0, vx: 0, vz: 0, bob: 0, room: null, kx: 0, kz: 0, shake: 0 };
 const keys = {};
 let joined = false, modalOpen = false, gameMode = false;
 const me = { name: '', color: COLORS[0], hat: 'fedora' };
@@ -1380,6 +1387,7 @@ function blocked(x, z) {
   return false;
 }
 function updatePlayer(dt) {
+  player.shake = Math.max(0, player.shake - dt * 3);
   if (!joined || modalOpen) { player.vx *= 0.8; player.vz *= 0.8; return; }
   const fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - joy.y, str = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + joy.x, turn = (keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0);
   player.yaw += turn * 2.1 * dt;
@@ -1388,6 +1396,26 @@ function updatePlayer(dt) {
   const nx = player.x + player.vx * dt; if (!blocked(nx, player.z)) player.x = nx; else player.vx = 0;
   const nz = player.z + player.vz * dt; if (!blocked(player.x, nz)) player.z = nz; else player.vz = 0;
   player.bob += Math.hypot(player.vx, player.vz) * dt * 2.2;
+}
+
+// a hit from another player shoves you: a fast slide that dies away in about half a second, stopped by walls like walking is.
+// It runs on its own timer, not the drawing loop, so it happens even when your window is behind another one or minimized
+// (like being hit in Minecraft while tabbed out); a throttled timer just catches up in small steps, so walls still stop you.
+let kbTimer = 0, kbLast = 0;
+function startKnockback() {
+  kbLast = performance.now(); if (kbTimer) return;
+  kbTimer = setInterval(() => {
+    const now = performance.now(); let t = Math.min(1.5, (now - kbLast) / 1000); kbLast = now;
+    while (t > 0 && (player.kx || player.kz)) { const st = Math.min(t, 1 / 60); knockback(st); t -= st; }
+    const done = !player.kx && !player.kz; if (done) lastSent.t = 0; netTick(now); // everyone sees you slide (and exactly where you land), even if your page isn't drawing
+    if (done) { clearInterval(kbTimer); kbTimer = 0; }
+  }, 16);
+}
+function knockback(dt) {
+  if (Math.abs(player.kx) + Math.abs(player.kz) < 0.05) { player.kx = player.kz = 0; return; }
+  const nx = player.x + player.kx * dt; if (!blocked(nx, player.z)) player.x = nx; else player.kx *= -0.3;
+  const nz = player.z + player.kz * dt; if (!blocked(player.x, nz)) player.z = nz; else player.kz *= -0.3;
+  const f = Math.exp(-dt * 6); player.kx *= f; player.kz *= f;
 }
 
 // ═════════════════════════ NETWORK (Firebase) ═════════════════════════
@@ -1403,9 +1431,10 @@ async function initNet() {
       $('#online').textContent = `${live.length} online`;
       $('#join-online').textContent = live.length ? `${live.length} ${live.length === 1 ? 'person is' : 'people are'} inside right now` : 'Be the first one inside';
       const ids = new Set(); for (const [id, p] of live) { if (id === uid) continue; ids.add(id); upsertOther(id, p); }
-      for (const id of [...others.keys()]) if (!ids.has(id)) { scene.remove(others.get(id).grp); others.delete(id); }
+      for (const id of [...others.keys()]) if (!ids.has(id)) { dropOther(others.get(id)); others.delete(id); }
     });
     watchTokens();
+    db.ref('hits/' + uid).on('child_added', (snap) => { gotHit(snap.val()); snap.ref.remove().catch(() => { }); });
   } catch (e) { console.warn('Firebase failed', e); db = null; $('#online').textContent = 'Solo mode'; $('#join-online').textContent = 'Multiplayer is offline right now - you can still explore'; toast('Multiplayer offline - exploring solo'); }
 }
 let tokenRef = null;
@@ -1421,13 +1450,40 @@ setInterval(() => {
   for (const o of Object.values(tokenObjs)) o.grp.visible = gameMode;
   if (joined) toast('<b>New day</b> - the Token Board has reset');
 }, 20000);
+function dropOther(o) { scene.remove(o.grp); o.grp.traverse((m) => { const i = interactables.indexOf(m); if (i >= 0) interactables.splice(i, 1); }); }
+// ── hitting: click or tap a player within arm's reach. The hit is written to hits/<their uid>; their own page applies the knockback.
+const HIT_REACH = 3, HIT_COOLDOWN = 450, HIT_PUSH = 11, BEAN_R = 0.55; let lastHit = 0, lastFar = 0;
+function hitPlayer(id) {
+  const o = others.get(id); if (!o) return;
+  const dx = o.grp.position.x - player.x, dz = o.grp.position.z - player.z, d = Math.hypot(dx, dz) || 1;
+  if (d - BEAN_R > HIT_REACH + 0.6) { if (performance.now() - lastFar > 1600) { lastFar = performance.now(); toast(`Get closer to hit ${esc(o.data.name || 'them')}`, 1600); } return; } // same reach as the hover prompt (measured to their body, not their middle)
+  const now = performance.now(); if (now - lastHit < HIT_COOLDOWN) return; lastHit = now;
+  o.hitT = animT; o.kx = dx / d * HIT_PUSH; o.kz = dz / d * HIT_PUSH; // on your screen they slide back right away, the same shove their own page gives them
+  burst(new THREE.Vector3(o.grp.position.x - dx / d * 0.4, 1.3, o.grp.position.z - dz / d * 0.4), 0xfff0c0, 24); thwack();
+  if (db) db.ref('hits/' + id).push({ from: uid, name: me.name, dx: +(dx / d).toFixed(3), dz: +(dz / d).toFixed(3), t: Date.now() }).catch(() => { });
+}
+function gotHit(h) {
+  if (!h || Math.abs(Date.now() - (h.t || 0)) > 15000) return; // ignore hits left over from long ago
+  player.kx += (h.dx || 0) * HIT_PUSH; player.kz += (h.dz || 0) * HIT_PUSH;
+  startKnockback();
+  player.shake = 1; thwack(); $('#hitfx').classList.remove('on'); void $('#hitfx').offsetWidth; $('#hitfx').classList.add('on');
+  toast(`<b>${esc(h.name || 'Someone')}</b> hit you!`, 1800);
+}
+let actx = null;
+function thwack() { // a short punchy thump, made on the fly (no sound file); silent when the music is off
+  if (!SND.on) return; try { actx ||= new AudioContext(); const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.14);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5 * SND.vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.2); } catch (e) { }
+}
 function upsertOther(id, p) {
   let o = others.get(id);
   if (!o || o.data.color !== p.color || o.data.hat !== p.hat || o.data.name !== p.name) {
-    if (o) scene.remove(o.grp); const grp = makeBean(p.color || COLORS[0], p.hat || 'fedora', p.name || 'Visitor'); patchTree(grp); scene.add(grp);
+    if (o) dropOther(o); const grp = makeBean(p.color || COLORS[0], p.hat || 'fedora', p.name || 'Visitor'); patchTree(grp); scene.add(grp);
     // life-size: the bean's eyes (1.1 m as modelled) are scaled up to your eye height, so looking straight ahead meets theirs
     const u = grp.userData; u.bob.scale.setScalar(AVATAR_SCALE); u.shadow.scale.setScalar(AVATAR_SCALE); if (u.label) u.label.position.y = 1.62 * AVATAR_SCALE + 0.35;
-    o = { grp, data: p, tx: p.x, tz: p.z, ry: p.ry || 0, phase: Math.random() * 6 }; grp.position.set(p.x, 0, p.z); others.set(id, o);
+    o = { grp, data: p, tx: p.x, tz: p.z, ry: p.ry || 0, phase: Math.random() * 6, hitT: -9 }; grp.position.set(p.x, 0, p.z); others.set(id, o);
+    grp.traverse((m) => { if (m.isMesh) { m.userData.player = id; interactables.push(m); } }); // click / tap someone to hit them
   }
   o.data = p; o.tx = p.x; o.tz = p.z; o.ry = p.ry || 0;
 }
@@ -1438,11 +1494,15 @@ function netTick(now) {
   if ((moved && now - lastSent.t > 120) || now - lastSent.t > 30000) { lastSent = { x: player.x, z: player.z, ry: player.yaw, t: now };
     myRef.set({ name: me.name, color: me.color, hat: me.hat, x: +player.x.toFixed(2), z: +player.z.toFixed(2), ry: +player.yaw.toFixed(3), room: player.room || '', t: firebase.database.ServerValue.TIMESTAMP }); }
 }
+let animT = 0; // the animation clock, so a hit's wobble starts on the same clock that plays it
 function animateOthers(dt, time) {
+  animT = time;
   for (const o of others.values()) {
     const g = o.grp, k = 1 - Math.exp(-dt * 8), dx = o.tx - g.position.x, dz = o.tz - g.position.z, moving = Math.hypot(dx, dz) > 0.03;
     g.position.x += dx * k; g.position.z += dz * k; let dr = o.ry - g.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); g.rotation.y += dr * k;
+    if (o.kx || o.kz) { const f = Math.exp(-dt * 6); const nx = g.position.x + o.kx * dt, nz = g.position.z + o.kz * dt; if (!blocked(nx, g.position.z)) { g.position.x = nx; o.tx += o.kx * dt; } else o.kx = 0; if (!blocked(g.position.x, nz)) { g.position.z = nz; o.tz += o.kz * dt; } else o.kz = 0; o.kx *= f; o.kz *= f; if (Math.abs(o.kx) + Math.abs(o.kz) < 0.05) o.kx = o.kz = 0; } // knockback slide
     const { bob } = g.userData; bob.position.y = moving ? Math.abs(Math.sin(time * 9 + o.phase)) * 0.08 : Math.sin(time * 2 + o.phase) * 0.015; bob.rotation.z = moving ? Math.sin(time * 9 + o.phase) * 0.06 : 0;
+    const ht = time - o.hitT; bob.rotation.x = 0; if (ht >= 0 && ht < 0.7) { const j = Math.exp(-ht * 6) * Math.sin(ht * 38); bob.rotation.z += j * 0.22; bob.rotation.x = j * 0.12; } // a quick wobble when hit (no stretching)
   }
 }
 
@@ -1635,12 +1695,12 @@ function viewerSetup() {
   const up = () => { V.drag = null; V.idle = performance.now(); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('wheel', (e) => { e.preventDefault(); V.zoom = Math.max(0.55, Math.min(1.7, V.zoom * (e.deltaY > 0 ? 1.1 : 0.91))); V.idle = performance.now(); }, { passive: false });
 }
+// a light copy: same geometry + materials, none of the click / glow data (Object3D.clone would deep-copy userData)
+function lightCopy(src) { const d = src.isMesh ? new THREE.Mesh(src.geometry, src.material) : new THREE.Group(); d.position.copy(src.position); d.quaternion.copy(src.quaternion); d.scale.copy(src.scale); d.visible = src.visible; for (const k of src.children) d.add(lightCopy(k)); return d; }
 function stageModel(ex) {
   viewerSetup();
   if (V.obj) V.s.remove(V.obj);
-  // a light copy: same geometry + materials, none of the click / glow data (Object3D.clone would deep-copy userData)
-  const copy = (src) => { const d = src.isMesh ? new THREE.Mesh(src.geometry, src.material) : new THREE.Group(); d.position.copy(src.position); d.quaternion.copy(src.quaternion); d.scale.copy(src.scale); d.visible = src.visible; for (const k of src.children) d.add(copy(k)); return d; };
-  const o = V.obj = copy(cpModels.get(ex)); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1);
+  const o = V.obj = lightCopy(cpModels.get(ex)); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1);
   o.traverse((m) => { if (m.isMesh && m.material?.side === THREE.BackSide && m.material.blending === THREE.AdditiveBlending) m.visible = false; }); // no glow outline in here
   V.s.add(o); o.updateMatrixWorld(true);
   const box = new THREE.Box3(); o.traverse((m) => { if (m.isMesh && m.visible) box.expandByObject(m); });
@@ -1946,9 +2006,9 @@ let hover = null; const ray = new THREE.Raycaster(); ray.far = 7; const CENTER =
 function updateHover() {
   if (!joined || modalOpen || TOUCH) { hover = null; return; }
   ray.setFromCamera(CENTER, camera);
-  const h = ray.intersectObjects(interactables, false).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !h.object.userData.token || h.distance < 4.5; });
+  const h = ray.intersectObjects(interactables, false).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return (!h.object.userData.token || h.distance < 4.5) && (!h.object.userData.player || h.distance < HIT_REACH + 0.6); });
   hover = h ? h.object : null; const pr = $('#prompt');
-  if (hover) { const u = hover.userData; const label = u.exhibit ? u.exhibit.title + (u.exhibit.centerpiece && TESTS[u.exhibit.room] ? ' · reading + room test' : '') : u.gramophone ? (SND.on ? 'Stop the record' : 'Play the record') : u.token ? 'Collect token' : '';
+  if (hover) { const u = hover.userData; const label = u.exhibit ? u.exhibit.title + (u.exhibit.centerpiece && TESTS[u.exhibit.room] ? ' · reading + room test' : '') : u.gramophone ? (SND.on ? 'Stop the record' : 'Play the record') : u.token ? 'Collect token' : u.player ? 'Hit ' + (others.get(u.player)?.data.name || 'them') : '';
     pr.innerHTML = `<b>${TOUCH ? 'Tap' : 'Click'}</b>${esc(label)}`; pr.classList.add('show'); $('#crosshair').classList.add('on'); }
   else { pr.classList.remove('show'); $('#crosshair').classList.remove('on'); }
 }
@@ -1996,14 +2056,15 @@ function interact() {
   if (u.exhibit) openExhibit(u.exhibit);
   else if (u.gramophone) toggleSound();
   else if (u.token) openTokenQuestion(u.token);
+  else if (u.player) hitPlayer(u.player);
 }
 
 // ═════════════════════════ PARTICLES ═════════════════════════
-function burst(pos) {
-  const n = 70, g = new THREE.BufferGeometry(), p = new Float32Array(n * 3), v = [];
+function burst(pos, color = 0xffb030, n = 70) {
+  const g = new THREE.BufferGeometry(), p = new Float32Array(n * 3), v = [];
   for (let i = 0; i < n; i++) { p.set([pos.x, pos.y, pos.z], i * 3); v.push(new THREE.Vector3((Math.random() - 0.5) * 4, Math.random() * 4 + 1, (Math.random() - 0.5) * 4)); }
   g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-  const mat = new THREE.PointsMaterial({ color: 0xffb030, size: 0.09, transparent: true, depthWrite: false }); mat.userData.noSepia = true;
+  const mat = new THREE.PointsMaterial({ color, size: 0.09, transparent: true, depthWrite: false }); mat.userData.noSepia = true;
   const pts = new THREE.Points(g, mat); scene.add(pts); let life = 1.6;
   const fn = (t, dt) => { life -= dt; const a = g.attributes.position; for (let i = 0; i < n; i++) { v[i].y -= 6 * dt; a.setXYZ(i, a.getX(i) + v[i].x * dt, Math.max(0.02, a.getY(i) + v[i].y * dt), a.getZ(i) + v[i].z * dt); } a.needsUpdate = true; mat.opacity = Math.max(0, life / 1.6); if (life <= 0) { scene.remove(pts); animated.splice(animated.indexOf(fn), 1); } };
   animated.push(fn);
@@ -2014,7 +2075,43 @@ function burst(pos) {
 // actually see - top-down, the view wedge narrowed through each doorway's two openings in turn - and skip drawing the
 // rest. Exact, not a guess: a room is skipped only when no sight line reaches it (the walls would hide it anyway).
 // Lights, avatars and museum-wide meshes (merged floors / walls) stay where they are and are always drawn.
-const cull = { groups: {}, links: {}, doorAt: {}, on: false }, cullV = new THREE.Vector3(), cullD = new THREE.Vector3();
+const cull = { groups: {}, links: {}, doorAt: {}, merged: {}, on: false }, cullV = new THREE.Vector3(), cullD = new THREE.Vector3();
+// ── Static merging: a room's meshes that never move and share a material (and the same clickable exhibit and glow) are baked into
+// one mesh, so the GPU gets one draw call instead of dozens - same picture. Left alone: anything an animation moves, centerpiece
+// hidden things (tokens), sprites, instanced and see-through (non-additive) meshes.
+const roomSettle = {}; let movingObjs = null;
+function findMoving() { // run every animation at two moments in every room and see what moves
+  const before = new Map(); scene.updateMatrixWorld(true); scene.traverse((o) => { if (o.isMesh) before.set(o, o.matrixWorld.clone()); });
+  const keep = { on: SND.on, joined, room: player.room }; SND.on = true; joined = true;
+  for (const room of [null, ...Object.keys(ROOMS)]) { player.room = room; for (const t of [1.37, 4.11]) animated.forEach((f) => f(t, 0.37)); }
+  SND.on = keep.on; joined = keep.joined; player.room = keep.room; scene.updateMatrixWorld(true);
+  const moving = new Set(); for (const [o, m] of before) if (!o.matrixWorld.equals(m)) moving.add(o); return moving;
+}
+function mergeStatic(root) {
+  // the popup's 3D viewer copies a centerpiece's model, so it keeps an unmerged copy of its own before the room's is merged
+  for (const [ex, m] of cpModels) { let inRoot = false; for (let a = m; a; a = a.parent) if (a === root) inRoot = true; if (inRoot) cpModels.set(ex, lightCopy(m)); }
+  const ids = new Map(), id = (x) => x ? (ids.has(x) ? ids.get(x) : (ids.set(x, ids.size + 1), ids.size)) : 0;
+  const buckets = new Map(); root.updateMatrixWorld(true);
+  root.traverse((o) => {
+    if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || Array.isArray(o.material) || movingObjs.has(o)) return;
+    for (let a = o; a && a !== root; a = a.parent) if (!a.visible) return; // (the room group itself may be culled right now)
+    const m = o.material, g = o.geometry; if (m.transparent && m.blending !== THREE.AdditiveBlending) return; // see-through layers keep their depth order
+    if (g.morphAttributes.position || o.matrixWorld.determinant() < 0) return;
+    const u = o.userData, attrs = Object.keys(g.attributes).sort().map((k) => k + g.attributes[k].itemSize + g.attributes[k].array.constructor.name).join();
+    const key = [m.uuid, attrs, !!g.index, o.renderOrder, o.frustumCulled, id(u.exhibit), id(u.glow), id(u.token), u.gramophone ? 1 : 0, u.noHull ? 1 : 0].join('|');
+    if (!buckets.has(key)) buckets.set(key, []); buckets.get(key).push(o);
+  });
+  const inter = new Set(interactables); let removed = 0;
+  for (const list of buckets.values()) {
+    if (list.length < 2) continue;
+    const geo = mergeGeometries(list.map((o) => { const c = o.geometry.clone().applyMatrix4(o.matrixWorld); c.clearGroups(); return c; })); // one material, so face groups don't matter if (!geo) continue;
+    const mesh = new THREE.Mesh(geo, list[0].material); Object.assign(mesh.userData, list[0].userData); mesh.renderOrder = list[0].renderOrder; mesh.frustumCulled = list[0].frustumCulled;
+    let clickable = false; for (const o of list) { if (inter.delete(o)) clickable = true; o.parent.remove(o); }
+    if (clickable) inter.add(mesh); root.add(mesh); removed += list.length - 1;
+  }
+  interactables.length = 0; interactables.push(...inter);
+  return removed;
+}
 function setupCulling() {
   for (const k of Object.keys(ROOMS)) { cull.groups[k] = new THREE.Group(); cull.links[k] = []; }
   for (const d of DOORS) {
@@ -2036,6 +2133,8 @@ function setupCulling() {
   }
   for (const g of Object.values(cull.groups)) scene.add(g);
   cull.on = true;
+  movingObjs = findMoving();
+  if (!/nomerge/.test(location.search)) for (const [k, g] of Object.entries(cull.groups)) Promise.all(roomSettle[k] || []).then(() => { cull.merged[k] = mergeStatic(g); }); // ?nomerge: compare without it
 }
 const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 function updateCulling() {
@@ -2115,7 +2214,8 @@ function frame() {
   const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
   updatePlayer(dt);
   FTIME.value = time; filmJitter(dt);
-  camera.position.set(player.x, EYE + Math.sin(player.bob * 2) * 0.04, player.z); camera.rotation.set(player.pitch, player.yaw, 0);
+  const sk = player.shake * player.shake * 0.06, st = performance.now() / 22;
+  camera.position.set(player.x, EYE + Math.sin(player.bob * 2) * 0.04, player.z); camera.rotation.set(player.pitch + Math.sin(st) * sk, player.yaw + Math.cos(st * 1.3) * sk, Math.sin(st * 0.7) * sk);
   const rk = roomGrid[Math.floor(player.z / T)]?.[Math.floor(player.x / T)];
   if (joined && introDone && rk && rk !== 'hall' && rk !== player.room) { player.room = rk; roomBanner(rk); } // the first banner waits until the intro guide is closed
   animated.forEach((f) => f(time, dt)); animateOthers(dt, time); netTick(performance.now()); updateHover(); updateGlows(dt, time);
@@ -2214,5 +2314,5 @@ addEventListener('keydown', (e) => {
   setupCulling();
   $('#loading').classList.add('gone');
   frame();
-  window.__museum = { teleport, player, scene, camera, renderer, updateCulling, upsertOther, lightPool, lightSrc, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
+  window.__museum = { teleport, player, cull, hitPlayer, gotHit, others, scene, camera, renderer, updateCulling, upsertOther, lightPool, lightSrc, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
 })();
