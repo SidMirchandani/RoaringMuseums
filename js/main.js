@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=1.25';
-import { IMAGES } from './images.js?v=1.25';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=1.26';
+import { IMAGES } from './images.js?v=1.26';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -2113,14 +2113,15 @@ $('#snd').addEventListener('click', () => toggleSound());
 $('#modal').addEventListener('mousedown', (e) => { if (!e.target.closest('#panel, #tour')) closePanel(true); }); // the tour controls float just outside the card but belong to it
 
 let hover = null; const ray = new THREE.Raycaster(); ray.far = 7; const CENTER = new THREE.Vector2(0, 0);
+let promptHTML = '', promptOn = false;
 function updateHover() {
   if (!joined || modalOpen || TOUCH) { hover = null; return; }
   ray.setFromCamera(CENTER, camera);
-  const h = ray.intersectObjects(interactables, false).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return (!h.object.userData.token || h.distance < 4.5) && (!h.object.userData.player || h.distance < HIT_REACH + 0.6); });
+  const h = rayHits(ray).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return (!h.object.userData.token || h.distance < 4.5) && (!h.object.userData.player || h.distance < HIT_REACH + 0.6); });
   hover = h ? h.object : null; const pr = $('#prompt');
   if (hover) { const u = hover.userData; const label = u.exhibit ? u.exhibit.title + (u.exhibit.centerpiece && TESTS[u.exhibit.room] ? ' · reading + room test' : '') : u.gramophone ? (SND.on ? 'Stop the record' : 'Play the record') : u.token ? 'Collect token' : u.player ? 'Hit ' + (others.get(u.player)?.data.name || 'them') : '';
-    pr.innerHTML = `<b>${TOUCH ? 'Tap' : 'Click'}</b>${esc(label)}`; pr.classList.add('show'); $('#crosshair').classList.add('on'); }
-  else { pr.classList.remove('show'); $('#crosshair').classList.remove('on'); }
+    const html = `<b>${TOUCH ? 'Tap' : 'Click'}</b>${esc(label)}`; if (html !== promptHTML) { pr.innerHTML = promptHTML = html; } if (!promptOn) { promptOn = true; pr.classList.add('show'); $('#crosshair').classList.add('on'); } }
+  else if (promptOn) { promptOn = false; pr.classList.remove('show'); $('#crosshair').classList.remove('on'); }
 }
 // touch: left thumb stick walks, dragging anywhere else looks around, a quick tap opens what you tapped
 const joy = { x: 0, y: 0, id: null, cx: 0, cy: 0 };
@@ -2148,7 +2149,7 @@ function tapAt(x, y) {
     for (let i = 0; i < n && !h; i++) {
       const a = i / n * Math.PI * 2, px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
       ray.setFromCamera(tapV.set(px / innerWidth * 2 - 1, -(py / innerHeight) * 2 + 1), camera);
-      h = ray.intersectObjects(interactables, false).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !h.object.userData.token || h.distance < 4.5; });
+      h = rayHits(ray).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !h.object.userData.token || h.distance < 4.5; });
     }
     if (h) break;
   }
@@ -2197,6 +2198,76 @@ function findMoving() { // run every animation at two moments in every room and 
   SND.on = keep.on; joined = keep.joined; player.room = keep.room; scene.updateMatrixWorld(true);
   const moving = new Set(); for (const [o, m] of before) if (!o.matrixWorld.equals(m)) moving.add(o); return moving;
 }
+// a click / tap ray that hits a merged mesh is turned back into a hit on the original piece it came from (its exhibit, glow, ...);
+// pieces that were never clickable don't count, just as before they were merged
+// pieces that were never clickable don't count, just as before they were merged. Anything out of the ray's reach (or that it
+// misses) is skipped before its triangles are tested - the same hits as ray.intersectObjects(interactables), for a fraction of the work.
+const _sph = new THREE.Sphere(), _inv = new THREE.Matrix4(), _lray = new THREE.Ray(), _cv = new THREE.Vector3(), CHUNK = 16;
+function chunksOf(g) { // the box around every run of 16 triangles, in the mesh's own space (worked out once per geometry)
+  if (g.userData.chunks) return g.userData.chunks;
+  const pos = g.attributes.position, idx = g.index, n = (idx ? idx.count : pos.count) / 3, out = [];
+  for (let t = 0; t < n; t += CHUNK) {
+    const box = new THREE.Box3(), e = Math.min(n, t + CHUNK);
+    for (let i = t * 3; i < e * 3; i++) box.expandByPoint(_cv.fromBufferAttribute(pos, idx ? idx.getX(i) : i));
+    out.push({ start: t, end: e, box });
+  }
+  return (g.userData.chunks = out);
+}
+// The nearest triangle of o (from..to) the ray hits, only testing the runs whose box it passes through. The same rules as
+// three.js's own raycast (which side of a face counts, near / far), but it only keeps the nearest hit, which is all a click needs.
+const _tp = new THREE.Vector3();
+// ray / triangle test on plain numbers (the same maths and face-side rules as THREE.Ray.intersectTriangle); the distance along
+// the ray, or -1. side: 0 both faces, 1 front only, 2 back only
+function triHit(o, d, A, a, b, c, side) {
+  const ax = A[a], ay = A[a + 1], az = A[a + 2];
+  const e1x = A[b] - ax, e1y = A[b + 1] - ay, e1z = A[b + 2] - az, e2x = A[c] - ax, e2y = A[c + 1] - ay, e2z = A[c + 2] - az;
+  const nx = e1y * e2z - e1z * e2y, ny = e1z * e2x - e1x * e2z, nz = e1x * e2y - e1y * e2x;
+  let DdN = d.x * nx + d.y * ny + d.z * nz, sign;
+  if (DdN > 0) { if (side === 1) return -1; sign = 1; } else if (DdN < 0) { if (side === 2) return -1; sign = -1; DdN = -DdN; } else return -1;
+  const qx = o.x - ax, qy = o.y - ay, qz = o.z - az;
+  const DdQxE2 = sign * (d.x * (qy * e2z - qz * e2y) + d.y * (qz * e2x - qx * e2z) + d.z * (qx * e2y - qy * e2x)); if (DdQxE2 < 0) return -1;
+  const DdE1xQ = sign * (d.x * (e1y * qz - e1z * qy) + d.y * (e1z * qx - e1x * qz) + d.z * (e1x * qy - e1y * qx)); if (DdE1xQ < 0 || DdQxE2 + DdE1xQ > DdN) return -1;
+  const QdN = -sign * (qx * nx + qy * ny + qz * nz); return QdN < 0 ? -1 : QdN / DdN;
+}
+function castRange(o, ray, hits, from, to) {
+  const g = o.geometry, m = o.material, pos = g.attributes.position;
+  if (Array.isArray(m) || pos.isInterleavedBufferAttribute || pos.itemSize !== 3) { g.setDrawRange(from * 3, Math.min(to - from, 1e9) * 3); o.raycast(ray, hits); g.setDrawRange(0, Infinity); return; } // (three.js's own way)
+  _lray.copy(ray.ray).applyMatrix4(_inv.copy(o.matrixWorld).invert());
+  const A = pos.array, I = g.index?.array, side = m.side === THREE.FrontSide ? 1 : m.side === THREE.BackSide ? 2 : 0, lo = _lray.origin, ld = _lray.direction;
+  let bestT = Infinity, bestF = -1;
+  for (const c of chunksOf(g)) {
+    if (c.end <= from || c.start >= to || !_lray.intersectsBox(c.box)) continue;
+    for (let t = Math.max(from, c.start), e = Math.min(to, c.end); t < e; t++) {
+      const i = t * 3, h = I ? triHit(lo, ld, A, I[i] * 3, I[i + 1] * 3, I[i + 2] * 3, side) : triHit(lo, ld, A, i * 3, i * 3 + 3, i * 3 + 6, side);
+      if (h >= 0 && h < bestT) { bestT = h; bestF = t; }
+    }
+  }
+  if (bestF < 0) return;
+  const p = _lray.at(bestT, _tp).applyMatrix4(o.matrixWorld), dist = ray.ray.origin.distanceTo(p);
+  if (dist >= ray.near && dist <= ray.far) hits.push({ distance: dist, point: p.clone(), faceIndex: bestF, object: o });
+}
+function rayHits(ray) {
+  const hits = [], r = ray.ray, far = ray.far;
+  for (const o of interactables) {
+    if (!o.visible) continue; if (o.isInstancedMesh || o.isSprite || !o.geometry) { o.raycast(ray, hits); continue; }
+    const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere();
+    _sph.copy(g.boundingSphere).applyMatrix4(o.matrixWorld); if (_sph.distanceToPoint(r.origin) > far || !r.intersectsSphere(_sph)) continue;
+    const P = o.userData.parts; if (!P) { castRange(o, ray, hits, 0, Infinity); continue; }
+    let start = 0;
+    for (const p of P) { // only the clickable pieces the ray can reach
+      if (p.obj && p.box.distanceToPoint(r.origin) <= far && r.intersectsBox(p.box)) castRange(o, ray, hits, start, p.end);
+      start = p.end;
+    }
+  }
+  hits.sort((a, b) => a.distance - b.distance);
+  const out = [];
+  for (const h of hits) {
+    const P = h.object.userData.parts; if (!P) { out.push(h); continue; }
+    let i = 0; while (i < P.length - 1 && P[i].end <= h.faceIndex) i++;
+    if (P[i].obj) out.push({ ...h, object: P[i].obj });
+  }
+  return out;
+}
 function mergeStatic(root) {
   // the popup's 3D viewer copies a centerpiece's model, so it keeps an unmerged copy of its own before the room's is merged
   for (const [ex, m] of cpModels) { let inRoot = false; for (let a = m; a; a = a.parent) if (a === root) inRoot = true; if (inRoot) cpModels.set(ex, lightCopy(m)); }
@@ -2208,16 +2279,23 @@ function mergeStatic(root) {
     const m = o.material, g = o.geometry; if (m.transparent && m.blending !== THREE.AdditiveBlending) return; // see-through layers keep their depth order
     if (g.morphAttributes.position || o.matrixWorld.determinant() < 0) return;
     const u = o.userData, attrs = Object.keys(g.attributes).sort().map((k) => k + g.attributes[k].itemSize + g.attributes[k].array.constructor.name).join();
-    const key = [m.uuid, attrs, !!g.index, o.renderOrder, o.frustumCulled, id(u.exhibit), id(u.glow), id(u.token), u.gramophone ? 1 : 0, u.noHull ? 1 : 0].join('|');
+    const key = [m.uuid, attrs, !!g.index, o.renderOrder, o.frustumCulled, id(u.token), u.noHull ? 1 : 0].join('|'); // different exhibits share a mesh: clicks find theirs by the face that was hit (`parts`)
     if (!buckets.has(key)) buckets.set(key, []); buckets.get(key).push(o);
   });
   const inter = new Set(interactables); let removed = 0;
+  const merged = new Set(); for (const list of buckets.values()) if (list.length > 1) list.forEach((o) => merged.add(o));
   for (const list of buckets.values()) {
     if (list.length < 2) continue;
-    const geo = mergeGeometries(list.map((o) => { const c = o.geometry.clone().applyMatrix4(o.matrixWorld); c.clearGroups(); return c; })); // one material, so face groups don't matter if (!geo) continue;
-    const mesh = new THREE.Mesh(geo, list[0].material); Object.assign(mesh.userData, list[0].userData); mesh.renderOrder = list[0].renderOrder; mesh.frustumCulled = list[0].frustumCulled;
-    let clickable = false; for (const o of list) { if (inter.delete(o)) clickable = true; o.parent.remove(o); }
-    if (clickable) inter.add(mesh); root.add(mesh); removed += list.length - 1;
+    const boxes = [], geo = mergeGeometries(list.map((o) => { const c = o.geometry.clone().applyMatrix4(o.matrixWorld); c.clearGroups(); c.computeBoundingBox(); boxes.push(c.boundingBox); return c; })); // one material, so face groups don't matter if (!geo) continue;
+    const mesh = new THREE.Mesh(geo, list[0].material); mesh.renderOrder = list[0].renderOrder; mesh.frustumCulled = list[0].frustumCulled;
+    const parts = []; let tris = 0, clickable = false;
+    for (const o of list) {
+      tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+      const hit = inter.delete(o); clickable ||= hit; parts.push({ end: tris, box: boxes[parts.length], obj: hit ? { userData: o.userData, parent: mesh, visible: true } : null });
+      for (const c of [...o.children]) if (!merged.has(c)) root.attach(c); // anything hanging off it that wasn't merged itself stays put
+      o.parent.remove(o);
+    }
+    mesh.userData.parts = parts; if (clickable) inter.add(mesh); root.add(mesh); removed += list.length - 1;
   }
   interactables.length = 0; interactables.push(...inter);
   return removed;
@@ -2236,7 +2314,8 @@ function setupCulling() {
   const box = new THREE.Box3(), M = 0.6;
   for (const o of [...scene.children]) {
     if (o.isLight || o.isCamera) continue;
-    let cone = false; o.traverse((c) => { if (c.material === coneMat) cone = true; }); if (cone) continue; // light cones ignore fog and glow from afar: always drawn
+    let cone = false, avatar = false; o.traverse((c) => { if (c.material === coneMat) cone = true; if (c.userData.player) avatar = true; }); if (cone) continue;
+    if (avatar) continue; // other players' beans (already here when the page loads) move about and leave: never filed into a room // light cones ignore fog and glow from afar: always drawn
     box.setFromObject(o); if (box.isEmpty()) continue;
     const k = Object.keys(ROOMS).find((k) => { const r = ROOMS[k]; return box.min.x >= r.x0 * T - M && box.max.x <= (r.x1 + 1) * T + M && box.min.z >= r.y0 * T - M && box.max.z <= (r.y1 + 1) * T + M; });
     if (k) cull.groups[k].add(o);
@@ -2244,7 +2323,12 @@ function setupCulling() {
   for (const g of Object.values(cull.groups)) scene.add(g);
   cull.on = true;
   movingObjs = findMoving();
-  if (!/nomerge/.test(location.search)) for (const [k, g] of Object.entries(cull.groups)) Promise.all(roomSettle[k] || []).then(() => { cull.merged[k] = mergeStatic(g); }); // ?nomerge: compare without it
+  if (/nomerge/.test(location.search)) return; // ?nomerge: compare without it
+  for (const [k, g] of Object.entries(cull.groups)) Promise.all(roomSettle[k] || []).then(() => { cull.merged[k] = mergeStatic(g); });
+  // the hall's loose static meshes (door trims and the like, never culled) are merged as one more group
+  const hall = new THREE.Group(); hall.name = 'hall-static';
+  for (const o of [...scene.children]) if (o.isMesh && !o.isInstancedMesh && !movingObjs.has(o) && !o.children.length && !(o.material.transparent && o.material.blending !== THREE.AdditiveBlending)) hall.attach(o);
+  scene.add(hall); cull.merged.hall = mergeStatic(hall);
 }
 const wrapA = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 function updateCulling() {
