@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=1.22';
-import { IMAGES } from './images.js?v=1.22';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=1.23';
+import { IMAGES } from './images.js?v=1.23';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -1649,7 +1649,15 @@ const mmss = (t) => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t %
 function tourOff() { $('#tour').classList.remove('on'); narr.pause(); fxAud.pause(); }
 // a recorded reading of a WWI Effact plays from the small button in the popup's Effacts box (it and the narration take turns)
 const fxAud = new Audio(); fxAud.preload = 'none';
-fxAud.addEventListener('play', () => { narr.pause(); fxBtns(); }); fxAud.addEventListener('pause', fxBtns); fxAud.addEventListener('ended', fxBtns);
+fxAud.addEventListener('play', () => { narr.pause(); fxBtns(); });
+// the recordings play 1.5x louder than the file (an HTML audio element tops out at 1), through a gain and a limiter so loud bits don't clip
+const NARR_GAIN = 1.5; let narrOut = null;
+function boost(el) {
+  const ctx = SND.ctx; if (!ctx || el._boosted) return; ctx.resume?.();
+  if (!narrOut) { const g = ctx.createGain(), lim = ctx.createDynamicsCompressor(); g.gain.value = NARR_GAIN; lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.003; lim.release.value = 0.15; g.connect(lim).connect(ctx.destination); narrOut = g; }
+  try { ctx.createMediaElementSource(el).connect(narrOut); el._boosted = true; } catch (e) { }
+}
+for (const el of [narr, fxAud]) el.addEventListener('play', () => { boost(el); SND.ctx?.resume?.(); }); fxAud.addEventListener('pause', fxBtns); fxAud.addEventListener('ended', fxBtns);
 function fxBtns() { $('#panel').querySelectorAll('.fxplay').forEach((b) => b.classList.toggle('on', !fxAud.paused && fxAud.dataset.n === b.dataset.n)); }
 $('#panel').addEventListener('click', (e) => {
   const b = e.target.closest('.fxplay'); if (!b) return;
@@ -1992,7 +2000,7 @@ function updateSound() {
   if (R === 'speak') { jazz = 0.55; cut = 16000; crackle = 0.1; }
   if (R === 'nook') { jazz = 0.05; cut = 450; }
   if (gameMode) { proj = 0.3; jazz *= 0.6; }
-  const pv = modalOpen && $('#panel video'), duck = (pv && !pv.paused) || !narr.paused || !fxAud.paused ? 0.1 : modalOpen ? 0.7 : 1;
+  const duck = !narr.paused || !fxAud.paused ? 0.5 : modalOpen ? 0.7 : 1; // the music drops to half under narration (popup films are silent, so they don't duck it)
   const set = (k, v) => SND.tracks[k]?.gain.gain.setTargetAtTime(v * duck, now, 0.35);
   set('jazz', jazz); set('crackle', crackle); set('room', room); set('proj', proj);
   SND.filter?.frequency.setTargetAtTime(cut, now, 0.4);
@@ -2415,5 +2423,5 @@ addEventListener('keydown', (e) => {
   setupCulling();
   $('#loading').classList.add('gone');
   frame();
-  window.__museum = { teleport, player, cull, hitPlayer, gotHit, others, scene, camera, renderer, updateCulling, upsertOther, lightPool, lightSrc, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
+  window.__museum = { SND, narr, teleport, player, cull, hitPlayer, gotHit, others, scene, camera, renderer, updateCulling, upsertOther, lightPool, lightSrc, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
 })();
