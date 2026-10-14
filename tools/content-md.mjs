@@ -1,7 +1,7 @@
 // Regenerates docs/CONTENT.md from js/content.js - the full history content of the museum in one readable file.
 //   node tools/content-md.mjs
 import { writeFileSync, readFileSync } from 'node:fs';
-import { ROOMS, TOUR, EXHIBITS, TOKENS, EQ, BIBLIOGRAPHY, MEDIA_CREDITS, SWBATS, EFFACTS, TESTS } from '../js/content.js';
+import { ROOMS, TOUR, EXHIBITS, TOKENS, ITEMS, EQ, BIBLIOGRAPHY, MEDIA_CREDITS, SWBATS, EFFACTS, TESTS } from '../js/content.js';
 
 const order = [];
 for (const k of TOUR) { order.push(k); if (k === 'w2') order.push('nook'); if (k === 'w5') order.push('speak'); }
@@ -24,7 +24,8 @@ for (const k of order) {
   const r = ROOMS[k];
   L.push(`## ${r.name}`, '', `*${r.num === 'Secret' ? 'Secret room' : r.num} - ${r.blurb}.*`, '');
   if (r.swbat) L.push(`**SWBAT ${r.swbat}:** ${SWBATS[r.swbat - 1]}`, '');
-  if (r.narrator) L.push(`**Guided tour narrated by:** ${r.narrator}`, '');
+  if (r.narrator) L.push(`**Tour guide:** ${r.narrator}`, '');
+  for (const it of ITEMS.filter((x) => x.room === k)) L.push(`**Hidden item:** ${it.name} - ${it.line}`, '');
   for (const ex of EXHIBITS.filter((e) => e.room === k)) {
     if (ex.bibliography) { L.push(`### ${ex.title}`, '', '*Final Room station: Bib.* Click the card catalog to open the full bibliography (below).', ''); continue; }
     L.push(`### ${ex.title}`, '');

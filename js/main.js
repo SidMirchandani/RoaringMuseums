@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=1.26';
-import { IMAGES } from './images.js?v=1.26';
+import { ROOMS, DOORS, SOLIDS, TOKENS, ITEMS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=1.27';
+import { IMAGES } from './images.js?v=1.27';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -21,7 +21,7 @@ function disableTouch() {
   addEventListener('touchstart', enableTouch, { once: true, passive: true }); // the next touch switches back again
   toast('Mouse & keyboard mode · click to look around', 2400); lookHint(true);
 }
-const closeHint = () => TOUCH ? 'Tap outside to close' : '× · or click outside';
+const closeHint = () => TOUCH ? 'Tap outside to close' : 'Q · × · or click outside';
 const $ = (s) => document.querySelector(s);
 const SANS = '"Poppins", system-ui, sans-serif';
 const SERIF = '"Playfair Display", Georgia, serif';
@@ -445,6 +445,7 @@ async function buildWorld() {
   for (const [rk, r] of Object.entries(ROOMS)) furnishRoom(rk, r);
   for (const ex of EXHIBITS) buildExhibit(ex);
   buildTokens();
+  buildItems();
   bakeShading();
 }
 
@@ -757,6 +758,10 @@ function furnishRoom(rk, r) {
   if (rk === 'ref') { finalStations(); runner(r); return; }
   for (const [fx, fz] of [[0.2, 0.22], [0.8, 0.22], [0.2, 0.78], [0.8, 0.78]]) column(r.x0 * T + w * fx, r.y0 * T + d * fz);
   if (rk === 'lobby') {
+    // the Final Room's Bib, EQs and Download stations, again here at the start: along the south wall behind where you come in,
+    // Bib · EQs · Download from left to right as you face them (the same order as in the Final Room)
+    const sz = (r.y1 + 1) * T - 0.6, by = (k) => EXHIBITS.find((e) => e.station === k);
+    finalStations([['bib', cx + 3.7], ['eqs', cx], ['download', cx - 3.7]].map(([k, x]) => ({ ex: by(k), x, z: sz, rot: Math.PI })));
     // a 1920s gramophone in the middle of the Overview: click it to start / stop the jazz record
     pedestalWith(cx, cz - 1.5, (top) => {
       const g = new THREE.Group(); top.add(g); g.rotation.y = Math.PI / 2;
@@ -796,9 +801,12 @@ function drawStationSign(label, sub) {
   g.fillStyle = '#efe2c0'; g.font = `500 40px ${SANS}`; g.fillText(sub.toUpperCase().split('').join(String.fromCharCode(8202)), w / 2, 250);
   return c;
 }
-function finalStations() {
+// The Overview has the same Bib, EQs and Download stations too (the very same exhibits), side by side on its south wall.
+function finalStations(spots) {
   cpMats();
   const wallX = 74 * T, zc = 11.5 * T, gap = 3.7;
+  // where each station stands: by default the Final Room's east wall, all five; `spots` puts a chosen few somewhere else
+  spots ||= EXHIBITS.filter((e) => e.station).map((ex, i) => ({ ex, x: wallX - 0.6, z: zc + (i - 2) * gap, rot: -Math.PI / 2 }));
   const paper = (draw, cw = 512, w = 1, h = 1) => { const p = textPlane(w, h, draw, cw, 0.3); p.userData.noHull = true; return p; };
   const builders = {
     bib(g) { // oak card catalog with a green banker's lamp
@@ -872,8 +880,8 @@ function finalStations() {
       }
     },
   };
-  EXHIBITS.filter((e) => e.station).forEach((ex, i) => {
-    const z = zc + (i - 2) * gap, g = new THREE.Group(); g.position.set(wallX - 0.6, 0, z); g.rotation.y = -Math.PI / 2; scene.add(g);
+  spots.forEach(({ ex, x, z, rot }) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot; scene.add(g);
     builders[ex.station](g);
     // the lit name board on the wall above: BIB, TEST, EQs, FINAL
     const sc = canvasTex(drawStationSign({ bib: 'Bib', test: 'Test', eqs: 'EQs', final: 'Final', download: 'Download' }[ex.station], { bib: 'Works Cited', test: 'Final test · 5 questions', eqs: 'Essential questions', final: 'Summary', download: 'Panels + MCQs · PDF' }[ex.station]));
@@ -885,7 +893,7 @@ function finalStations() {
     const glow = makeGlow(0.4), pick = []; g.traverse((o) => { if (o.isMesh && o.material.blending !== THREE.AdditiveBlending) pick.push(o); });
     addHulls(g, glow); const ring = glowRing(3.1, 1.05, glow); ring.position.set(0, 3.5, -0.5); g.add(ring);
     for (const o of pick) { o.userData.exhibit = ex; o.userData.glow = glow; interactables.push(o); }
-    colliders.boxes.push({ minx: wallX - 1.55, maxx: wallX, minz: z - 1.15, maxz: z + 1.15 });
+    colliders.boxes.push(rot === Math.PI ? { minx: x - 1.15, maxx: x + 1.15, minz: z - 0.95, maxz: z + 0.6 } : { minx: x - 0.95, maxx: x + 0.6, minz: z - 1.15, maxz: z + 1.15 }); // back to the south wall (Overview) or the east wall
   });
 }
 
@@ -1337,6 +1345,104 @@ function buildTokens() {
   }
 }
 
+// ═════════════════════════ COLLECTIBLE ITEMS ═════════════════════════
+// One small 1920s object hidden in each of the 8 rooms (ITEMS in content.js). It floats, turns slowly and glows like
+// everything clickable; click it from close by to pick it up and it fills its box in the inventory at the bottom of the
+// screen (kept in rs_items). All 8 turn the inventory into the Final Boss button.
+const ITEM_MODELS = {
+  record() { // a 78 rpm jazz record: black shellac, red label
+    const face = canvasTex((() => { const c = mkCanvas(256, 256), g = c.getContext('2d'); g.fillStyle = '#0c0c0c'; g.fillRect(0, 0, 256, 256);
+      g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 1; for (let r = 48; r < 126; r += 3) { g.beginPath(); g.arc(128, 128, r, 0, 7); g.stroke(); }
+      g.fillStyle = '#a02c20'; g.beginPath(); g.arc(128, 128, 44, 0, 7); g.fill(); g.strokeStyle = '#e8c070'; g.lineWidth = 2; g.beginPath(); g.arc(128, 128, 38, 0, 7); g.stroke();
+      g.fillStyle = '#f0d590'; g.textAlign = 'center'; g.font = `700 18px ${SERIF}`; g.fillText('JAZZ', 128, 122); g.font = `500 10px ${SANS}`; g.fillText('78 RPM', 128, 148);
+      g.fillStyle = '#000'; g.beginPath(); g.arc(128, 128, 4, 0, 7); g.fill(); return c; })());
+    const faceM = new THREE.MeshStandardMaterial({ map: face, roughness: 0.3, metalness: 0.1 }), edge = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.3 });
+    const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.014, 48).rotateX(Math.PI / 2), [edge, faceM, faceM])); return g;
+  },
+  suitcase() { // a cardboard suitcase with leather straps, brass corners and a handle
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new RoundedBoxGeometry(0.56, 0.38, 0.18, 2, 0.025), new THREE.MeshStandardMaterial({ color: 0x8a5a30, roughness: 0.75 })));
+    g.add(meshOf([box(0.045, 0.39, 0.19, -0.16), box(0.045, 0.39, 0.19, 0.16), new THREE.TorusGeometry(0.075, 0.016, 8, 20, Math.PI).translate(0, 0.19, 0)], new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: 0.6 })));
+    g.add(meshOf([...[-1, 1].flatMap((sx) => [-1, 1].map((sy) => box(0.05, 0.05, 0.19, sx * 0.26, sy * 0.17))), box(0.05, 0.035, 0.02, -0.08, 0.17, 0.09), box(0.05, 0.035, 0.02, 0.08, 0.17, 0.09)], M.brass));
+    return g;
+  },
+  placard() { // a picket sign from the 1919 strikes
+    const g = new THREE.Group();
+    g.add(meshOf([cylY(0.018, 0.62, 0, -0.32, -0.02, 8)], M.wood), meshOf([box(0.58, 0.38, 0.02)], M.wood));
+    const board = textPlane(0.56, 0.36, (c, w, h) => { paperText(c, w, h, [['STRIKE!', `700 ${w * 0.2}px ${SERIF}`, w * 0.15], ['UNION WAGES', `600 ${w * 0.075}px ${SANS}`, w * 0.1]], { top: h * 0.46 }); c.strokeStyle = '#8a2a22'; c.lineWidth = w * 0.03; c.strokeRect(w * 0.04, h * 0.06, w * 0.92, h * 0.88); }, 256, 0.3);
+    board.position.z = 0.012; g.add(board);
+    return g;
+  },
+  roller() { // a hand ink roller for the hidden press
+    const g = new THREE.Group();
+    g.add(meshOf([cylX(0.065, 0.32, 0, 0, 0, 24)], new THREE.MeshStandardMaterial({ color: 0x161616, roughness: 0.35 })));
+    g.add(meshOf([cylX(0.014, 0.38, 0, 0, 0, 8), box(0.016, 0.17, 0.022, -0.185, 0.085, 0), box(0.016, 0.17, 0.022, 0.185, 0.085, 0), box(0.386, 0.022, 0.03, 0, 0.17, 0), cylY(0.013, 0.08, 0, 0.21, 0, 8)], M.brass));
+    g.add(meshOf([cylY(0.03, 0.26, 0, 0.37, 0, 14, 0.024)], M.darkwood));
+    return g;
+  },
+  scroll() { // the Bill of Rights, half unrolled
+    const g = new THREE.Group();
+    g.add(textPlane(0.4, 0.5, (c, w, h) => { paperText(c, w, h, [['Bill of Rights', `700 ${w * 0.11}px ${SERIF}`, w * 0.1], ['Congress shall make no law … abridging the freedom of speech', `italic 400 ${w * 0.055}px ${SERIF}`, w * 0.07]], { top: h * 0.2, bg: '#ead9b0' }); c.fillStyle = 'rgba(42,26,10,0.3)'; for (let i = 0; i < 8; i++) c.fillRect(w * 0.12, h * (0.6 + i * 0.045), w * (i % 4 === 3 ? 0.4 : 0.76), 2); }, 256, 0.3));
+    g.add(meshOf([cylX(0.032, 0.44, 0, 0.26, 0, 16), cylX(0.032, 0.44, 0, -0.26, 0, 16)], CP.paper));
+    g.add(meshOf([0.25, -0.25].flatMap((x) => [0.26, -0.26].map((y) => new THREE.SphereGeometry(0.026, 10, 8).translate(x, y, 0))), M.gold));
+    return g;
+  },
+  gavel() { // a judge's gavel
+    const g = new THREE.Group();
+    g.add(meshOf([cylX(0.07, 0.28, 0, 0.15, 0, 20), cylY(0.018, 0.4, 0, -0.07, 0, 10), new THREE.SphereGeometry(0.03, 10, 8).translate(0, -0.27, 0)], M.darkwood));
+    g.add(meshOf([cylX(0.073, 0.025, -0.085, 0.15, 0, 20), cylX(0.073, 0.025, 0.085, 0.15, 0, 20)], M.brass));
+    return g;
+  },
+  flask() { // a silver hip flask with a leather band
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.32, 0.075, 3, 0.03), new THREE.MeshStandardMaterial({ color: 0xcfd3d6, metalness: 1, roughness: 0.22 })));
+    g.add(meshOf([cylY(0.03, 0.03, 0, 0.175, 0, 16), cylY(0.036, 0.05, 0, 0.21, 0, 16)], M.brass));
+    g.add(meshOf([box(0.2, 0.2, 0.08, 0, -0.02, 0)], new THREE.MeshStandardMaterial({ color: 0x5a3418, roughness: 0.7 })));
+    return g;
+  },
+  headband() { // a flapper's beaded headband with a feather
+    const g = new THREE.Group(), tilt = new THREE.Group(); tilt.rotation.x = 0.45; g.add(tilt);
+    tilt.add(meshOf([new THREE.TorusGeometry(0.17, 0.02, 8, 40).rotateX(Math.PI / 2)], M.gold));
+    tilt.add(meshOf([...Array(16)].map((_, i) => new THREE.SphereGeometry(0.014, 6, 5).translate(Math.cos(i / 16 * Math.PI * 2) * 0.17, -0.03, Math.sin(i / 16 * Math.PI * 2) * 0.17)), new THREE.MeshStandardMaterial({ color: 0x0e0e10, roughness: 0.2 })));
+    tilt.add(meshOf([new THREE.SphereGeometry(0.04, 14, 10).translate(0, 0, 0.17)], new THREE.MeshStandardMaterial({ color: 0x2aa39a, emissive: 0x0d4a44, roughness: 0.15, metalness: 0.3 })));
+    tilt.add(meshOf([new THREE.SphereGeometry(0.06, 16, 12).scale(0.5, 2.8, 0.14).rotateZ(-0.3).translate(0.05, 0.16, 0.17)], new THREE.MeshStandardMaterial({ color: 0xf4efe6, roughness: 0.9, side: THREE.DoubleSide })));
+    return g;
+  },
+};
+const itemObjs = {};
+function buildItems() {
+  cpMats();
+  for (const it of ITEMS) {
+    const grp = new THREE.Group(); grp.position.set(it.at[0] * T, it.y, it.at[1] * T);
+    const model = ITEM_MODELS[it.model](); grp.add(model);
+    const glow = makeGlow(0.55); addHulls(model, glow);
+    model.traverse((o) => { if (o.isMesh && !o.userData.noHull) { o.userData.item = it; o.userData.glow = glow; interactables.push(o); } });
+    // a soft gold shimmer behind it, so it catches the eye from across the room
+    const halo = new THREE.Sprite(M.itemHalo ||= new THREE.SpriteMaterial({ map: M.washTex, color: 0xffd27a, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false }));
+    halo.scale.set(1.2, 1.2, 1); halo.raycast = () => { }; grp.add(halo);
+    grp.visible = !myItems.has(it.id); scene.add(grp); itemObjs[it.id] = { grp, it };
+    const ph = it.at[0]; animated.push((time) => { model.rotation.y = time * 1.1 + ph; model.position.y = Math.sin(time * 1.8 + ph) * 0.06; });
+  }
+}
+// the inventory's pictures: each item drawn once on its own little stage (a throwaway renderer, transparent background)
+const itemIcons = {};
+function renderItemIcons() {
+  try {
+    const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setSize(96, 96, false); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+    const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.01, 20);
+    s.add(new THREE.HemisphereLight(0xfff0d8, 0x4a3a2a, 2.2)); const dl = new THREE.DirectionalLight(0xffffff, 2.4); dl.position.set(1.5, 2, 3); s.add(dl);
+    for (const it of ITEMS) {
+      const m = ITEM_MODELS[it.model](); m.rotation.y = -0.45; s.add(m);
+      const soft = (x) => { const c = x.clone(); if (c.metalness > 0.4) { c.metalness = 0.35; c.roughness = 0.35; } return c; }; // no room reflections here: metals would come out black
+      m.traverse((o) => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(soft) : soft(o.material); });
+      const sph = new THREE.Box3().setFromObject(m).getBoundingSphere(new THREE.Sphere());
+      cam.position.set(sph.center.x, sph.center.y + sph.radius * 0.35, sph.center.z + sph.radius / Math.tan(15 * Math.PI / 180) * 1.02); cam.lookAt(sph.center);
+      r.render(s, cam); itemIcons[it.id] = r.domElement.toDataURL('image/png'); s.remove(m);
+    }
+    r.dispose(); r.forceContextLoss();
+  } catch (e) { console.warn('item icons failed', e); }
+}
+
 // ═════════════════════════ AVATARS ═════════════════════════
 const AVATAR_SCALE = EYE / 1.1; // bean eye height as modelled → the camera's eye height
 const HATS = ['fedora', 'boater', 'cloche', 'flatcap'];
@@ -1367,7 +1473,7 @@ function makeBean(color, hat, name) {
 }
 
 // ═════════════════════════ PLAYER ═════════════════════════
-const player = { x: 0, z: 0, yaw: 0, pitch: 0, vx: 0, vz: 0, bob: 0, room: null, kx: 0, kz: 0, shake: 0 };
+const player = { x: 0, z: 0, yaw: 0, pitch: 0, vx: 0, vz: 0, bob: 0, room: null, kx: 0, kz: 0, shake: 0, hp: 100 };
 const keys = {};
 let joined = false, modalOpen = false, gameMode = false;
 const me = { name: '', color: COLORS[0], hat: 'fedora' };
@@ -1378,7 +1484,9 @@ let tokenDay = today();
 let myFound = new Set();
 try { JSON.parse(localStorage.getItem('rs_seen') || '[]').forEach((i) => seenExhibits.add(i)); JSON.parse(localStorage.getItem('rs_visited') || '[]').forEach((i) => visited.add(i)); const f = JSON.parse(localStorage.getItem('rs_found3') || 'null'); if (f && f.day === tokenDay) myFound = new Set(f.ids); } catch (e) { }
 let testBest = {}; try { testBest = JSON.parse(localStorage.getItem('rs_tests') || '{}') || {}; } catch (e) { }
-const save = () => { try { localStorage.setItem('rs_tests', JSON.stringify(testBest)); localStorage.setItem('rs_seen', JSON.stringify([...seenExhibits])); localStorage.setItem('rs_visited', JSON.stringify([...visited])); localStorage.setItem('rs_found3', JSON.stringify({ day: tokenDay, ids: [...myFound] })); } catch (e) { } };
+// the 8 collectible items you've picked up (kept for good, not per day) and whether you've beaten the Final Boss
+const myItems = new Set(); let bossWon = false; try { JSON.parse(localStorage.getItem('rs_items') || '[]').forEach((i) => ITEMS.some((x) => x.id === i) && myItems.add(i)); bossWon = localStorage.getItem('rs_boss') === 'won'; } catch (e) { }
+const save = () => { try { localStorage.setItem('rs_tests', JSON.stringify(testBest)); localStorage.setItem('rs_items', JSON.stringify([...myItems])); if (bossWon) localStorage.setItem('rs_boss', 'won'); localStorage.setItem('rs_seen', JSON.stringify([...seenExhibits])); localStorage.setItem('rs_visited', JSON.stringify([...visited])); localStorage.setItem('rs_found3', JSON.stringify({ day: tokenDay, ids: [...myFound] })); } catch (e) { } };
 function teleport(rk) { const r = ROOMS[rk]; const [tx, ty, yaw] = r.spawn; const c = tileCenter(tx, ty); player.x = c.x; player.z = c.z; player.yaw = yaw; player.pitch = 0; player.vx = player.vz = 0; }
 function blocked(x, z) {
   const R = 0.32;
@@ -1389,7 +1497,7 @@ function blocked(x, z) {
 }
 function updatePlayer(dt) {
   player.shake = Math.max(0, player.shake - dt * 3);
-  if (!joined || modalOpen) { player.vx *= 0.8; player.vz *= 0.8; return; }
+  if (!joined || modalOpen || dead) { player.vx *= 0.8; player.vz *= 0.8; return; }
   const fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - joy.y, str = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + joy.x, turn = (keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0);
   player.yaw += turn * 2.1 * dt;
   const sy = Math.sin(player.yaw), cyw = Math.cos(player.yaw), mx = -sy * fwd + cyw * str, mz = -cyw * fwd - sy * str, ml = Math.hypot(mx, mz) || 1, mag = Math.min(1, Math.hypot(fwd, str)), mv = mag > 0.08 ? 5 * mag : 0;
@@ -1464,7 +1572,7 @@ function hitPlayer(id) {
   if (db) db.ref('hits/' + id).push({ from: uid, name: me.name, dx: +(dx / d).toFixed(3), dz: +(dz / d).toFixed(3), t: Date.now() }).catch(() => { });
 }
 function gotHit(h) {
-  if (!h || Math.abs(Date.now() - (h.t || 0)) > 15000) return; // ignore hits left over from long ago
+  if (!h || Math.abs(Date.now() - (h.t || 0)) > 15000 || dead) return; // ignore hits left over from long ago (and any while you're knocked out)
   player.kx += (h.dx || 0) * HIT_PUSH; player.kz += (h.dz || 0) * HIT_PUSH;
   // a window that's in the background (or just not the one you're using) gets its timers slowed down by the browser,
   // so there the whole slide is worked out at once and the landing spot is sent straight away; in front, you watch it slide
@@ -1472,7 +1580,50 @@ function gotHit(h) {
   else startKnockback();
   player.shake = 1; thwack(); $('#hitfx').classList.remove('on'); void $('#hitfx').offsetWidth; $('#hitfx').classList.add('on');
   toast(`<b>${esc(h.name || 'Someone')}</b> hit you!`, 1800);
+  hurtAt = performance.now(); setHp(player.hp - HIT_DMG); $('#hp').classList.remove('hurt'); void $('#hp').offsetWidth; $('#hp').classList.add('hurt');
+  if (player.hp <= 0) knockOut();
 }
+// ── health: about 20 hits knock you out; you heal slowly (starting a few seconds after the last hit). Knocked out, the
+// screen fades to black with "You Died", you disappear for everyone else, and you answer a question from the tests to respawn at the start.
+const HP_MAX = 100, HIT_DMG = 5, REGEN = 1.25, REGEN_WAIT = 4000; let hurtAt = 0, dead = false, hpShown = -1;
+function setHp(v) {
+  player.hp = Math.max(0, Math.min(HP_MAX, v)); const r = Math.ceil(player.hp); if (r === hpShown) return; hpShown = r;
+  $('#hp i').style.width = r + '%'; $('#hp b').textContent = r; $('#hp').classList.toggle('low', r <= 30);
+}
+animated.push((t, dt) => { if (joined && !dead && player.hp < HP_MAX && performance.now() - hurtAt > REGEN_WAIT) setHp(player.hp + REGEN * (dt || 0)); });
+// Knocked out: the screen slowly fades to black, "You Died" fades in and out, then a question from the tests asks you
+// to respawn (#death in index.html, over everything). Nothing else works meanwhile - no walking, clicking or keys.
+let deathT = [];
+function knockOut() {
+  if (dead) return;
+  if (modalOpen) closePanel(false);
+  dead = true; if (myRef) myRef.remove().catch(() => { }); // you vanish from everyone else's screen until you respawn
+  player.kx = player.kz = 0; player.vx = player.vz = 0; for (const k in keys) keys[k] = false; hideBanner(); tourOff(); document.exitPointerLock?.(); showPause(false); lookHint(false);
+  const d = $('#death'); d.className = 'on';
+  deathT = [setTimeout(() => d.classList.add('title'), 1700), setTimeout(() => d.classList.remove('title'), 4300), setTimeout(deathAsk, 5700)];
+}
+function deathAsk() {
+  const pool = [...Object.values(TESTS).flat(), ...TOKENS], q = pool[Math.floor(Math.random() * pool.length)], d = $('#death');
+  d.querySelector('.dq').textContent = q.q; d.querySelector('.why').innerHTML = ''; d.querySelector('.dnext').hidden = true;
+  const box = d.querySelector('.opts'); box.innerHTML = q.options.map((op, j) => `<button data-i="${j}"><b>${'ABCD'[j]}</b>${esc(op)}</button>`).join('');
+  const btns = box.querySelectorAll('button');
+  btns.forEach((b) => b.onclick = () => {
+    const ok = +b.dataset.i === q.answer; btns.forEach((x) => (x.disabled = true)); b.classList.add(ok ? 'right' : 'wrong');
+    if (ok) { d.querySelector('.why').innerHTML = '<b>Correct.</b> Getting back on your feet…'; setTimeout(respawn, 1100); return; }
+    d.querySelector('.why').innerHTML = `<b>Not quite.</b> ${esc(q.why || 'Study the exhibits and try another one.')}`;
+    const nx = d.querySelector('.dnext'); nx.hidden = false; nx.onclick = () => { d.classList.remove('ask'); setTimeout(deathAsk, 450); };
+  });
+  d.classList.add('ask');
+}
+function respawn() { // back at the very start (the Overview), full health, and visible to everyone again; the black slowly lifts
+  const d = $('#death'); d.classList.remove('ask');
+  setTimeout(() => {
+    teleport('lobby'); setHp(HP_MAX); hurtAt = 0; dead = false; lastSent.t = 0;
+    d.classList.remove('on'); lock(() => lookHint(true)); toast('<b>Back on your feet</b> · full health', 2400);
+  }, 700);
+}
+// a quick fade to black and back, for the longer jumps (Finish on a tour, the Final Boss)
+function fadeTo(fn) { const f = $('#fade'); f.classList.add('on'); setTimeout(() => { fn(); requestAnimationFrame(() => f.classList.remove('on')); }, 260); }
 let actx = null;
 function thwack() { // a short punchy thump, made on the fly (no sound file); silent when the music is off
   if (!SND.on) return; try { actx ||= new AudioContext(); const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
@@ -1494,7 +1645,7 @@ function upsertOther(id, p) {
 }
 let lastSent = { x: 0, z: 0, ry: 0, t: 0 };
 function netTick(now) {
-  if (!db || !joined || !myRef) return;
+  if (!db || !joined || !myRef || dead) return; // knocked out: you're off the map until you respawn
   const moved = Math.hypot(player.x - lastSent.x, player.z - lastSent.z) > 0.05 || Math.abs(player.yaw - lastSent.ry) > 0.05;
   if ((moved && now - lastSent.t > 120) || now - lastSent.t > 30000) { lastSent = { x: player.x, z: player.z, ry: player.yaw, t: now };
     myRef.set({ name: me.name, color: me.color, hat: me.hat, x: +player.x.toFixed(2), z: +player.z.toFixed(2), ry: +player.yaw.toFixed(3), room: player.room || '', t: firebase.database.ServerValue.TIMESTAMP }); }
@@ -1516,7 +1667,7 @@ function setGameMode(on) {
   gameMode = on; document.body.classList.toggle('game', on);
   for (const o of Object.values(tokenObjs)) o.grp.visible = on && !myFound.has(o.t.id);
   quizTags.forEach((t) => { t.visible = !on; }); // like the glows, gone in Game mode
-  $('#tok-pill').style.display = on ? '' : 'none';
+  $('#tok-pill').style.display = on ? '' : 'none'; $('#kc-game').classList.toggle('on', on);
   toast(on ? '<b>Game Mode On</b> - Find the Tokens!' : 'Game Mode Off');
 }
 function openTokenQuestion(t) {
@@ -1551,17 +1702,88 @@ function updateHud() {
   const real = EXHIBITS.filter((e) => !e.station && !['lobby', 'speak'].includes(e.room));
   $('#seen-count').textContent = `${real.filter((e) => seenExhibits.has(e.id)).length}/${real.length}`;
 }
+// ── the dock at the bottom middle: key cards (G game mode, Space tour guide in a tour room), the health bar and the
+// 8-box inventory, which becomes the Final Boss button once every item is found
+function drawDock() {
+  const all = myItems.size === ITEMS.length, inv = $('#inv');
+  inv.classList.toggle('complete', all);
+  $('#inv .slots').innerHTML = ITEMS.map((it) => `<div class="slot ${myItems.has(it.id) ? 'got' : ''}" data-id="${it.id}" title="${myItems.has(it.id) ? esc(it.name) + ' · ' + esc(ROOMS[it.room].short) : 'Not found yet'}">${itemIcons[it.id] ? `<img src="${itemIcons[it.id]}" alt="">` : ''}</div>`).join('');
+  $('#inv .invtip').innerHTML = `<b>${myItems.size} of ${ITEMS.length} found.</b> One item is hidden in every room, from the Overview to both secret rooms. Find all ${ITEMS.length} to unlock the <b>Final Boss</b>.`;
+  $('#boss span').textContent = bossWon ? 'Final Boss · beaten' : 'Final Boss';
+  $('#kc-tour').hidden = !TOUR_ROOMS.includes(player.room);
+}
+function collectItem(it) {
+  if (myItems.has(it.id)) return; myItems.add(it.id); save();
+  const o = itemObjs[it.id]; o.grp.visible = false; burst(o.grp.position.clone(), 0xffd27a, 50); chime();
+  const el = $('#itemcard'); el.querySelector('img').src = itemIcons[it.id] || ''; el.querySelector('small').textContent = `ITEM FOUND · ${myItems.size} OF ${ITEMS.length}`;
+  el.querySelector('h2').textContent = it.name; el.querySelector('p').textContent = it.line;
+  el.classList.add('show'); clearTimeout(collectItem.t); collectItem.t = setTimeout(() => el.classList.remove('show'), 4600);
+  drawDock(); $(`#inv .slot[data-id="${it.id}"]`)?.classList.add('pop');
+  if (myItems.size === ITEMS.length) setTimeout(() => toast(`<b>All ${ITEMS.length} items found!</b> The Final Boss is unlocked: press <b>F</b> or click it at the bottom of the screen.`, 6500), 4700);
+}
+function chime() { // two bright notes for a find, made on the fly; silent when the music is off
+  if (!SND.on) return; try { actx ||= new AudioContext(); const t0 = actx.currentTime;
+    [[784, 0], [1175, 0.09]].forEach(([f, d]) => { const o = actx.createOscillator(), g = actx.createGain(), t = t0 + d; o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25 * SND.vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5); o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.55); }); } catch (e) { }
+}
+$('#kc-game').addEventListener('click', () => joined && !modalOpen && setGameMode(!gameMode));
+$('#kc-tour').addEventListener('click', () => startTour());
+$('#boss').addEventListener('click', () => startBoss());
+$('#inv').addEventListener('click', () => { if (!$('#inv').classList.contains('complete')) { $('#inv').classList.add('peek'); clearTimeout(drawDock.t); drawDock.t = setTimeout(() => $('#inv').classList.remove('peek'), 4000); } });
+
+// ── the Final Boss: Fear Itself. Every right answer lands a hit on it (8 to win); every wrong one costs you a heart (3).
+// The questions are the final test's, then the room tests' in a random order.
+const BOSS_HP = 8, BOSS_LIVES = 3;
+function startBoss() {
+  if (!joined || dead || myItems.size < ITEMS.length) return;
+  if (modalOpen) closePanel(false);
+  fadeTo(() => { teleport('ref'); player.room = 'ref'; roomBanner('ref'); hideBanner(); lastSent.t = 0; openBoss(); });
+}
+function openBoss() {
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const qs = [...shuffle([...TESTS.final]), ...shuffle(Object.entries(TESTS).filter(([k]) => k !== 'final').flatMap(([, q]) => q))];
+  let hp = BOSS_HP, lives = BOSS_LIVES, i = 0;
+  const bar = () => `<div class="bossbar"><div class="bb-top"><b>Fear Itself</b><span class="hearts">${[...Array(BOSS_LIVES)].map((_, j) => `<i class="${j < lives ? '' : 'lost'}">♥</i>`).join('')}</span></div><div class="bb-hp"><i style="width:${hp / BOSS_HP * 100}%"></i>${[...Array(BOSS_HP - 1)].map((_, j) => `<s style="left:${(j + 1) / BOSS_HP * 100}%"></s>`).join('')}</div></div>`;
+  const ask = () => {
+    const q = qs[i++];
+    openPanel(`<div class="m-top center"><span class="kind">The Final Boss</span></div>${bar()}<div class="boss-face"><i></i><i></i></div>
+      <div class="check"><p>${esc(q.q)}</p><div class="opts">${q.options.map((op, j) => `<button data-i="${j}"><b>${'ABCD'[j]}</b>${esc(op)}</button>`).join('')}</div><div class="why"></div></div>
+      <div class="m-bar"><span class="hint">${closeHint()}</span><button type="button" class="btn qnext" hidden>Next question</button></div>`, 'quiz boss');
+    const btns = $('#panel').querySelectorAll('.opts button');
+    btns.forEach((b) => b.onclick = () => {
+      const ok = +b.dataset.i === q.answer; btns.forEach((x) => (x.disabled = true)); b.classList.add(ok ? 'right' : 'wrong'); if (!ok) btns[q.answer].classList.add('right');
+      if (ok) hp--; else lives--;
+      $('#panel .bossbar').outerHTML = bar(); const p = $('#panel'); p.classList.remove('hit', 'hurt'); void p.offsetWidth; p.classList.add(ok ? 'hit' : 'hurt'); if (ok) chime(); else thwack();
+      $('#panel .why').innerHTML = `<b>${ok ? 'Hit! Fear Itself staggers.' : `Fear Itself strikes back. The answer is ${'ABCD'[q.answer]}.`}</b> ${esc(q.why || '')}`;
+      const nx = $('#panel .qnext'); nx.hidden = false;
+      if (!hp || !lives || i >= qs.length) { nx.textContent = !hp ? 'Finish it' : 'See how it ended'; nx.onclick = () => end(!hp); } else nx.onclick = ask;
+    });
+  };
+  const end = (won) => {
+    if (won) { bossWon = true; save(); drawDock(); }
+    openPanel(`<div class="m-top center"><span class="kind">The Final Boss</span></div>${won ? '<div class="trophy">🏆</div>' : '<div class="boss-face"><i></i><i></i></div>'}
+      <h2 class="center">${won ? 'You defeated Fear Itself!' : 'Fear Itself wins this round'}</h2>
+      <p class="lead center">${won ? 'Fear drove the raids, the quotas, the Klan and the crackdown on free speech. You beat it with evidence from every room.' : 'Walk back through the rooms, study what you missed, then take it on again.'}</p>
+      ${won ? '<blockquote>“The only thing we have to fear is fear itself.”<cite>- Franklin D. Roosevelt, March 4, 1933</cite></blockquote>' : ''}
+      <div class="qact"><button type="button" class="btn qagain">${won ? 'Fight it again' : 'Try again'}</button></div>
+      <div class="m-bar"><span class="hint">${closeHint()}</span></div>`, 'quiz boss');
+    $('#panel .qagain').onclick = openBoss;
+    if (won) toast('<b>Final Boss beaten!</b> You know your Roaring Twenties.', 4000);
+  };
+  ask();
+}
+
 let bannerTimer;
 function roomBanner(rk) {
   const r = ROOMS[rk]; if (!r) return;
   $('#room-chip').innerHTML = `<span>${esc(r.num)}</span>${esc(r.name)}`;
   const b = $('#banner'); b.querySelector('small').textContent = r.num; b.querySelector('h1').textContent = r.name; b.querySelector('em').textContent = r.blurb || '';
-  b.querySelector('.bhint').textContent = TOUCH ? 'Tap anywhere to dismiss' : 'Press B or click anywhere to dismiss';
+  b.querySelector('.bhint').textContent = TOUCH ? 'Tap anywhere to dismiss' : 'Press Q or click anywhere to dismiss';
   const bt = $('#btour'); bt.hidden = !TOUR_ROOMS.includes(rk); bt.querySelector('span').textContent = TOUCH ? 'Tap here for a guided tour of this room' : 'for a guided tour of this room';
-  const bn = b.querySelector('.bnarr'); bn.hidden = !(r.narrator && TOUR_ROOMS.includes(rk)); if (!bn.hidden) bn.innerHTML = `Narrated by <b>${esc(r.narrator)}</b>`;
+  const bn = b.querySelector('.bnarr'); bn.hidden = !(r.narrator && TOUR_ROOMS.includes(rk)); if (!bn.hidden) bn.innerHTML = `Tour guide: <b>${esc(r.narrator)}</b>`;
   const sw = b.querySelector('.swbat'); sw.hidden = !r.swbat; if (r.swbat) sw.innerHTML = `<b>SWBAT ${r.swbat}</b>${esc(SWBATS[r.swbat - 1])}`;
   $('#btab span').textContent = (/^Room/.test(r.num) ? r.num : r.short) + (r.swbat ? ` · SWBAT ${r.swbat}` : '');
-  bannerRoom = rk; showBanner();
+  bannerRoom = rk; showBanner(); drawDock();
   if (r.hidden && !visited.has(rk)) toast(`Secret discovered: <b>${esc(r.name)}</b>`);
   visited.add(rk); save();
 }
@@ -1669,9 +1891,11 @@ $('#panel').addEventListener('click', (e) => {
 function tourOn(ex, autoplay) {
   const list = TOUR_ROOMS.includes(ex.room) ? roomTour(ex.room) : [], i = list.indexOf(ex), el = $('#tour');
   if (i < 0) return;
-  const quiz = !!testKey(ex) && i === list.length - 1;
-  el.querySelector('.tprev').disabled = i === 0; el.querySelector('.tnext').disabled = i === list.length - 1;
-  el.querySelector('.tnext').classList.remove('nudge'); el.classList.toggle('atquiz', quiz); el.classList.toggle('noaudio', !ex.audio);
+  const last = i === list.length - 1, quiz = !!testKey(ex) && last, nx = el.querySelector('.tnext');
+  el.querySelector('.tprev').disabled = i === 0; nx.classList.remove('nudge'); el.classList.toggle('atquiz', quiz); el.classList.toggle('atend', last); el.classList.toggle('noaudio', !ex.audio);
+  nx.title = last ? 'Finish: on to the next room' : 'Next item'; nx.setAttribute('aria-label', nx.title);
+  // which key does what, right under the buttons: ← back · Space play · (Enter quiz) · → next / finish
+  el.querySelector('.tkeys').innerHTML = [i > 0 && ['←', 'Back'], ['Space', ex.audio ? 'Play / pause' : 'Play'], quiz && ['Enter', 'Quiz'], ['→', last ? 'Finish' : 'Next']].filter(Boolean).map(([k, t]) => `<span><kbd>${k}</kbd>${t}</span>`).join('');
   const play = el.querySelector('.tplay'); play.title = ex.audio ? 'Play the narration' : 'Narration coming soon'; play.setAttribute('aria-disabled', !ex.audio);
   if (narrFor !== ex) { narr.pause(); narrFor = ex; if (ex.audio) { narr.src = ex.audio; narr.load(); } else narr.removeAttribute('src'); el.classList.remove('started'); tourTime(); }
   el.classList.add('on'); tourPlaying();
@@ -1700,7 +1924,8 @@ narr.addEventListener('ended', () => { tourPlaying(); $('#tour .tnext:not(:disab
 let tourBusy = 0;
 function tourStep(dir) {
   if (performance.now() < tourBusy) return; // one step at a time (a second click mid-fade would skip an item)
-  const ex = openEx; if (!ex || !modalOpen) return; const list = roomTour(ex.room), to = list[list.indexOf(ex) + dir]; if (!to) return;
+  const ex = openEx; if (!ex || !modalOpen) return; const list = roomTour(ex.room), to = list[list.indexOf(ex) + dir];
+  if (!to) { if (dir > 0 && list.includes(ex)) tourFinish(ex); return; } // forward on the last item is Finish
   const p = $('#panel');
   tourBusy = performance.now() + 320; glideTo(to); p.classList.add('swap');
   setTimeout(() => { openExhibit(to); p.scrollTop = 0; requestAnimationFrame(() => p.classList.remove('swap')); }, 170);
@@ -1723,6 +1948,26 @@ let glide = null;
 function glideTo(ex) {
   const s = standFor(ex); if (!s) return;
   glide = { t0: performance.now(), dur: 750, x0: player.x, z0: player.z, y0: player.yaw, p0: player.pitch, s, dy: Math.atan2(Math.sin(s.yaw - player.yaw), Math.cos(s.yaw - player.yaw)) };
+}
+// Finish (forward on a room's last item): the popup closes and you're standing just outside the doorway that leads on to
+// the next room of the tour, facing it (from the Hideout that's Room 2's doorway to Room 3; after the Speakeasy, the Final Room)
+function tourFinish(ex) {
+  const next = TOUR_ROOMS[TOUR_ROOMS.indexOf(ex.room) + 1] || 'ref', s = doorwayTo(next); if (!s) return;
+  closePanel(true); glide = null;
+  fadeTo(() => { player.x = s.x; player.z = s.z; player.yaw = s.yaw; player.pitch = 0; player.vx = player.vz = 0; lastSent.t = 0; });
+  toast(`Next: <b>${esc(roomLabel(next))}</b>`, 2600);
+}
+function doorwayTo(nk) {
+  const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], at = (x, y) => roomGrid[y]?.[x];
+  for (const d of DOORS) {
+    if (!d.tiles.some(([x, y]) => N4.some(([dx, dy]) => at(x + dx, y + dy) === nk))) continue; // this doorway opens into the next room
+    for (const [x, y] of d.tiles) for (const [dx, dy] of N4) {
+      const k = at(x + dx, y + dy); if (!k || k === 'hall' || k === nk || !ROOMS[k]) continue; // the room on this side of it
+      const c = tileCenter(x + dx, y + dy), px = c.x + dx * 1.2, pz = c.z + dy * 1.2; // a step back from the opening, toward the room's middle
+      return { x: blocked(px, pz) ? c.x : px, z: blocked(px, pz) ? c.z : pz, yaw: Math.atan2(dx, dy) };
+    }
+  }
+  return null;
 }
 animated.push(() => {
   if (!glide) return; const g = glide, u = Math.min(1, (performance.now() - g.t0) / g.dur), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
@@ -1772,11 +2017,11 @@ function openQuiz(k, fromEx) {
   };
   ask();
 }
-// the Final summary's "your visit": exhibits seen, every test's best score, tokens
+// the Final summary's "your visit": exhibits seen, tokens, hidden items, the Final Boss, every test's best score
 function visitHTML() {
   const real = EXHIBITS.filter((e) => !e.station && !['lobby', 'speak'].includes(e.room));
   const rows = Object.keys(TESTS).map((k) => `<li><span>${esc(k === 'final' ? 'Final test' : ROOMS[k].num === 'Secret' ? ROOMS[k].short + ' (secret room)' : ROOMS[k].num + ' · ' + ROOMS[k].short)}</span><b>${testBest[k] != null ? `${testBest[k]}/${TESTS[k].length}` : '-'}</b></li>`).join('');
-  return `<div class="visit"><h4>Your visit</h4><ul><li><span>Exhibits opened</span><b>${real.filter((e) => seenExhibits.has(e.id)).length}/${real.length}</b></li><li><span>Game mode tokens</span><b>${myFound.size}/${TOKENS.length}</b></li>${rows}</ul></div>`;
+  return `<div class="visit"><h4>Your visit</h4><ul><li><span>Exhibits opened</span><b>${real.filter((e) => seenExhibits.has(e.id)).length}/${real.length}</b></li><li><span>Game mode tokens</span><b>${myFound.size}/${TOKENS.length}</b></li><li><span>Hidden items found</span><b>${myItems.size}/${ITEMS.length}</b></li><li><span>Final Boss</span><b>${bossWon ? 'Beaten' : '-'}</b></li>${rows}</ul></div>`;
 }
 // ── 3D viewer in a centerpiece's popup: a copy of the room's object on its own little stage. Drag to turn it,
 // scroll (or pinch-free: drag only on touch) to zoom; it turns slowly by itself when left alone. One small
@@ -1977,8 +2222,8 @@ function mcqDoc(withKey) {
 let lockFail = null;
 function lock(onFail) { if (TOUCH) return; lockFail = onFail || (() => lookHint(true)); try { const p = renderer.domElement.requestPointerLock(); p?.catch?.(() => lockFail?.()); } catch (e) { lockFail(); } }
 document.addEventListener('pointerlockerror', () => lockFail?.());
-function showPause(v) { const s = !!(v && joined && !modalOpen && !TOUCH); $('#pause').classList.toggle('show', s); if (s) lookHint(false); }
-function lookHint(v) { $('#lookhint').classList.toggle('show', !!(v && joined && !modalOpen && !TOUCH && document.pointerLockElement !== renderer.domElement)); }
+function showPause(v) { const s = !!(v && joined && !modalOpen && !dead && !TOUCH); $('#pause').classList.toggle('show', s); if (s) lookHint(false); }
+function lookHint(v) { $('#lookhint').classList.toggle('show', !!(v && joined && !modalOpen && !dead && !TOUCH && document.pointerLockElement !== renderer.domElement)); }
 
 // ═════════════════════════ SOUND (1920s jazz record + crackle + room tone; projector in Game mode) ═════════════════════════
 const SND = { ctx: null, on: true, tracks: {}, vol: 0.75 }; // vol: master level of the music + ambience
@@ -2067,8 +2312,12 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyM' && !e.repeat) toggleSound();
   if (e.code === 'KeyH' && !e.repeat) disableTouch();
   // in touch mode by accident (a tap on a touchscreen laptop)? Using the keyboard to move or act switches back to mouse & keyboard
-  if (TOUCH && !e.repeat && /^(Key[WASDEGMB]|Arrow|Space|Enter|NumpadEnter|Escape)/.test(e.code)) disableTouch();
-  if (e.code === 'KeyB' && !e.repeat && bannerRoom && !modalOpen) { if ($('#banner').classList.contains('show')) hideBanner(); else showBanner(); }
+  if (TOUCH && !e.repeat && /^(Key[WASDEGMQF]|Arrow|Space|Enter|NumpadEnter|Escape)/.test(e.code)) disableTouch();
+  if (dead) { if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault(); return; } // knocked out: only the respawn question works
+  // Q closes whatever is open: a popup, the pause card, the room banner
+  if (e.code === 'KeyQ' && !e.repeat) { closeAny(); return; }
+  // E brings the room's entry banner back (or tucks it away)
+  if (e.code === 'KeyE' && !e.repeat && bannerRoom && !modalOpen) { if ($('#banner').classList.contains('show')) hideBanner(); else showBanner(); }
   // paused: Esc does nothing - only a click unpauses (and re-locks the mouse)
   if (!modalOpen && $('#pause').classList.contains('show') && e.code === 'Escape') { e.preventDefault(); return; }
   // Esc never closes a popup (only × or a click outside does), and never pauses while one is open
@@ -2077,16 +2326,23 @@ addEventListener('keydown', (e) => {
     if ($('#tour').classList.contains('on') && !e.repeat) {
       if (e.code === 'Space') { e.preventDefault(); $('#tour .tplay').click(); }
       if (e.code === 'ArrowLeft') tourStep(-1); if (e.code === 'ArrowRight') tourStep(1);
+      if ((e.code === 'Enter' || e.code === 'NumpadEnter') && $('#tour').classList.contains('atquiz')) { e.preventDefault(); $('#tour .tquiz').click(); }
     }
     return;
   }
   if (e.code === 'Space' && !e.repeat && startTour()) { e.preventDefault(); return; }
   keys[e.code] = true;
   if (e.code === 'KeyG') setGameMode(!gameMode);
-  if (e.code === 'KeyE' || e.code === 'Enter') interact();
+  if (e.code === 'KeyF' && !e.repeat) startBoss();
+  if (e.code === 'Enter') interact();
   if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
 });
 addEventListener('keyup', (e) => { keys[e.code] = false; });
+function closeAny() {
+  if (modalOpen) { closePanel(true); return; } // (knocked out, only a right answer closes it)
+  if ($('#pause').classList.contains('show')) { showPause(false); lock(); return; }
+  if ($('#banner').classList.contains('show')) hideBanner();
+}
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 document.addEventListener('pointerlockchange', () => { const locked = document.pointerLockElement === renderer.domElement; document.body.classList.toggle('locked', locked); if (locked) { lockFail = null; showPause(false); lookHint(false); } else showPause(true); });
 document.addEventListener('mousemove', (e) => { if (document.pointerLockElement !== renderer.domElement) return; player.yaw -= e.movementX * 0.0022; player.pitch = Math.max(-1.35, Math.min(1.35, player.pitch - e.movementY * 0.0022)); });
@@ -2115,11 +2371,11 @@ $('#modal').addEventListener('mousedown', (e) => { if (!e.target.closest('#panel
 let hover = null; const ray = new THREE.Raycaster(); ray.far = 7; const CENTER = new THREE.Vector2(0, 0);
 let promptHTML = '', promptOn = false;
 function updateHover() {
-  if (!joined || modalOpen || TOUCH) { hover = null; return; }
+  if (!joined || modalOpen || dead || TOUCH) { hover = null; return; }
   ray.setFromCamera(CENTER, camera);
-  const h = rayHits(ray).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return (!h.object.userData.token || h.distance < 4.5) && (!h.object.userData.player || h.distance < HIT_REACH + 0.6); });
+  const h = rayHits(ray).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return (!(h.object.userData.token || h.object.userData.item) || h.distance < 4.5) && (!h.object.userData.player || h.distance < HIT_REACH + 0.6); });
   hover = h ? h.object : null; const pr = $('#prompt');
-  if (hover) { const u = hover.userData; const label = u.exhibit ? u.exhibit.title + (u.exhibit.centerpiece && TESTS[u.exhibit.room] ? ' · reading + room test' : '') : u.gramophone ? (SND.on ? 'Stop the record' : 'Play the record') : u.token ? 'Collect token' : u.player ? 'Hit ' + (others.get(u.player)?.data.name || 'them') : '';
+  if (hover) { const u = hover.userData; const label = u.exhibit ? u.exhibit.title + (u.exhibit.centerpiece && TESTS[u.exhibit.room] ? ' · reading + room test' : '') : u.gramophone ? (SND.on ? 'Stop the record' : 'Play the record') : u.token ? 'Collect token' : u.item ? 'Pick up ' + u.item.name : u.player ? 'Hit ' + (others.get(u.player)?.data.name || 'them') : '';
     const html = `<b>${TOUCH ? 'Tap' : 'Click'}</b>${esc(label)}`; if (html !== promptHTML) { pr.innerHTML = promptHTML = html; } if (!promptOn) { promptOn = true; pr.classList.add('show'); $('#crosshair').classList.add('on'); } }
   else if (promptOn) { promptOn = false; pr.classList.remove('show'); $('#crosshair').classList.remove('on'); }
 }
@@ -2149,7 +2405,7 @@ function tapAt(x, y) {
     for (let i = 0; i < n && !h; i++) {
       const a = i / n * Math.PI * 2, px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
       ray.setFromCamera(tapV.set(px / innerWidth * 2 - 1, -(py / innerHeight) * 2 + 1), camera);
-      h = rayHits(ray).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !h.object.userData.token || h.distance < 4.5; });
+      h = rayHits(ray).find((h) => { let o = h.object; while (o) { if (!o.visible) return false; o = o.parent; } return !(h.object.userData.token || h.object.userData.item) || h.distance < 4.5; });
     }
     if (h) break;
   }
@@ -2163,10 +2419,11 @@ function goLandscape() { if (!TOUCH || document.fullscreenElement) return; const
 const PHONE = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
 addEventListener('touchend', () => { if (joined && PHONE) goLandscape(); }, { passive: true });
 function interact() {
-  if (!hover) return; const u = hover.userData;
+  if (!hover || dead) return; const u = hover.userData;
   if (u.exhibit) openExhibit(u.exhibit);
   else if (u.gramophone) toggleSound();
   else if (u.token) openTokenQuestion(u.token);
+  else if (u.item) collectItem(u.item);
   else if (u.player) hitPlayer(u.player);
 }
 
@@ -2486,11 +2743,14 @@ function introPage(n) {
 $('#i-next').addEventListener('click', () => introPage(1));
 document.querySelectorAll('#controls .isteps b').forEach((b, i) => b.addEventListener('click', () => introPage(i)));
 if (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches) enableTouch();
-function dismissControls() { if (!$('#controls').classList.contains('show')) return; $('#controls').classList.remove('show'); introDone = true; lock(() => lookHint(true)); }
+function dismissControls() {
+  if (!$('#controls').classList.contains('show')) return; $('#controls').classList.remove('show'); introDone = true; lock(() => lookHint(true));
+  if (myItems.size < ITEMS.length) setTimeout(() => { $('#inv').classList.add('peek'); setTimeout(() => $('#inv').classList.remove('peek'), 6000); }, 8000); // once the first banner has tucked away: what the 8 boxes are for
+}
 $('#controls').addEventListener('click', (e) => { if (e.target.id === 'got-it' || !e.target.closest('.card')) dismissControls(); });
 addEventListener('keydown', (e) => {
-  if (!$('#controls').classList.contains('show') || !['Enter', 'Escape', 'Space', 'NumpadEnter'].includes(e.code)) return;
-  e.preventDefault(); if (e.code !== 'Escape' && $('#controls .ipage.on')?.dataset.p === '0') introPage(1); else dismissControls();
+  if (!$('#controls').classList.contains('show') || !['Enter', 'Escape', 'Space', 'NumpadEnter', 'KeyQ'].includes(e.code)) return;
+  e.preventDefault(); e.stopImmediatePropagation(); if (e.code !== 'Escape' && e.code !== 'KeyQ' && $('#controls .ipage.on')?.dataset.p === '0') introPage(1); else dismissControls();
 }, true);
 
 // ═════════════════════════ BOOT ═════════════════════════
@@ -2506,7 +2766,8 @@ addEventListener('keydown', (e) => {
   setupLightPool();
   renderer.compile(scene, camera);
   setupCulling();
+  renderItemIcons(); drawDock(); setHp(HP_MAX);
   $('#loading').classList.add('gone');
   frame();
-  window.__museum = { SND, narr, teleport, player, cull, hitPlayer, gotHit, others, scene, camera, renderer, updateCulling, upsertOther, lightPool, lightSrc, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
+  window.__museum = { SND, narr, teleport, player, cull, itemObjs, collectItem, hitPlayer, gotHit, others, scene, camera, renderer, updateCulling, upsertOther, lightPool, lightSrc, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
 })();

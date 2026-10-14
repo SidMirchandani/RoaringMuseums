@@ -145,7 +145,7 @@ body.touch .ctl.touch{display:grid}body.touch .keyrow.touch{display:flex}
 .pill b{color:var(--gold2);font-weight:600}
 #snd{pointer-events:auto;cursor:pointer}
 #snd:hover{border-color:var(--gold)}
-#lookhint{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);padding:9px 18px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.55);border-radius:8px;font-size:14px;z-index:12;pointer-events:none;opacity:0;transition:opacity .3s}
+#lookhint{position:fixed;left:50%;bottom:max(22%,250px);transform:translateX(-50%);padding:9px 18px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.55);border-radius:8px;font-size:14px;z-index:12;pointer-events:none;opacity:0;transition:opacity .3s}
 #lookhint.show{opacity:1}
 #lookhint b{color:var(--gold2);letter-spacing:2px;font-size:11px;text-transform:uppercase;margin-right:8px;font-weight:600}
 #online:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 8px var(--green)}
@@ -156,10 +156,44 @@ body.touch .ctl.touch{display:grid}body.touch .keyrow.touch{display:flex}
 #prompt b{color:var(--gold2);letter-spacing:2px;font-size:11px;text-transform:uppercase;margin-right:8px;font-weight:600}
 .mapcard{position:absolute;right:18px;bottom:34px;border-radius:50%;box-shadow:0 6px 24px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4)}
 #minimap{display:block;width:210px;height:210px;border-radius:50%}
-#hint{position:absolute;left:16px;bottom:30px;font-size:12px;color:rgba(246,236,210,.8);line-height:1.9;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#hint{position:absolute;left:16px;bottom:30px;display:flex;flex-direction:column;font-size:12px;color:rgba(246,236,210,.8);line-height:1.75;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#hint kbd{min-width:22px;text-align:center}
+/* the dock, bottom middle: key cards, health bar, the 8-box inventory (which turns into the Final Boss button) */
+#dock{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:stretch;gap:7px;width:calc(8 * var(--slot) + 7 * 6px + 14px);--slot:40px}
+#kcards{display:flex;justify-content:center;gap:8px}
+.kcard{display:flex;align-items:center;gap:2px;padding:5px 11px 5px 7px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.4);border-radius:8px;color:var(--cream);font:500 12px Poppins,sans-serif;pointer-events:auto;cursor:pointer;white-space:nowrap}
+.kcard:hover{border-color:var(--gold);background:rgba(40,34,24,.8)}.kcard[hidden]{display:none}
+.kcard kbd{color:var(--gold2);font-weight:600}
+.kcard #gm{margin-left:6px;font-size:10.5px;letter-spacing:1px}
+#kc-game.on{border-color:#f0b43a;box-shadow:0 0 12px rgba(240,180,58,.35)}
+#hp{display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.4);border-radius:8px;pointer-events:auto}
+#hp em{font-style:normal;color:#e0604c;font-size:13px;line-height:1}
+#hp .bar{flex:1;height:8px;border-radius:4px;background:rgba(0,0,0,.45);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+#hp .bar i{display:block;height:100%;width:100%;border-radius:4px;background:linear-gradient(90deg,#7cc46a,#b6d86a);transition:width .25s}
+#hp b{min-width:26px;text-align:right;font:600 11.5px Poppins,sans-serif;color:var(--cream);font-variant-numeric:tabular-nums}
+#hp.low .bar i{background:linear-gradient(90deg,#c0392b,#e0604c);animation:hplow 1s ease-in-out infinite}@keyframes hplow{50%{opacity:.55}}
+#hp.hurt{animation:hpshake .35s}@keyframes hpshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#inv{position:relative;padding:6px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.4);border-radius:10px;pointer-events:auto}
+#inv .slots{display:flex;gap:6px}
+.slot{width:var(--slot);height:var(--slot);flex:none;border-radius:7px;border:1px solid rgba(212,173,85,.28);background:rgba(0,0,0,.35);display:grid;place-items:center;overflow:hidden}
+.slot img{width:92%;height:92%;object-fit:contain;filter:brightness(0) invert(1) opacity(.13)}
+.slot.got{border-color:rgba(246,226,160,.75);background:radial-gradient(circle,rgba(212,173,85,.28),rgba(0,0,0,.3) 70%)}.slot.got img{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.slot.pop{animation:slotpop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes slotpop{0%{transform:scale(.4)}60%{transform:scale(1.15);box-shadow:0 0 16px rgba(246,226,160,.8)}}
+#boss{display:none;width:100%;height:var(--slot);border:none;border-radius:7px;background:linear-gradient(180deg,#d9604a,#8a2a1e);color:#fff3e0;font:700 14px Poppins,sans-serif;letter-spacing:3px;text-transform:uppercase;cursor:pointer;align-items:center;justify-content:center;gap:4px;box-shadow:0 0 18px rgba(217,96,74,.45);animation:bosspulse 1.8s ease-in-out infinite}
+#boss kbd{color:#fff3e0;border-color:rgba(255,243,224,.6);letter-spacing:0}#boss:hover{filter:brightness(1.1)}
+@keyframes bosspulse{50%{box-shadow:0 0 28px rgba(217,96,74,.8)}}
+#inv.complete .slots{display:none}#inv.complete #boss{display:flex}
+.invtip{position:absolute;left:50%;bottom:calc(100% + 98px);transform:translateX(-50%) translateY(6px);width:300px;padding:9px 14px;background:rgba(14,16,24,.88);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.55);border-radius:8px;font-size:12.5px;line-height:1.5;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.invtip b{color:var(--gold2)}
+#inv:not(.complete):hover .invtip,#inv.peek:not(.complete) .invtip{opacity:1;transform:translateX(-50%)}
+body.touch #dock kbd,body.touch #kc-game{display:none}
+@media (max-width:1000px){#dock{--slot:32px}}
+@media (max-height:500px){#dock{--slot:24px;gap:4px;bottom:20px}.kcard{padding:2px 8px;font-size:11px}#hp{padding:2px 8px;gap:6px}#hp .bar{height:6px}#inv{padding:4px;border-radius:8px}#inv .slots{gap:5px}.slot{border-radius:5px}#dock{width:calc(8 * var(--slot) + 7 * 5px + 10px)}.invtip{bottom:calc(100% + 64px)}}
+#banner{z-index:2}
+#fade{position:fixed;inset:0;z-index:40;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}#fade.on{opacity:1}
 #banner{position:absolute;left:50%;top:14%;transform:translateX(-50%) translateY(-14vh) scale(.15);transform-origin:50% 0;text-align:center;opacity:0;transition:opacity .45s,transform .55s cubic-bezier(.5,0,.2,1);pointer-events:none;padding:18px 48px;border-radius:16px;background:rgba(14,16,24,.5);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.45)}
 #banner.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
-/* minimized banner: a pull tab hanging from the middle of the top edge; click it (or press B) to bring the banner back */
+/* minimized banner: a pull tab hanging from the middle of the top edge; click it (or press E) to bring the banner back */
 #btab{position:absolute;top:0;left:50%;transform:translate(-50%,-110%);transition:transform .45s cubic-bezier(.3,1.4,.5,1) .25s;display:flex;align-items:center;gap:8px;padding:6px 16px 8px;border:1px solid rgba(212,173,85,.55);border-top:none;border-radius:0 0 12px 12px;background:rgba(14,16,24,.72);backdrop-filter:blur(8px);color:var(--gold2);font:600 11px Poppins,sans-serif;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;pointer-events:none;white-space:nowrap}
 #btab.show{transform:translate(-50%,0);pointer-events:auto}
 #btab:hover{background:rgba(40,34,24,.85);color:#fff}
@@ -193,14 +227,18 @@ body.touch #btour kbd{display:none}body.touch #btour{padding-left:18px}
 #tour .tplay .i-pause,#tour.playing .tplay .i-play{display:none}#tour.playing .tplay .i-pause{display:block}
 #tour .tb:disabled{opacity:.28;cursor:default}#tour.noaudio .tplay{opacity:.35;filter:saturate(.3)}
 #tour .tquiz{width:0;padding:0;margin-left:-10px;height:42px;border-radius:21px;border:none;overflow:hidden;opacity:0;background:linear-gradient(180deg,#e9c97a,#b8903a);color:#1a1206;font:700 12.5px Poppins,sans-serif;letter-spacing:2.5px;cursor:pointer;white-space:nowrap;transition:width .4s cubic-bezier(.4,0,.2,1),padding .4s,margin .4s,opacity .3s}
-#tour.atquiz .tprev,#tour.atquiz .tnext{width:0;margin:0 -5px;opacity:0;border-width:0;pointer-events:none}
-#tour.atquiz .tquiz{width:92px;padding:0 14px;margin-left:0;opacity:1}#tour .tquiz:hover{filter:brightness(1.08)}
+#tour .tnext{gap:6px}#tour .tfin{display:none;font:600 12.5px Poppins,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+#tour.atend .tnext{width:106px;border-radius:21px;display:flex;align-items:center;justify-content:center;background:rgba(212,173,85,.16);border-color:var(--gold)}#tour.atend .tfin{display:inline}
+#tour.atquiz .tquiz{width:92px;padding:0 14px;margin-left:0;opacity:1}
+#tour .tkeys{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);display:flex;gap:14px;padding:4px 12px;border-radius:14px;background:rgba(14,16,24,.72);font:500 11px Poppins,sans-serif;color:#cdbf9d;white-space:nowrap}
+#tour .tkeys kbd{color:var(--gold2);font-size:10.5px;padding:0 5px}
+body.touch #tour .tkeys{display:none}#tour .tquiz:hover{filter:brightness(1.08)}
 #tour .tnext.nudge{animation:tnudge 1.4s ease-in-out infinite}@keyframes tnudge{50%{border-color:#f2d68e;box-shadow:0 0 14px rgba(242,214,142,.55)}}
 #tour .tscrub{display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:20px;background:rgba(14,16,24,.82);border:1px solid rgba(212,173,85,.35);backdrop-filter:blur(10px);font:500 11px Poppins,sans-serif;color:#cdbf9d;font-variant-numeric:tabular-nums;opacity:0;transform:translateY(6px);max-height:0;margin-bottom:-8px;overflow:hidden;transition:opacity .25s,transform .3s,max-height .3s,margin .3s}
 #tour.started .tscrub{opacity:1;transform:none;max-height:40px;margin-bottom:0}
 #tour .tscrub input{width:min(260px,40vw);accent-color:#d4ad55;height:4px;cursor:pointer}
 .panel.hastour{padding-bottom:40px}
-@media (max-height:500px){#tour{bottom:-8px;gap:4px}#tour .tbtns{gap:6px;padding:3px}#tour .tb{width:34px;height:34px}#tour.atquiz .tquiz{width:78px}#tour .tquiz{height:34px;border-radius:17px}#tour .tscrub{padding:3px 10px}.panel.hastour{padding-bottom:30px}}
+@media (max-height:500px){#tour{bottom:-8px;gap:4px}#tour .tbtns{gap:6px;padding:3px}#tour .tb{width:34px;height:34px}#tour.atend .tnext{width:92px}#tour .tkeys{display:none}#tour.atquiz .tquiz{width:78px}#tour .tquiz{height:34px;border-radius:17px}#tour .tscrub{padding:3px 10px}.panel.hastour{padding-bottom:30px}}
 /* a guided-tour step: the card's contents cross-fade to the next item */
 #panel>*{transition:opacity .16s}#panel.swap>*{opacity:0}
 #banner .bhint{margin-top:12px;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,220,196,.6)}
@@ -210,12 +248,13 @@ body.touch #btour kbd{display:none}body.touch #btour{padding-left:18px}
 .toast.out{opacity:0;transform:translateY(-8px)}
 .toast b{color:var(--gold2)}
 @keyframes tin{from{opacity:0;transform:translateY(-8px)}}
-#tokencard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;transition:all .5s cubic-bezier(.2,1.4,.4,1);z-index:31;text-align:center;padding:28px 36px;width:min(420px,90vw);background:var(--glass);backdrop-filter:blur(14px)}
-#tokencard.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#tokencard,#itemcard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;transition:all .5s cubic-bezier(.2,1.4,.4,1);z-index:31;text-align:center;padding:28px 36px;width:min(420px,90vw);background:var(--glass);backdrop-filter:blur(14px)}
+#tokencard.show,#itemcard.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#itemcard img{display:block;width:96px;height:96px;margin:-6px auto 6px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
 .coin,.coin-big{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;background:radial-gradient(circle at 35% 30%,#ffe7a0,#f0b43a 45%,#b8761c);display:grid;place-items:center;font:700 26px "Playfair Display";color:#6a3e08;border:3px solid #c98420}
-#tokencard small{letter-spacing:5px;color:var(--gold);font-size:11px;font-weight:600}
-#tokencard h2{font-family:"Playfair Display";font-size:28px;margin:6px 0 10px}
-#tokencard p{line-height:1.55;font-size:14.5px}
+#tokencard small,#itemcard small{letter-spacing:5px;color:var(--gold);font-size:11px;font-weight:600}
+#tokencard h2,#itemcard h2{font-family:"Playfair Display";font-size:28px;margin:6px 0 10px}
+#tokencard p,#itemcard p{line-height:1.55;font-size:14.5px}
 #tokencard b{color:var(--gold2)}
 
 /* game mode: old-film overlay (the 3D scene itself goes sepia in the shaders; coins stay gold) */
@@ -296,6 +335,33 @@ blockquote cite{display:block;font-family:"Poppins";font-style:normal;font-size:
 .why{margin-top:10px;font-size:13.5px;line-height:1.5}
 /* room tests + final test */
 .panel.quiz{width:min(600px,calc(100vw - 32px))}
+/* knocked out: a slow fade to black, "You Died" fades in and out, then the respawn question */
+#death{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:radial-gradient(ellipse at center,#120404 0%,#000 70%);opacity:0;visibility:hidden;transition:opacity 1.6s ease,visibility 1.6s}
+#death.on{opacity:1;visibility:visible}
+#death h1{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) scale(.96);margin:0;text-align:center;font:700 clamp(48px,9vw,104px) "Playfair Display",serif;letter-spacing:.14em;text-transform:uppercase;color:#b3261e;text-shadow:0 0 40px rgba(179,38,30,.55);opacity:0;transition:opacity 1.2s ease,transform 2.6s ease;pointer-events:none}
+#death.title h1{opacity:1;transform:translateY(-50%) scale(1)}
+.dcard{width:min(560px,calc(100vw - 40px));opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+#death.ask .dcard{opacity:1;transform:none;pointer-events:auto}
+.dcard small{display:block;text-align:center;font:600 11px Poppins,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#d9604a;margin-bottom:14px}
+.dcard .dq{font:600 21px/1.4 "Playfair Display",serif;color:var(--cream);text-align:center;margin:0 0 20px}
+.dcard .opts button{background:rgba(255,255,255,.035);border-color:rgba(212,173,85,.22)}
+.dcard .why{text-align:center;min-height:1.5em;color:var(--muted)}
+.dcard .dnext:not([hidden]){display:block;margin:14px auto 0}
+.panel.boss{border-color:rgba(217,96,74,.65);background:linear-gradient(180deg,rgba(40,10,8,.62),rgba(14,16,24,.6))}
+.bossbar{margin:6px 0 8px}.bb-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.bb-top b{font:700 16px "Playfair Display",serif;letter-spacing:3px;text-transform:uppercase;color:#f0a090}
+.hearts i{font-style:normal;font-size:17px;color:#e0604c;margin-left:3px;transition:opacity .3s,filter .3s}.hearts i.lost{opacity:.25;filter:grayscale(1)}
+.bb-hp{position:relative;height:14px;border-radius:7px;background:rgba(0,0,0,.5);overflow:hidden;border:1px solid rgba(217,96,74,.5)}
+.bb-hp i{display:block;height:100%;background:linear-gradient(90deg,#8a1e14,#d9604a);transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.bb-hp s{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(0,0,0,.45)}
+.boss-face{position:relative;width:110px;height:64px;margin:4px auto 8px;border-radius:55px 55px 20px 20px;background:radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.95),rgba(40,8,6,.9) 60%,rgba(120,20,12,.35));box-shadow:0 0 30px rgba(217,96,74,.35);animation:bosshover 3s ease-in-out infinite}
+.boss-face i{position:absolute;top:26px;width:20px;height:9px;border-radius:50%;background:#ffd27a;box-shadow:0 0 12px #ff9a50,0 0 4px #fff}
+.boss-face i:first-child{left:28px;transform:rotate(14deg)}.boss-face i:last-child{right:28px;transform:rotate(-14deg)}
+@keyframes bosshover{50%{transform:translateY(-4px)}}
+.panel.hit .boss-face{animation:bosshit .45s}.panel.hit .bb-hp{box-shadow:0 0 16px rgba(246,226,160,.8)}
+@keyframes bosshit{20%{transform:translateX(10px) rotate(4deg);filter:brightness(2)}60%{transform:translateX(-6px)}}
+.panel.hurt{animation:panelhurt .45s}@keyframes panelhurt{20%{transform:translateX(-8px);box-shadow:0 0 40px rgba(217,96,74,.7)}60%{transform:translateX(6px)}}
+.trophy{font-size:60px;text-align:center;margin:6px 0 2px;filter:drop-shadow(0 0 14px rgba(246,226,160,.6))}
 .opts button b{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;border:1px solid rgba(212,173,85,.55);color:var(--gold2);font-size:11.5px;font-weight:600;flex:none}
 .opts button{display:flex;align-items:center}
 .opts button:disabled{cursor:default}
@@ -306,7 +372,7 @@ blockquote cite{display:block;font-family:"Poppins";font-style:normal;font-size:
 .panel h2.qn{font-size:20px;margin-top:6px}
 .m-bar .btn,.qact .btn{background:linear-gradient(180deg,#e9c97a,#b8903a);border:none;color:#1a1206;padding:9px 18px;font-size:12.5px}
 .m-bar .btn:hover:not(:disabled){background:linear-gradient(180deg,#f2d68e,#c49a42)}
-.qnext{margin-left:auto}
+.qnext{margin-left:auto}.btn[hidden]{display:none}
 .score{display:flex;justify-content:center;align-items:baseline;gap:8px;margin:10px 0 2px;font-family:"Playfair Display",serif}
 .score b{font-size:72px;color:var(--gold2);line-height:1}.score span{font-size:28px;color:var(--muted)}
 .qact{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
@@ -424,7 +490,7 @@ body.touch #stage canvas{touch-action:none}
 @media (orientation:portrait){body.touch #rotate{display:grid}}
 @media (max-width:760px){#hint{display:none}#minimap{width:160px;height:160px}.effects{grid-template-columns:1fr}}
 </style>
-<script src="js/config.js?v=1.26"></script>
+<script src="js/config.js?v=1.27"></script>
 <script defer src="vendor/firebase/firebase-app-compat.js"></script>
 <script defer src="vendor/firebase/firebase-auth-compat.js"></script>
 <script defer src="vendor/firebase/firebase-database-compat.js"></script>
@@ -468,7 +534,7 @@ body.touch #stage canvas{touch-action:none}
       <figure><div class="viz keys"><span class="k kw">W</span><span class="k ka">A</span><span class="k ks">S</span><span class="k kd">D</span><small>or arrow keys</small></div><figcaption><b>Walk</b>W A S D</figcaption></figure>
       <figure><div class="viz"><svg class="mouse" viewBox="0 0 120 80"><path class="arr l" d="M22 40 l12 -9 v18 z"/><path class="arr r" d="M98 40 l-12 -9 v18 z"/><g class="body"><rect x="44" y="12" width="32" height="54" rx="16"/><path d="M60 12 v20 M44 32 h32"/><rect class="wheel" x="57.5" y="18" width="5" height="9" rx="2.5"/></g></svg></div><figcaption><b>Look around</b>Move the mouse</figcaption></figure>
       <figure><div class="viz"><div class="glowpic"><i></i></div><svg class="cursor" viewBox="0 0 24 24"><path d="M5 2 l14 12 -6.5 1 3.8 7 -3 1.5 -3.8 -7 -4.5 4.5 z"/></svg></div><figcaption><b>Open</b>Click anything that glows</figcaption></figure>
-      <figure><div class="viz"><div class="minicard"><span class="xbtn"></span><i></i><i></i><i></i></div></div><figcaption><b>Close</b>The × or click outside</figcaption></figure>
+      <figure><div class="viz"><div class="minicard"><span class="xbtn"></span><i></i><i></i><i></i></div></div><figcaption><b>Close</b>Q, the × or click outside</figcaption></figure>
     </div>
     <div class="ctl touch">
       <figure><div class="viz"><div class="stick"><i></i></div></div><figcaption><b>Walk</b>Left thumb stick</figcaption></figure>
@@ -476,7 +542,7 @@ body.touch #stage canvas{touch-action:none}
       <figure><div class="viz"><div class="glowpic"><i></i></div><span class="tapring"></span></div><figcaption><b>Open</b>Tap anything that glows</figcaption></figure>
       <figure><div class="viz"><div class="minicard"><i></i><i></i><i></i></div><span class="tapring out"></span></div><figcaption><b>Close</b>Tap outside it</figcaption></figure>
     </div>
-    <div class="keyrow desk"><span><kbd>G</kbd>Game mode: find 5 tokens</span><span><kbd>M</kbd>Music on / off</span><span><kbd>B</kbd>Room banner</span><span><kbd>Esc</kbd>Pause</span></div>
+    <div class="keyrow desk"><span><kbd>G</kbd>Game mode: find 5 tokens</span><span><kbd>M</kbd>Music on / off</span><span><kbd>E</kbd>Room info</span><span><kbd>Space</kbd>Tour</span><span><kbd>Esc</kbd>Pause</span></div>
     <div class="keyrow touch"><span><kbd class="round">G</kbd>Game mode: find 5 tokens</span><span><kbd class="round">♪</kbd>Music on / off</span><span><kbd>▾</kbd>Top tab: room banner</span></div>
     <button class="enter" type="button" id="i-next">Next: what to expect</button>
   </section>
@@ -508,8 +574,13 @@ body.touch #stage canvas{touch-action:none}
   <div id="crosshair"></div>
   <div id="prompt"></div>
   <div id="banner"><button id="bclose" class="xbtn" aria-label="Close" title="Close"></button><small>Room</small><h1>Room</h1><div class="rule"></div><em></em><p class="swbat" hidden></p><button type="button" id="btour" hidden><kbd>SPACE</kbd><span>Guided tour of this room</span></button><p class="bnarr" hidden></p><p class="bhint"></p></div>
-  <button id="btab" title="Show the room banner"><span></span><i></i><kbd>B</kbd></button>
-  <div id="hint"><kbd>WASD</kbd>move · <kbd>Click</kbd>open · <kbd>×</kbd>close · <kbd>G</kbd>game mode <span id="gm">● ON</span> · <kbd>M</kbd>music · <kbd>Esc</kbd>pause</div>
+  <button id="btab" title="Show the room banner (E)"><span></span><i></i><kbd>E</kbd></button>
+  <div id="hint"><span><kbd>WASD</kbd>move</span><span><kbd>Click</kbd>open</span><span><kbd>Q</kbd>close</span><span><kbd>E</kbd>room info</span><span><kbd>M</kbd>music</span><span><kbd>Esc</kbd>pause</span></div>
+  <div id="dock">
+    <div id="kcards"><button type="button" class="kcard" id="kc-game"><kbd>G</kbd>Game mode<span id="gm">● ON</span></button><button type="button" class="kcard" id="kc-tour" hidden><kbd>Space</kbd>Tour guide</button></div>
+    <div id="hp" title="Health: you heal slowly; about 20 hits knock you out"><em>♥</em><div class="bar"><i></i></div><b>100</b></div>
+    <div id="inv"><div class="slots"></div><button type="button" id="boss"><kbd>F</kbd><span>Final Boss</span></button><div class="invtip"></div></div>
+  </div>
   <div id="joy"><i></i></div>
   <div id="tbtns"><button type="button" id="t-game" aria-label="Game mode">G</button><button type="button" id="t-snd" aria-label="Music">♪</button></div>
   <div class="mapcard"><canvas id="minimap" width="400" height="400" aria-label="Map"></canvas></div>
@@ -518,17 +589,20 @@ body.touch #stage canvas{touch-action:none}
 <div id="lookhint"><b>Drag</b>to look around · click to lock the mouse · W A S D walks</div>
 <div id="toasts"></div>
 <div id="tokencard" class="deco"><div class="coin">20</div><small>TOKEN COLLECTED</small><h2>Token</h2><p></p></div>
+<div id="itemcard" class="deco"><img alt=""><small>ITEM FOUND</small><h2>Item</h2><p></p></div>
+<div id="fade"></div>
+<div id="death"><h1>You Died</h1><div class="dcard"><small>Answer to respawn</small><p class="dq"></p><div class="opts"></div><div class="why"></div><button type="button" class="btn dnext" hidden>Try another question</button></div></div>
 
 <div id="pause"><div class="card deco">
   <h2>Paused</h2><div class="go">Click off to keep exploring</div>
-  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open an exhibit</td></tr><tr><td><kbd>×</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>M</kbd></td><td><span id="pause-snd" style="cursor:pointer;text-decoration:underline dotted">Music on / off</span></td></tr></table>
+  <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open an exhibit</td></tr><tr><td><kbd>Q</kbd> / <kbd>×</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>E</kbd></td><td>Room info (the room's banner)</td></tr><tr><td><kbd>Space</kbd></td><td>Guided tour (in a tour room)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>F</kbd></td><td>Final Boss (once all 8 items are found)</td></tr><tr><td><kbd>M</kbd></td><td><span id="pause-snd" style="cursor:pointer;text-decoration:underline dotted">Music on / off</span></td></tr></table>
 </div></div>
 
 <div id="modal"><div class="pwrap"><div id="panel" class="panel"></div><button id="pclose" class="xbtn" aria-label="Close" title="Close"></button>
   <div id="tour"><div class="tscrub"><span class="tcur">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Seek"><span class="tdur">0:00</span></div>
-    <div class="tbtns"><button type="button" class="tb tprev" aria-label="Previous item" title="Previous item"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5.6v12.8L9.6 12z"/></svg></button><button type="button" class="tb tplay" aria-label="Play the narration" title="Play the narration"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><button type="button" class="tb tnext" aria-label="Next item" title="Next item"><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM5 5.6l9.4 6.4L5 18.4z"/></svg></button><button type="button" class="tquiz" aria-label="Take the room test">QUIZ</button></div></div>
+    <div class="tbtns"><button type="button" class="tb tprev" aria-label="Previous item" title="Previous item"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5.6v12.8L9.6 12z"/></svg></button><button type="button" class="tb tplay" aria-label="Play the narration" title="Play the narration"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><button type="button" class="tquiz" aria-label="Take the room test">QUIZ</button><button type="button" class="tb tnext" aria-label="Next item" title="Next item"><span class="tfin">Finish</span><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM5 5.6l9.4 6.4L5 18.4z"/></svg></button></div><div class="tkeys"></div></div>
 </div></div>
 
-<script type="module" src="js/main.js?v=1.26"></script>
+<script type="module" src="js/main.js?v=1.27"></script>
 </body>
 </html>

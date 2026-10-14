@@ -111,6 +111,28 @@ export const TOKENS = [
     options: ['Gangsters got government licenses to sell liquor', 'Police stopped enforcing all other laws instead', 'The 18th Amendment also legalized gambling', 'A banned product millions wanted made gangs rich'], answer: 3 },
 ];
 
+// COLLECTIBLE ITEMS - one hidden somewhere in each of the 8 rooms (the Overview, Rooms 1-5 and both secret rooms).
+// Click one to pick it up; your 8 inventory boxes at the bottom of the screen fill up, and all 8 unlock the Final Boss.
+//   at: [tileX, tileY] (fractions allowed), y: height it floats at, model: which little 3D object it is (ITEM_MODELS in main.js)
+export const ITEMS = [
+  { id: 'record', room: 'lobby', model: 'record', name: 'Jazz Record', at: [9.3, 7.7], y: 1.0,
+    line: 'A 78 rpm record. Jazz spread on records and radio so fast that the decade was nicknamed the Jazz Age.' },
+  { id: 'suitcase', room: 'w1', model: 'suitcase', name: 'Migrant\'s Suitcase', at: [12.7, 15.3], y: 0.9,
+    line: 'Families heading north on the Illinois Central often carried everything they owned in one cardboard suitcase.' },
+  { id: 'placard', room: 'w2', model: 'placard', name: 'Strike Placard', at: [31.3, 7.7], y: 1.0,
+    line: 'In 1919 more than four million workers went on strike, and many Americans blamed the strikes on Reds.' },
+  { id: 'roller', room: 'nook', model: 'roller', name: 'Ink Roller', at: [28.7, 4.63], y: 1.15,
+    line: 'Radicals printed their own leaflets in hiding, inking the type by hand with a roller like this one.' },
+  { id: 'scroll', room: 'w3', model: 'scroll', name: 'Bill of Rights', at: [41.6, 13.6], y: 1.0,
+    line: 'The ACLU was founded in 1920 to defend the rights in the first ten amendments, for everyone.' },
+  { id: 'gavel', room: 'w4', model: 'gavel', name: 'Judge\'s Gavel', at: [45.6, 7.6], y: 1.0,
+    line: 'In 1925 the Supreme Court ruled in Gitlow v. New York that the states must respect free speech too.' },
+  { id: 'flask', room: 'w5', model: 'flask', name: 'Hip Flask', at: [62.5, 11.5], y: 1.0,
+    line: 'Prohibition made the pocket flask a fashion item, easy to hide in a coat or a garter.' },
+  { id: 'headband', room: 'speak', model: 'headband', name: 'Flapper Headband', at: [62.15, 18.9], y: 1.35,
+    line: 'A beaded headband with a feather was the flapper\'s signature look at the speakeasy.' },
+];
+
 export const EQ = {
   A1: 'How do citizens, civic ideals and government institutions interact to balance the needs of individuals and the common good?',
   A2: 'How have economic, political and cultural decisions promoted or prevented the growth of personal freedom, individual responsibility, equality and respect for human dignity?',

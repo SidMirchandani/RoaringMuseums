@@ -41,6 +41,8 @@ Each room's entry banner names the SWBAT it covers.
 
 *Start - The Roaring Society, 1915–1933.*
 
+**Hidden item:** Jazz Record - A 78 rpm record. Jazz spread on records and radio so fast that the decade was nicknamed the Jazz Age.
+
 ### Welcome to The Roaring Society
 
 *Start here · Sign*
@@ -167,7 +169,9 @@ Each room's entry banner names the SWBAT it covers.
 
 **SWBAT 1:** Analyze the push-pull factors that led to the Great Migration and increase in racial tensions, restrictive laws, repressive organizations, and violence, using quantitative or qualitative data.
 
-**Guided tour narrated by:** Kumar
+**Tour guide:** Kumar
+
+**Hidden item:** Migrant's Suitcase - Families heading north on the Illinois Central often carried everything they owned in one cardboard suitcase.
 
 ### The Chicago Train
 
@@ -379,7 +383,9 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 
 **SWBAT 3:** Cite specific evidence of social intolerance, xenophobia, and fear of anarchists that lead to government policies restricting immigration, advocacy, and labor organizations.
 
-**Guided tour narrated by:** Malvika
+**Tour guide:** Malvika
+
+**Hidden item:** Strike Placard - In 1919 more than four million workers went on strike, and many Americans blamed the strikes on Reds.
 
 ### The "Soviet Ark"
 
@@ -580,7 +586,9 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 
 **SWBAT 3:** Cite specific evidence of social intolerance, xenophobia, and fear of anarchists that lead to government policies restricting immigration, advocacy, and labor organizations.
 
-**Guided tour narrated by:** Malvika
+**Tour guide:** Malvika
+
+**Hidden item:** Ink Roller - Radicals printed their own leaflets in hiding, inking the type by hand with a roller like this one.
 
 ### The Hidden Press
 
@@ -658,7 +666,9 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 
 **SWBAT 2:** Recognize the birth of the ACLU.
 
-**Guided tour narrated by:** Kumar
+**Tour guide:** Kumar
+
+**Hidden item:** Bill of Rights - The ACLU was founded in 1920 to defend the rights in the first ten amendments, for everyone.
 
 ### The Scales of Justice
 
@@ -843,7 +853,9 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 
 **SWBAT 4:** Cite the significance of Gitlow v. New York.
 
-**Guided tour narrated by:** Manroop
+**Tour guide:** Manroop
+
+**Hidden item:** Judge's Gavel - In 1925 the Supreme Court ruled in Gitlow v. New York that the states must respect free speech too.
 
 ### The Printing Press
 
@@ -1008,7 +1020,9 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 
 **SWBAT 5:** Analyze the intended and unintended effects of Prohibition.
 
-**Guided tour narrated by:** Sid
+**Tour guide:** Sid
+
+**Hidden item:** Hip Flask - Prohibition made the pocket flask a fashion item, easy to hide in a coat or a garter.
 
 ### The Moonshine Still
 
@@ -1204,7 +1218,9 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 
 **SWBAT 5:** Analyze the intended and unintended effects of Prohibition.
 
-**Guided tour narrated by:** Sid
+**Tour guide:** Sid
+
+**Hidden item:** Flapper Headband - A beaded headband with a feather was the flapper's signature look at the speakeasy.
 
 ### "Joe Sent Me": Izzy and Moe
 
