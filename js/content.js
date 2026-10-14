@@ -22,13 +22,13 @@
 export const ROOMS = {
   lobby: { name: 'Overview', short: 'Overview', num: 'Start', x0: 1, x1: 9, y0: 7, y1: 15, wall: '#7d7465', accent: '#a88f5c', floor: 'marble', light: 0xffd9a0, spawn: [5, 14, 0], blurb: 'The Roaring Society, 1915–1933' },
   w1: { name: 'The Great Migration', short: 'Great Migration', num: 'Room 1', x0: 12, x1: 20, y0: 7, y1: 15, wall: '#2c3b3a', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [12, 11, -Math.PI / 2], blurb: 'Push, pull, and the backlash', swbat: 1, narrator: 'Kumar' },
-  w2: { name: 'The Red Scare & Nativism', short: 'Red Scare', num: 'Room 2', x0: 23, x1: 31, y0: 7, y1: 15, wall: '#42302f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [23, 11, -Math.PI / 2], blurb: 'Fear of radicals and immigrants', swbat: 3, narrator: 'Sid' },
+  w2: { name: 'The Red Scare & Nativism', short: 'Red Scare', num: 'Room 2', x0: 23, x1: 31, y0: 7, y1: 15, wall: '#42302f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [23, 11, -Math.PI / 2], blurb: 'Fear of radicals and immigrants', swbat: 3, narrator: 'Malvika' },
   w3: { name: 'Birth of the ACLU', short: 'ACLU', num: 'Room 3', x0: 34, x1: 42, y0: 7, y1: 15, wall: '#2c323f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [34, 11, -Math.PI / 2], blurb: 'Defending the Bill of Rights', swbat: 2, narrator: 'Kumar' },
-  w4: { name: 'Gitlow v. New York', short: 'Gitlow', num: 'Room 4', x0: 45, x1: 53, y0: 7, y1: 15, wall: '#2e382f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [45, 11, -Math.PI / 2], blurb: 'Free speech reaches the states', swbat: 4, narrator: 'Sid' },
+  w4: { name: 'Gitlow v. New York', short: 'Gitlow', num: 'Room 4', x0: 45, x1: 53, y0: 7, y1: 15, wall: '#2e382f', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [45, 11, -Math.PI / 2], blurb: 'Free speech reaches the states', swbat: 4, narrator: 'Manroop' },
   w5: { name: 'Prohibition', short: 'Prohibition', num: 'Room 5', x0: 56, x1: 64, y0: 7, y1: 15, wall: '#3a2f37', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [56, 11, -Math.PI / 2], blurb: 'The noble experiment', swbat: 5, narrator: 'Sid' },
   ref: { name: 'The Final Room', short: 'Final Room', num: 'End', x0: 67, x1: 73, y0: 7, y1: 15, wall: '#362d25', accent: '#b49a62', floor: 'carpet', light: 0xffd9a0, spawn: [67, 11, -Math.PI / 2], blurb: 'Bib · Test · EQs · Final · Download' },
   speak: { name: 'The Speakeasy', short: 'Speakeasy', num: 'Secret', x0: 57, x1: 63, y0: 18, y1: 21, wall: '#2e2120', accent: '#b08a50', floor: 'darkwood', light: 0xffb070, hidden: true, spawn: [60, 18, Math.PI], blurb: 'Joe sent me', swbat: 5, narrator: 'Sid' },
-  nook: { name: 'The Hideout', short: 'Hideout', num: 'Secret', x0: 26, x1: 28, y0: 2, y1: 4, wall: '#2a2826', accent: '#a08a5a', floor: 'stone', light: 0xffe0b0, hidden: true, spawn: [27, 4, 0], blurb: 'Where the pamphlets were hidden', swbat: 3, narrator: 'Sid' }
+  nook: { name: 'The Hideout', short: 'Hideout', num: 'Secret', x0: 26, x1: 28, y0: 2, y1: 4, wall: '#2a2826', accent: '#a08a5a', floor: 'stone', light: 0xffe0b0, hidden: true, spawn: [27, 4, 0], blurb: 'Where the pamphlets were hidden', swbat: 3, narrator: 'Malvika' }
   };
 
 // A tour room's `narrator` is credited on its entry banner and in docs/CONTENT.md (who recorded its guided-tour narration).

@@ -379,7 +379,7 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 
 **SWBAT 3:** Cite specific evidence of social intolerance, xenophobia, and fear of anarchists that lead to government policies restricting immigration, advocacy, and labor organizations.
 
-**Guided tour narrated by:** Sid
+**Guided tour narrated by:** Malvika
 
 ### The "Soviet Ark"
 
@@ -580,7 +580,7 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 
 **SWBAT 3:** Cite specific evidence of social intolerance, xenophobia, and fear of anarchists that lead to government policies restricting immigration, advocacy, and labor organizations.
 
-**Guided tour narrated by:** Sid
+**Guided tour narrated by:** Malvika
 
 ### The Hidden Press
 
@@ -843,7 +843,7 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 
 **SWBAT 4:** Cite the significance of Gitlow v. New York.
 
-**Guided tour narrated by:** Sid
+**Guided tour narrated by:** Manroop
 
 ### The Printing Press
 
