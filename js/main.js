@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=1.23';
-import { IMAGES } from './images.js?v=1.23';
+import { ROOMS, DOORS, SOLIDS, TOKENS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=1.24';
+import { IMAGES } from './images.js?v=1.24';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -1558,6 +1558,7 @@ function roomBanner(rk) {
   const b = $('#banner'); b.querySelector('small').textContent = r.num; b.querySelector('h1').textContent = r.name; b.querySelector('em').textContent = r.blurb || '';
   b.querySelector('.bhint').textContent = TOUCH ? 'Tap anywhere to dismiss' : 'Press B or click anywhere to dismiss';
   const bt = $('#btour'); bt.hidden = !TOUR_ROOMS.includes(rk); bt.querySelector('span').textContent = TOUCH ? 'Tap here for a guided tour of this room' : 'for a guided tour of this room';
+  const bn = b.querySelector('.bnarr'); bn.hidden = !(r.narrator && TOUR_ROOMS.includes(rk)); if (!bn.hidden) bn.innerHTML = `Narrated by <b>${esc(r.narrator)}</b>`;
   const sw = b.querySelector('.swbat'); sw.hidden = !r.swbat; if (r.swbat) sw.innerHTML = `<b>SWBAT ${r.swbat}</b>${esc(SWBATS[r.swbat - 1])}`;
   $('#btab span').textContent = (/^Room/.test(r.num) ? r.num : r.short) + (r.swbat ? ` · SWBAT ${r.swbat}` : '');
   bannerRoom = rk; showBanner();

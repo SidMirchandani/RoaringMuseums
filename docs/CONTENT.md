@@ -167,6 +167,8 @@ Each room's entry banner names the SWBAT it covers.
 
 **SWBAT 1:** Analyze the push-pull factors that led to the Great Migration and increase in racial tensions, restrictive laws, repressive organizations, and violence, using quantitative or qualitative data.
 
+**Guided tour narrated by:** Aarav Kumar
+
 ### The Chicago Train
 
 *Object · 1916–1930 · Centerpiece (3D object) · EQ A2*
@@ -377,6 +379,8 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 
 **SWBAT 3:** Cite specific evidence of social intolerance, xenophobia, and fear of anarchists that lead to government policies restricting immigration, advocacy, and labor organizations.
 
+**Guided tour narrated by:** Siddharth Mirchandani
+
 ### The "Soviet Ark"
 
 *Object · December 21, 1919 · Centerpiece (3D object) · EQ A1, A2*
@@ -576,6 +580,8 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 
 **SWBAT 3:** Cite specific evidence of social intolerance, xenophobia, and fear of anarchists that lead to government policies restricting immigration, advocacy, and labor organizations.
 
+**Guided tour narrated by:** Siddharth Mirchandani
+
 ### The Hidden Press
 
 *Object · 1918–1920 · Centerpiece (3D object) · EQ A1*
@@ -651,6 +657,8 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 *Room 3 - Defending the Bill of Rights.*
 
 **SWBAT 2:** Recognize the birth of the ACLU.
+
+**Guided tour narrated by:** Aarav Kumar
 
 ### The Scales of Justice
 
@@ -835,6 +843,8 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 
 **SWBAT 4:** Cite the significance of Gitlow v. New York.
 
+**Guided tour narrated by:** Siddharth Mirchandani
+
 ### The Printing Press
 
 *Object · 1919 · Centerpiece (3D object) · EQ A1, A2*
@@ -997,6 +1007,8 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 *Room 5 - The noble experiment.*
 
 **SWBAT 5:** Analyze the intended and unintended effects of Prohibition.
+
+**Guided tour narrated by:** Siddharth Mirchandani
 
 ### The Moonshine Still
 
@@ -1191,6 +1203,8 @@ This centerpiece also holds the room test (see [Room Tests and the Final Test](#
 *Secret room - Joe sent me.*
 
 **SWBAT 5:** Analyze the intended and unintended effects of Prohibition.
+
+**Guided tour narrated by:** Siddharth Mirchandani
 
 ### "Joe Sent Me": Izzy and Moe
 

@@ -24,6 +24,7 @@ for (const k of order) {
   const r = ROOMS[k];
   L.push(`## ${r.name}`, '', `*${r.num === 'Secret' ? 'Secret room' : r.num} - ${r.blurb}.*`, '');
   if (r.swbat) L.push(`**SWBAT ${r.swbat}:** ${SWBATS[r.swbat - 1]}`, '');
+  if (r.narrator) L.push(`**Guided tour narrated by:** ${r.narrator}`, '');
   for (const ex of EXHIBITS.filter((e) => e.room === k)) {
     if (ex.bibliography) { L.push(`### ${ex.title}`, '', '*Final Room station: Bib.* Click the card catalog to open the full bibliography (below).', ''); continue; }
     L.push(`### ${ex.title}`, '');

@@ -180,6 +180,7 @@ body.touch #btab kbd{display:none}
 #btour{display:inline-flex;white-space:nowrap;align-items:center;gap:10px;margin:14px auto 0;padding:8px 18px 8px 8px;border-radius:30px;border:1px solid rgba(240,210,140,.8);background:linear-gradient(180deg,rgba(233,201,122,.95),rgba(184,144,58,.95));color:#1a1206;font:600 14.5px Poppins,sans-serif;cursor:pointer;box-shadow:0 0 24px rgba(233,201,122,.35);animation:tpulse 2.2s ease-in-out infinite}
 #btour[hidden]{display:none}#banner.show #btour{pointer-events:auto}#btour:hover{filter:brightness(1.08)}
 #btour kbd{font:700 11px Poppins,sans-serif;letter-spacing:1.5px;padding:5px 10px;border-radius:20px;background:#1a1206;color:#f2d68e}
+#banner .bnarr{margin:10px 0 0;font:italic 400 13px Poppins,sans-serif;letter-spacing:.3px;color:#cdbf9d}#banner .bnarr b{font-weight:600;font-style:normal;color:#f2d68e}
 body.touch #btour kbd{display:none}body.touch #btour{padding-left:18px}
 @keyframes tpulse{50%{box-shadow:0 0 40px rgba(233,201,122,.6)}}
 /* guided tour controls: back · play/pause · forward, floating over the middle of the popup's bottom edge */
@@ -423,7 +424,7 @@ body.touch #stage canvas{touch-action:none}
 @media (orientation:portrait){body.touch #rotate{display:grid}}
 @media (max-width:760px){#hint{display:none}#minimap{width:160px;height:160px}.effects{grid-template-columns:1fr}}
 </style>
-<script src="js/config.js?v=1.23"></script>
+<script src="js/config.js?v=1.24"></script>
 <script defer src="vendor/firebase/firebase-app-compat.js"></script>
 <script defer src="vendor/firebase/firebase-auth-compat.js"></script>
 <script defer src="vendor/firebase/firebase-database-compat.js"></script>
@@ -506,7 +507,7 @@ body.touch #stage canvas{touch-action:none}
   <div class="pills"><div class="pill" id="snd" title="Music (M)">♪ Music <b>on</b></div><div class="pill" id="online">Solo mode</div><div class="pill">Exhibits <b id="seen-count">0</b></div><div class="pill" id="tok-pill" style="display:none">Tokens <b id="tok-count">0/5</b></div></div>
   <div id="crosshair"></div>
   <div id="prompt"></div>
-  <div id="banner"><button id="bclose" class="xbtn" aria-label="Close" title="Close"></button><small>Room</small><h1>Room</h1><div class="rule"></div><em></em><p class="swbat" hidden></p><button type="button" id="btour" hidden><kbd>SPACE</kbd><span>Guided tour of this room</span></button><p class="bhint"></p></div>
+  <div id="banner"><button id="bclose" class="xbtn" aria-label="Close" title="Close"></button><small>Room</small><h1>Room</h1><div class="rule"></div><em></em><p class="swbat" hidden></p><button type="button" id="btour" hidden><kbd>SPACE</kbd><span>Guided tour of this room</span></button><p class="bnarr" hidden></p><p class="bhint"></p></div>
   <button id="btab" title="Show the room banner"><span></span><i></i><kbd>B</kbd></button>
   <div id="hint"><kbd>WASD</kbd>move · <kbd>Click</kbd>open · <kbd>×</kbd>close · <kbd>G</kbd>game mode <span id="gm">● ON</span> · <kbd>M</kbd>music · <kbd>Esc</kbd>pause</div>
   <div id="joy"><i></i></div>
@@ -528,6 +529,6 @@ body.touch #stage canvas{touch-action:none}
     <div class="tbtns"><button type="button" class="tb tprev" aria-label="Previous item" title="Previous item"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5.6v12.8L9.6 12z"/></svg></button><button type="button" class="tb tplay" aria-label="Play the narration" title="Play the narration"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><button type="button" class="tb tnext" aria-label="Next item" title="Next item"><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM5 5.6l9.4 6.4L5 18.4z"/></svg></button><button type="button" class="tquiz" aria-label="Take the room test">QUIZ</button></div></div>
 </div></div>
 
-<script type="module" src="js/main.js?v=1.23"></script>
+<script type="module" src="js/main.js?v=1.24"></script>
 </body>
 </html>
