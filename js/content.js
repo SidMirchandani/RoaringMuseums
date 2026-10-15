@@ -28,6 +28,10 @@ export const ROOMS = {
   w5: { name: 'Prohibition', short: 'Prohibition', num: 'Room 5', x0: 56, x1: 64, y0: 7, y1: 15, wall: '#3a2f37', accent: '#b49a62', floor: 'wood', light: 0xffd9a0, spawn: [56, 11, -Math.PI / 2], blurb: 'The noble experiment', swbat: 5, narrator: 'Sid' },
   ref: { name: 'The Final Room', short: 'Final Room', num: 'End', x0: 67, x1: 73, y0: 7, y1: 15, wall: '#362d25', accent: '#b49a62', floor: 'carpet', light: 0xffd9a0, spawn: [67, 11, -Math.PI / 2], blurb: 'Bib · Test · EQs · Final · Download' },
   speak: { name: 'The Speakeasy', short: 'Speakeasy', num: 'Secret', x0: 57, x1: 63, y0: 18, y1: 21, wall: '#2e2120', accent: '#b08a50', floor: 'darkwood', light: 0xffb070, hidden: true, spawn: [60, 18, Math.PI], blurb: 'Joe sent me', swbat: 5, narrator: 'Sid' },
+  // the Final Boss's sealed room: no doors, never on the map; the Final Boss button brings you here (a solo fight)
+  arena: { name: "BIG AL'S WAREHOUSE", short: 'Warehouse', num: 'Final Boss', x0: 2, x1: 12, y0: 17, y1: 23, wall: '#241a14', accent: '#8a6a3a', floor: 'darkwood', light: 0xffc979, arena: true, spawn: [2, 20, -Math.PI / 2], blurb: 'BIG AL is waiting' },
+  // Game mode's prize room: sealed (no doorways, never on the map); the round vault door on the Overview's west wall takes you in once you've found all 5 tokens
+  vault: { name: 'The Vault', short: 'Vault', num: 'Secret', x0: 1, x1: 5, y0: 1, y1: 4, wall: '#4a3714', accent: '#f0c860', floor: 'marble', light: 0xffc860, hidden: true, vault: true, spawn: [4, 2, Math.PI / 2], blurb: 'Every token found. Every coin of it gold.' },
   nook: { name: 'The Hideout', short: 'Hideout', num: 'Secret', x0: 26, x1: 28, y0: 2, y1: 4, wall: '#2a2826', accent: '#a08a5a', floor: 'stone', light: 0xffe0b0, hidden: true, spawn: [27, 4, 0], blurb: 'Where the pamphlets were hidden', swbat: 3, narrator: 'Malvika' }
   };
 
@@ -141,18 +145,8 @@ export const EQ = {
 
 export const EXHIBITS = [
   // ───────────── OVERVIEW · signage, not artworks ─────────────
-  { id: 'welcome', room: 'lobby', at: [5, 7, 'N'], fx: [21, 22, 23, 24], kind: 'Start here', title: 'Welcome to The Roaring Society',
-    sign: { heading: 'The Roaring Society', sub: '1915 – 1933', lines: ['Jazz, cars and stock tips - ', 'and also fear, violence, and a fight', 'over who counts as American.', '', 'Five rooms, in order. Begin through the east door →'] },
-    body: [
-      'The 1920s roared - but not for everyone.',
-      'After World War I, Americans fought over who belonged, what could be said, and what could be sold.',
-      'This museum follows that fight through five rooms, one for each of Team C\'s SWBATs.',
-      'Walk straight through: Overview → Great Migration → Red Scare → ACLU → Gitlow v. New York → Prohibition → the Final Room.',
-      'Click anything that glows to read the evidence and its source. Each room\'s centerpiece also holds a 5-question room test.',
-      'The Final Room ends the visit: the Bib, the final Test, the answers to the EQs, the Final summary, and Download to take it all home.',
-      'The gramophone in the middle of this room plays (or stops) the music.'] },
-
-  { id: 'timeline', room: 'lobby', at: [2, 7, 'N'], fx: [1, 5, 6], kind: 'Timeline', title: 'A Decade of Fear and Reform',
+  { id: 'timeline', room: 'lobby', // not on a wall (the owner took the Overview's posters down); the panels PDF opens with it
+    fx: [1, 5, 6], kind: 'Timeline', title: 'A Decade of Fear and Reform',
     sign: { heading: 'Timeline', lines: ['1915  Klan refounded', '1917  U.S. enters World War I', '1919  Red Summer · Palmer Raids', '         Schenck · Volstead Act', '1920  Prohibition · ACLU founded', '1921  Tulsa · Emergency Quota Act', '1924  Immigration Act', '1925  Gitlow · Scopes trial', '1927  Sacco & Vanzetti executed', '1933  21st Amendment'] },
     body: [
       'World War I ended in 1918, but the anxieties it stirred did not.',
@@ -162,35 +156,12 @@ export const EXHIBITS = [
       'New organizations, like the ACLU, rose to fight back.'],
     list: { title: 'Key dates', items: ['1915 - The Ku Klux Klan is refounded at Stone Mountain, Georgia', '1917 - The U.S. enters World War I; the Great Migration accelerates', '1919 - Red Summer race riots; Palmer Raids begin; Schenck v. United States; Volstead Act', '1920 - Prohibition takes effect (Jan. 17); the ACLU is founded (Jan. 19)', '1921 - Tulsa massacre; Emergency Quota Act', '1924 - Immigration Act (Johnson–Reed)', '1925 - Gitlow v. New York (June 8); Scopes trial (July)', '1927 - Sacco and Vanzetti executed', '1933 - The 21st Amendment repeals Prohibition'] } },
 
-  { id: 'howto', room: 'lobby', at: [2, 15, 'S'], kind: 'Visitor guide', title: 'How to Explore',
-    sign: { heading: 'Visitor Guide', lines: ['W A S D / arrows - walk', 'Mouse - look around', 'Click - open anything that glows', '× or click outside - close', 'M - music on / off', '', 'G - GAME MODE', 'Five gold tokens, one per room.', '', 'Mouse stuck? Click to look around.', 'Still stuck? Reload the page (F5).'] },
-    body: [
-      'Everything that glows can be clicked: portraits, cartoons and films on the walls, and each room\'s centerpiece.',
-      'Every exhibit has a short reading, its WWI Effacts and a source. Close it with the × button or a click outside.',
-      'Each room\'s entry banner names the SWBAT it covers.',
-      'Each centerpiece also holds a 5-question room test; the Final Room has the final test.',
-      'Other visitors appear as beans in hats; the minimap labels every room. Press M for music on / off.',
-      'Press G for Game mode: the museum turns into an old film and five gold tokens appear, one per room.',
-      'Answer a token\'s question to collect it. The first collector is recorded on the Token Board.',
-      'Stuck? If the view will not turn, click the screen to look around again. If anything freezes or will not load, reload the page (F5): your tokens and test scores are kept.'] },
-
-  { id: 'eqs', room: 'lobby', at: [8, 7, 'N'], kind: 'Essential questions', title: 'The Questions We Answer',
-    sign: { heading: 'Essential Questions', lines: ['A1  Individuals vs. the common good', '', 'A2  Freedom, equality and', '       human dignity', '', 'D2  Multiple perspectives', '', 'Look for the EQ tags on every exhibit.'] },
-    body: [
-      'A1 - How do citizens, civic ideals and government institutions interact to balance the needs of individuals and the common good?',
-      'A2 - How have economic, political and cultural decisions promoted or prevented the growth of personal freedom, individual responsibility, equality and respect for human dignity?',
-      'D2 - How can the study of multiple perspectives help us understand and challenge public decisions?',
-      'Every exhibit is tagged with the question it helps answer.',
-      'Prohibition and the Red Scare are A1 stories: the government limited individual freedom in the name of the common good.',
-      'The Great Migration, the ACLU and Gitlow are A2 stories about who got freedom and equality.',
-      'The cartoons show D2: the same event looked very different depending on who drew it.'] },
-
   { id: 'team', room: 'lobby', at: [8, 15, 'S'], kind: 'Credits', title: 'Team C · 11-2', team: true,
     sign: { heading: 'Team C · 11-2', lines: [] },
     body: [
       'Built by Team C (class 11-2) for U.S. History II.'] },
 
-  { id: 'tokens', room: 'lobby', at: [1, 11, 'W'], kind: 'Live', title: 'Token Board', tokenBoard: true,
+  { id: 'tokens', room: 'lobby', at: [9, 13, 'E'], kind: 'Live', title: 'Token Board', tokenBoard: true,
     body: [
       'Press G for Game mode: five gold tokens appear, one in each room.',
       'Click a token and answer that room\'s question to collect it.',

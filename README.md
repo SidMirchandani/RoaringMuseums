@@ -15,7 +15,7 @@ interactive, self-guided piece: walk the rooms, click artifacts, find secret roo
 
 | Area | What visitors see |
 |---|---|
-| **Overview** (start) | Signage boards (welcome, timeline, visitor guide, essential questions, team credits), a live Token Board, and a gramophone (click to play / stop the music) |
+| **Overview** (start) | The Bib, EQs and Download stations (the same as the Final Room's), the team credits board, a live Token Board, and a gramophone (click to play / stop the music) |
 | **Room 1 - The Great Migration** | Centerpiece: Illinois Central locomotive. Push/pull, Ida B. Wells, Du Bois, census chart, Red Summer, Tulsa, the Klan (photo + cartoon), Rev. Solomon Sir Jones film |
 | **Room 3 - Birth of the ACLU** | Centerpiece: Scales of Justice on law books with the Bill of Rights. Baldwin, Eastman, Darrow, Scopes, Bryan, Scopes & Rappleyea, two Scopes cartoons |
 | **Room 2 - The Red Scare & Nativism** | Centerpiece: the USAT *Buford* ("Soviet Ark") in a glass case. Strikes, Palmer, Hoover, Goldman, Sacco & Vanzetti (+ 1927 funeral film), quota cartoons, immigration chart |
@@ -27,7 +27,7 @@ interactive, self-guided piece: walk the rooms, click artifacts, find secret roo
 
 Each room's entry banner names the Team C SWBAT it covers. Every exhibit popup also shows the WWI "Effacts" (class handout) it illustrates. Every centerpiece (the five rooms plus the Hideout) holds a **5-question room test** with feedback after each answer; best scores are saved.
 
-Every time someone enters, a two-step **picture guide** shows the controls (drawn, not listed) and what to expect (real views of every room and what to do there).
+It opens on a **landing page**: the title and the join card (make your bean, type a name; Enter stays greyed until the museum has loaded), then a short background of the 1920s, Game mode and the Final Boss side by side, and what to expect (every room's view). Every time someone enters, a **controls card** draws the controls (not listed).
 
 **Controls:** WASD / arrows to move · mouse to look · click anything that glows · × (or click outside) to close a popup · **G** Game mode · **M** music on/off · Esc to pause (click to unpause).
 
@@ -42,7 +42,7 @@ Click one, answer that room's "why/how" question (4 choices), and it's yours. Fi
 
 **How each assignment requirement is covered:** archival photos, portraits, political cartoons and newsreel clips · primary sources (laws, court opinions, newspapers) and secondary sources ·
 citations on every exhibit plus the Final Room's Works Cited · room tests and a final test · the Essential Questions answered with evidence ·
-far more than 5 representations · essential questions A1, A2 and D2 tagged on exhibits · self-guided navigation through signs, a minimap, a visitor guide and a pause screen.
+far more than 5 representations · essential questions A1, A2 and D2 tagged on exhibits · self-guided navigation through door signs, a minimap, an intro guide and a pause screen.
 
 ---
 
@@ -93,7 +93,7 @@ assets/img/             exhibit images (public domain, from Wikimedia Commons, �
 assets/video/           short public-domain newsreel clips (MP4, 480p)
 assets/audio/           jazz record, crackle, room tone, projector loops
 assets/media-manifest.json  source + date of every video/audio file
-assets/intro/           small room views for the intro guide (captured from the museum itself)
+assets/intro/           small room views for the landing page (captured from the museum itself)
 assets/tex/             floor textures (three.js examples, MIT), damask + stucco wall textures (Poly Haven, CC0), noise
 assets/fonts/           Poppins, Playfair Display, Special Elite (OFL)
 vendor/three/           Three.js r160 (+ EXRLoader, BufferGeometryUtils, RoundedBoxGeometry)
@@ -123,7 +123,7 @@ CLAUDE.md               context + design rules for Claude Code
 ### Design rules (owner's decisions - keep them)
 Dark, warm ambience (viewable, not black) · always-lightweight graphics with no quality option, no post-processing and no shadows ·
 11 m ceilings · Poppins for sans · centered blurred popups with the image on the left (on top on narrow screens) and bullet-point text · labeled minimap, no map button ·
-questions only on Game-mode tokens, the centerpiece room tests and the final test · bean avatars with hats · join card: bean with an edit button for color + hat, grey "Name" placeholder, then the two-step picture guide (controls, then what to expect).
+questions only on Game-mode tokens, the centerpiece room tests and the final test · bean avatars with hats · landing page (hero with the join card: bean with an edit button for color + hat, grey "Name" placeholder, Enter greyed until loaded; the time; Game mode | Final Boss; what to expect), then the controls card.
 
 ---
 

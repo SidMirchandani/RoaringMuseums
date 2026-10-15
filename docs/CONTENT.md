@@ -43,29 +43,6 @@ Each room's entry banner names the SWBAT it covers.
 
 **Hidden item:** Jazz Record - A 78 rpm record. Jazz spread on records and radio so fast that the decade was nicknamed the Jazz Age.
 
-### Welcome to The Roaring Society
-
-*Start here · Sign*
-
-> **The Roaring Society** - 1915 – 1933  
-> Jazz, cars and stock tips -  
-> and also fear, violence, and a fight  
-> over who counts as American.  
-> Five rooms, in order. Begin through the east door →  
-
-- The 1920s roared - but not for everyone.
-- After World War I, Americans fought over who belonged, what could be said, and what could be sold.
-- This museum follows that fight through five rooms, one for each of Team C's SWBATs.
-- Walk straight through: Overview → Great Migration → Red Scare → ACLU → Gitlow v. New York → Prohibition → the Final Room.
-- Click anything that glows to read the evidence and its source. Each room's centerpiece also holds a 5-question room test.
-- The Final Room ends the visit: the Bib, the final Test, the answers to the EQs, the Final summary, and Download to take it all home.
-- The gramophone in the middle of this room plays (or stops) the music.
-
-> **WWI Effact #21:** The war introduced consumerism and materialism to the U.S., with massive changes to lifestyle and culture.  
-> **WWI Effact #22:** The dawn of the large-scale use of electricity, labor-saving appliances such as refrigerators, washing machines and vacuum cleaners, automobiles and telephones.  
-> **WWI Effact #23:** During World War One, Liberty Bonds, and later Victory Bonds, introduced the idea of financial securities to many Americans and encouraged the concept of investment by people from all walks of life.  
-> **WWI Effact #24:** Ordinary Americans were building up high debts because of easy credit and started to gamble on the Stock Market, believing it was a "safe bet."  
-
 ### A Decade of Fear and Reform
 
 *Timeline · Sign*
@@ -104,49 +81,6 @@ Each room's entry banner names the SWBAT it covers.
 > **WWI Effact #5:** There was a boom in the economy and industries were enjoying an increase in profits. However, inflation was high and, in an attempt to reduce operating costs, businesses laid off workers and reduced wages.  
 > **WWI Effact #6:** Inflation increases the cost of living: the cost of housing, food, clothing and other essentials. In 1919, prices rose at an average of more than 15%.  
 
-### How to Explore
-
-*Visitor guide · Sign*
-
-> **Visitor Guide**  
-> W A S D / arrows - walk  
-> Mouse - look around  
-> Click - open anything that glows  
-> × or click outside - close  
-> M - music on / off  
-> G - GAME MODE  
-> Five gold tokens, one per room.  
-> Mouse stuck? Click to look around.  
-> Still stuck? Reload the page (F5).  
-
-- Everything that glows can be clicked: portraits, cartoons and films on the walls, and each room's centerpiece.
-- Every exhibit has a short reading, its WWI Effacts and a source. Close it with the × button or a click outside.
-- Each room's entry banner names the SWBAT it covers.
-- Each centerpiece also holds a 5-question room test; the Final Room has the final test.
-- Other visitors appear as beans in hats; the minimap labels every room. Press M for music on / off.
-- Press G for Game mode: the museum turns into an old film and five gold tokens appear, one per room.
-- Answer a token's question to collect it. The first collector is recorded on the Token Board.
-- Stuck? If the view will not turn, click the screen to look around again. If anything freezes or will not load, reload the page (F5): your tokens and test scores are kept.
-
-### The Questions We Answer
-
-*Essential questions · Sign*
-
-> **Essential Questions**  
-> A1  Individuals vs. the common good  
-> A2  Freedom, equality and  
-> human dignity  
-> D2  Multiple perspectives  
-> Look for the EQ tags on every exhibit.  
-
-- A1 - How do citizens, civic ideals and government institutions interact to balance the needs of individuals and the common good?
-- A2 - How have economic, political and cultural decisions promoted or prevented the growth of personal freedom, individual responsibility, equality and respect for human dignity?
-- D2 - How can the study of multiple perspectives help us understand and challenge public decisions?
-- Every exhibit is tagged with the question it helps answer.
-- Prohibition and the Red Scare are A1 stories: the government limited individual freedom in the name of the common good.
-- The Great Migration, the ACLU and Gitlow are A2 stories about who got freedom and equality.
-- The cartoons show D2: the same event looked very different depending on who drew it.
-
 ### Team C · 11-2
 
 *Credits · Sign*
@@ -155,7 +89,7 @@ Each room's entry banner names the SWBAT it covers.
 
 ### Token Board
 
-*Live · West wall*
+*Live · East wall*
 
 - Press G for Game mode: five gold tokens appear, one in each room.
 - Click a token and answer that room's question to collect it.
@@ -1356,10 +1290,10 @@ From the class handout "'Effacts' of WWI on America" (american-historama.org). E
 18. Palmer established a special division within the Justice Department called the General Intelligence Division, headed by J. Edgar Hoover. It soon became better known as the FBI. - *Exhibits:* J. Edgar Hoover's Card Files
 19. The Prohibition Era (1920 to 1933) was instituted with ratification of the 18th Amendment and enacted by the Volstead Act. - *Exhibits:* William Jennings Bryan; The Dry Crusade; The 18th Amendment & Volstead Act; Wayne Wheeler, the Dry Boss; "The Last Lap!"; Intended vs. Unintended Effects; Repeal: The 21st Amendment
 20. The introduction of Prohibition in the United States led to the rise of organized crime, speakeasies, gangsters, increased violence and massive political corruption. - *Exhibits:* The Moonshine Still; Pouring It Out; The Speakeasy; Al Capone and Organized Crime; Intended vs. Unintended Effects; "Joe Sent Me": Izzy and Moe; "What For?"
-21. The war introduced consumerism and materialism to the U.S., with massive changes to lifestyle and culture. - *Exhibits:* Welcome to The Roaring Society
-22. The dawn of the large-scale use of electricity, labor-saving appliances such as refrigerators, washing machines and vacuum cleaners, automobiles and telephones. - *Exhibits:* Welcome to The Roaring Society; Dayton Plans a Test Case
-23. During World War One, Liberty Bonds, and later Victory Bonds, introduced the idea of financial securities to many Americans and encouraged the concept of investment by people from all walks of life. - *Exhibits:* Welcome to The Roaring Society
-24. Ordinary Americans were building up high debts because of easy credit and started to gamble on the Stock Market, believing it was a "safe bet." - *Exhibits:* Welcome to The Roaring Society; Repeal: The 21st Amendment
+21. The war introduced consumerism and materialism to the U.S., with massive changes to lifestyle and culture.
+22. The dawn of the large-scale use of electricity, labor-saving appliances such as refrigerators, washing machines and vacuum cleaners, automobiles and telephones. - *Exhibits:* Dayton Plans a Test Case
+23. During World War One, Liberty Bonds, and later Victory Bonds, introduced the idea of financial securities to many Americans and encouraged the concept of investment by people from all walks of life.
+24. Ordinary Americans were building up high debts because of easy credit and started to gamble on the Stock Market, believing it was a "safe bet." - *Exhibits:* Repeal: The 21st Amendment
 
 ## Room Tests and the Final Test
 

@@ -34,22 +34,67 @@ kbd{display:inline-block;border:1px solid rgba(212,173,85,.55);border-radius:4px
 
 #credit{position:fixed;left:0;right:0;bottom:0;z-index:60;pointer-events:none;text-align:center;padding:5px 12px 6px;font-size:12px;letter-spacing:.5px;color:rgba(246,236,210,.85);background:linear-gradient(transparent,rgba(8,7,6,.55));text-shadow:0 1px 3px rgba(0,0,0,.8)}
 
-/* loading */
-#loading{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#2a2f3c 0%,#0e0f13 75%);z-index:50;transition:opacity 1s}
-#loading.gone{opacity:0;pointer-events:none}
-#loading .box{text-align:center}
-#loading h1{font-family:"Playfair Display",serif;font-size:42px;color:var(--gold2)}
-#loading p{color:var(--muted);letter-spacing:6px;font-size:12px;margin-top:8px;text-transform:uppercase}
-#loadbar{width:260px;height:2px;background:rgba(212,173,85,.2);margin:28px auto 0}
-#loadbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
-
-/* join */
-#join{position:fixed;inset:0;display:flex;padding:16px;overflow-y:auto;z-index:40;background:rgba(10,10,14,.45);backdrop-filter:blur(6px);transition:opacity .8s,visibility .8s}
-#join.gone{opacity:0;visibility:hidden}
-#join .card{margin:auto;flex:none;width:min(480px,100%);padding:28px 36px 22px;text-align:center;background:var(--glass);backdrop-filter:blur(14px)}
+/* landing page: hero (title + bean + name + Enter, greyed until the museum has loaded) -> background -> Game mode | Final Boss -> what to expect */
+#landing{position:fixed;inset:0;z-index:50;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;background:#0e0c0a;transition:opacity .8s,visibility .8s}
+#landing.gone{opacity:0;visibility:hidden}
+#landing::-webkit-scrollbar{width:8px}#landing::-webkit-scrollbar-thumb{background:rgba(212,173,85,.35);border-radius:4px}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,460px);align-items:center;gap:40px;padding:48px max(5vw,24px) 72px;background:linear-gradient(90deg,rgba(10,8,6,.92) 0%,rgba(10,8,6,.62) 55%,rgba(10,8,6,.8) 100%),linear-gradient(0deg,#0e0c0a 0%,rgba(14,12,10,0) 30%),url(assets/intro/lobby.jpg) center/cover}
+.hero .eyebrow,.lsec .eyebrow{display:block;letter-spacing:6px;color:var(--gold);font-size:12px;text-transform:uppercase;font-weight:500}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(44px,6.6vw,92px);line-height:1;margin:14px 0 18px;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.hero h1 em{color:var(--gold2)}
+.hero .tag{font-size:clamp(16px,1.5vw,20px);font-weight:300;line-height:1.55;max-width:560px;color:rgba(246,236,210,.92)}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero .facts span{padding:5px 12px;border-radius:999px;border:1px solid rgba(212,173,85,.45);background:rgba(14,16,24,.5);font-size:12.5px;color:var(--cream)}
+.hero .fan{margin:0 0 14px;width:96px;height:48px}
+.scrollcue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:11px;letter-spacing:3px;text-transform:uppercase;text-decoration:none}
+.scrollcue i{width:12px;height:12px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translateY(-3px) rotate(45deg);opacity:.5}50%{transform:translateY(4px) rotate(45deg);opacity:1}}
+#join .card{width:100%;padding:24px 34px 20px;text-align:center;background:var(--glass);backdrop-filter:blur(14px)}
+#join h2{font-family:"Playfair Display",serif;font-size:24px;margin:0}
+#bean-info{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;vertical-align:4px;border-radius:50%;border:1px solid var(--gold);background:rgba(212,173,85,.12);color:var(--gold2);font:italic 600 13px "Playfair Display",serif;padding:0}
+#bean-info span{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);width:max-content;max-width:240px;padding:7px 12px;border-radius:8px;background:#1c1812;border:1px solid rgba(212,173,85,.6);color:var(--cream);font:400 13px Poppins,sans-serif;font-style:normal;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+#bean-info:hover span,#bean-info:focus-visible span,#bean-info.on span{opacity:1;transform:translateX(-50%)}
+#hats button.goldhat{border-color:#e8c25a;color:#f6e2a0;background:linear-gradient(180deg,rgba(240,200,90,.22),rgba(160,110,30,.22))}
+#hats button.goldhat.on{background:linear-gradient(180deg,#f2d27a,#b8862e);color:#1a1206;border-color:#fff0b0;box-shadow:0 0 10px rgba(242,210,122,.6)}
+#join .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.lsec{padding:84px max(5vw,24px);max-width:1240px;margin:0 auto}
+.lsec h2{font-family:"Playfair Display",serif;font-size:clamp(30px,3.6vw,46px);line-height:1.1;margin:10px 0 14px}
+.lsec h2 em{color:var(--gold2)}
+.lsec .lead{font-size:17px;font-weight:300;line-height:1.7;max-width:820px;color:rgba(246,236,210,.9)}
+.lsec+.lsec{border-top:1px solid rgba(212,173,85,.18)}
+.era{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}
+.era figure{border-radius:10px;overflow:hidden;border:1px solid rgba(212,173,85,.3);background:rgba(255,255,255,.03)}
+.era img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:sepia(.35) contrast(1.05);background:#14110d}
+.era figcaption{padding:10px 12px 14px;font-size:13px;line-height:1.5;color:var(--muted)}
+.era figcaption b{display:block;color:var(--cream);font-size:15px;font-weight:600;margin-bottom:3px}.era figcaption small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:6px}
+.mode{position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid rgba(212,173,85,.45);background:rgba(20,17,13,.9)}
+.mode .pic{position:relative;height:220px;background:#14110d}
+.mode .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.mode .pic:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,17,13,1) 0%,rgba(20,17,13,0) 60%)}
+.mode .body{padding:0 28px 26px;margin-top:-34px;position:relative;z-index:1}
+.mode .key{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.mode .key kbd{font-size:13px;padding:2px 9px;border-bottom-width:2px;letter-spacing:0}
+.mode h3{font-family:"Playfair Display",serif;font-size:30px;margin:6px 0 10px}
+.mode ul{list-style:none;display:grid;gap:9px}
+.mode li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.55;font-weight:300;color:rgba(246,236,210,.9)}
+.mode li:before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+.mode .prize{margin-top:auto;padding:10px 14px;border-radius:8px;background:rgba(212,173,85,.12);border:1px solid rgba(212,173,85,.4);font-size:13.5px;color:var(--gold2)}
+.mode .body{flex:1;display:flex;flex-direction:column}.mode ul{margin-bottom:16px}
+.mode.gm .pic img{filter:sepia(.9) contrast(1.1) brightness(.9)}
+.mode.gm .coin{position:absolute;right:20px;top:20px;width:46px;height:46px;margin:0;border-width:3px;z-index:2;animation:coinspin 2.4s linear infinite}
+.mode.fb{border-color:rgba(217,96,74,.55)}
+.mode.fb .pic img{object-position:center 22%;filter:grayscale(1) contrast(1.15) brightness(.8)}
+.mode.fb .pic:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 70% 30%,rgba(217,96,74,.35),rgba(0,0,0,0) 70%)}
+.mode.fb .key{color:#f08a74}.mode.fb li:before{background:var(--red)}.mode.fb .prize{background:rgba(217,96,74,.12);border-color:rgba(217,96,74,.45);color:#f6c4b4}
+.lsec .route{margin-top:26px;gap:12px}.lsec .route li{font-size:13px}.lsec .route b{font-size:10.5px}.lsec .route em{font-size:10.5px}
+.lsec .feats{margin-top:26px;gap:16px}.lsec .feats figcaption{font-size:13px;padding:10px 14px 14px}.lsec .feats figcaption b{font-size:15px}
+.lend{text-align:center;padding:30px 0 50px}
+.lend .enter{display:inline-block;width:auto;padding:14px 40px;margin-top:22px;text-decoration:none}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:26px;padding-top:36px}#join{width:min(460px,100%);justify-self:center}.hero .tag{max-width:none}.scrollcue{display:none}.era{grid-template-columns:repeat(2,1fr)}.era figure:last-child{grid-column:1 / -1}.era figure:last-child img{aspect-ratio:16/7}.duo{grid-template-columns:1fr}}
+@media (max-width:520px){.era{grid-template-columns:1fr}}
+/* join card (in the landing page's hero) */
 #join small{display:block;letter-spacing:6px;color:var(--gold);font-size:11px;text-transform:uppercase;font-weight:500}
-#join h1{font-family:"Playfair Display",serif;font-size:clamp(26px,6.4vw,42px);line-height:1.05;margin:8px 0 6px}
-#join h1 em{color:var(--gold2)}
 .bean{position:relative;width:150px;height:188px;margin:10px auto 4px}
 #preview{width:150px;height:188px;display:block}
 #edit-bean{position:absolute;right:6px;bottom:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(14,16,24,.75);border:1px solid rgba(212,173,85,.7);color:var(--gold2);transition:background .2s,transform .2s}
@@ -72,6 +117,10 @@ kbd{display:inline-block;border:1px solid rgba(212,173,85,.55);border-radius:4px
 #hats button.on{border-color:var(--gold);color:var(--cream);background:rgba(212,173,85,.16)}
 .enter{margin-top:12px;width:100%;padding:14px;border-radius:6px;background:linear-gradient(180deg,#e9c97a,#b8903a);border:none;color:#1a1206;font:600 14px "Poppins";letter-spacing:4px;text-transform:uppercase}
 .enter:hover{filter:brightness(1.08)}
+#join .enter{position:relative;overflow:hidden;transition:background .5s,color .5s}
+#join .enter:disabled{background:rgba(255,255,255,.07);color:rgba(246,236,210,.5);cursor:progress;filter:none;box-shadow:inset 0 0 0 1px rgba(212,173,85,.35)}
+#join .enter:disabled:before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:rgba(212,173,85,.22);transition:width .3s}
+#join .enter span{position:relative}
 #join-online{margin-top:12px;font-size:12px;color:rgba(185,171,136,.7)}
 #controls{position:fixed;inset:0;display:grid;place-items:center;z-index:45;background:rgba(5,6,9,.35);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 #controls.show{opacity:1;visibility:visible}
@@ -79,11 +128,7 @@ kbd{display:inline-block;border:1px solid rgba(212,173,85,.55);border-radius:4px
 #controls.show .card{transform:none}
 #controls h2{font-family:"Playfair Display";font-size:28px;margin:6px 0 12px}
 #controls .enter{margin-top:16px;max-width:340px}
-/* intro guide: step 1 draws the controls, step 2 shows the rooms and what to do */
-.isteps{display:flex;justify-content:center;align-items:center;gap:10px;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase}
-.isteps b{font-weight:600;color:rgba(185,171,136,.6);cursor:pointer;padding:3px 2px;border-bottom:2px solid transparent}
-.isteps b.on{color:var(--gold2);border-color:var(--gold)}
-.isteps i{width:26px;height:1px;background:rgba(212,173,85,.5)}
+/* intro guide: the controls, drawn */
 .ipage{display:none}.ipage.on{display:block;animation:ipin .35s ease}
 @keyframes ipin{from{opacity:0;transform:translateX(10px)}}
 .ctl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -164,6 +209,19 @@ body.touch .ctl.touch{display:grid}body.touch .keyrow.touch{display:flex}
 .kcard{display:flex;align-items:center;gap:2px;padding:5px 11px 5px 7px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.4);border-radius:8px;color:var(--cream);font:500 12px Poppins,sans-serif;pointer-events:auto;cursor:pointer;white-space:nowrap}
 .kcard:hover{border-color:var(--gold);background:rgba(40,34,24,.8)}.kcard[hidden]{display:none}
 .kcard kbd{color:var(--gold2);font-weight:600}
+#kc-game{position:relative;cursor:default;padding:0 4px 0 0}#kc-game .kmain{display:flex;align-items:center;gap:2px;padding:5px 6px 5px 7px;cursor:pointer}
+#kc-info{display:flex;align-items:center;gap:2px;margin-left:2px;padding:3px 6px 3px 4px;border:none;border-left:1px solid rgba(212,173,85,.3);background:none;color:var(--muted);font:500 11.5px Poppins,sans-serif;cursor:pointer}#kc-info:hover,#kc-game.info #kc-info{color:var(--cream)}#kc-info kbd{margin-right:3px}
+.kinfo b.in{display:inline;color:var(--gold2);margin:0}
+.kinfo{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(6px);width:300px;padding:11px 14px;background:rgba(14,16,24,.9);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.55);border-radius:8px;font:400 12.5px/1.5 Poppins,sans-serif;white-space:normal;text-align:left;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.kinfo b{display:block;color:var(--gold2);font-weight:600;margin-bottom:2px}.kinfo kbd{font-size:10.5px}
+#kc-info:hover+.kinfo,#kc-game.info .kinfo{opacity:1;transform:translateX(-50%)}
+body:has(#kc-game.info) #lookhint,body:has(#kc-info:hover) #lookhint{opacity:0}
+#kicked{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(5,6,9,.85);backdrop-filter:blur(6px)}#kicked.on{display:grid}
+#kicked .card{width:min(420px,90vw);padding:28px 32px;text-align:center;background:var(--glass)}#kicked h2{font-family:"Playfair Display",serif;font-size:28px;color:var(--gold2);margin:0 0 8px}#kicked p{line-height:1.55;color:var(--muted);margin:0 0 18px}
+.tq-head{display:flex;align-items:center;gap:16px;margin:2px 0 6px}.tq-head h2{margin:2px 0 0}
+.coin-sm{flex:none;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a0,#f0b43a 45%,#b8761c);display:grid;place-items:center;font:700 20px "Playfair Display";color:#6a3e08;border:3px solid #c98420;box-shadow:0 0 18px rgba(240,180,58,.45)}
+.panel.token .check{border:none;background:none;padding:0;margin:12px 0 4px}.panel.token .check p{font:600 19px/1.4 "Playfair Display",serif;margin-bottom:14px}
+.panel.token .m-bar{justify-content:space-between}
 .kcard #gm{margin-left:6px;font-size:10.5px;letter-spacing:1px}
 #kc-game.on{border-color:#f0b43a;box-shadow:0 0 12px rgba(240,180,58,.35)}
 #hp{display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.4);border-radius:8px;pointer-events:auto}
@@ -243,6 +301,20 @@ body.touch #tour .tkeys{display:none}#tour .tquiz:hover{filter:brightness(1.08)}
 #panel>*{transition:opacity .16s}#panel.swap>*{opacity:0}
 #banner .bhint{margin-top:12px;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(232,220,196,.6)}
 #banner .rule{width:220px;height:1px;margin:10px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#cine{position:fixed;inset:0;z-index:24;pointer-events:none}
+#cine:before,#cine:after{content:"";position:absolute;left:0;right:0;height:0;background:#000;transition:height .7s ease}
+#cine:before{top:0}#cine:after{bottom:0}
+body.cine #cine:before,body.cine #cine:after{height:11vh}
+body.cine #hud,body.cine #lookhint{opacity:0}
+#cine b{position:absolute;left:0;right:0;bottom:14vh;text-align:center;font:700 clamp(28px,4vw,46px) "Playfair Display",serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);text-shadow:0 2px 18px rgba(0,0,0,.8);opacity:0;transition:opacity 1.2s}
+#cine b.on{opacity:1}
+#taxbub{position:fixed;left:50%;top:30%;z-index:31;pointer-events:none;transform:translate(-20%,-100%) scale(.2);opacity:0;transition:opacity .15s}
+#taxbub.on{opacity:1;animation:taxpop .45s cubic-bezier(.2,1.6,.4,1) forwards,taxshake .5s .45s ease-in-out 3}
+#taxbub b{display:block;padding:12px 22px;border-radius:22px;background:#fffdf4;border:4px solid #141210;color:#141210;font:800 clamp(22px,3vw,34px) Poppins,sans-serif;letter-spacing:.5px;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+#taxbub:after{content:"";position:absolute;left:18%;bottom:-20px;border:12px solid transparent;border-top:22px solid #141210;border-bottom:0}
+#taxbub:before{content:"";position:absolute;left:calc(18% + 5px);bottom:-12px;z-index:1;border:7px solid transparent;border-top:15px solid #fffdf4;border-bottom:0}
+@keyframes taxpop{from{transform:translate(-20%,-100%) scale(.2) rotate(-12deg)}to{transform:translate(-20%,-100%) scale(1) rotate(-4deg)}}
+@keyframes taxshake{0%,100%{transform:translate(-20%,-100%) scale(1) rotate(-4deg)}50%{transform:translate(-20%,-100%) scale(1.06) rotate(3deg)}}
 #toasts{position:fixed;top:64px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:30;pointer-events:none}
 .toast{padding:9px 18px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.5);border-radius:8px;font-size:13.5px;animation:tin .4s;transition:opacity .5s,transform .5s}
 .toast.out{opacity:0;transform:translateY(-8px)}
@@ -348,19 +420,35 @@ blockquote cite{display:block;font-family:"Poppins";font-style:normal;font-size:
 .dcard .why{text-align:center;min-height:1.5em;color:var(--muted)}
 .dcard .dnext:not([hidden]){display:block;margin:14px auto 0}
 .panel.boss{border-color:rgba(217,96,74,.65);background:linear-gradient(180deg,rgba(40,10,8,.62),rgba(14,16,24,.6))}
-.bossbar{margin:6px 0 8px}.bb-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
-.bb-top b{font:700 16px "Playfair Display",serif;letter-spacing:3px;text-transform:uppercase;color:#f0a090}
-.hearts i{font-style:normal;font-size:17px;color:#e0604c;margin-left:3px;transition:opacity .3s,filter .3s}.hearts i.lost{opacity:.25;filter:grayscale(1)}
-.bb-hp{position:relative;height:14px;border-radius:7px;background:rgba(0,0,0,.5);overflow:hidden;border:1px solid rgba(217,96,74,.5)}
-.bb-hp i{display:block;height:100%;background:linear-gradient(90deg,#8a1e14,#d9604a);transition:width .5s cubic-bezier(.3,1.3,.5,1)}
-.bb-hp s{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(0,0,0,.45)}
-.boss-face{position:relative;width:110px;height:64px;margin:4px auto 8px;border-radius:55px 55px 20px 20px;background:radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.95),rgba(40,8,6,.9) 60%,rgba(120,20,12,.35));box-shadow:0 0 30px rgba(217,96,74,.35);animation:bosshover 3s ease-in-out infinite}
-.boss-face i{position:absolute;top:26px;width:20px;height:9px;border-radius:50%;background:#ffd27a;box-shadow:0 0 12px #ff9a50,0 0 4px #fff}
-.boss-face i:first-child{left:28px;transform:rotate(14deg)}.boss-face i:last-child{right:28px;transform:rotate(-14deg)}
-@keyframes bosshover{50%{transform:translateY(-4px)}}
-.panel.hit .boss-face{animation:bosshit .45s}.panel.hit .bb-hp{box-shadow:0 0 16px rgba(246,226,160,.8)}
-@keyframes bosshit{20%{transform:translateX(10px) rotate(4deg);filter:brightness(2)}60%{transform:translateX(-6px)}}
-.panel.hurt{animation:panelhurt .45s}@keyframes panelhurt{20%{transform:translateX(-8px);box-shadow:0 0 40px rgba(217,96,74,.7)}60%{transform:translateX(6px)}}
+#modal.locked #pclose{display:none}
+.atimer{height:6px;border-radius:3px;background:rgba(0,0,0,.45);overflow:hidden;margin:2px 0 12px}
+.atimer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#d9604a,#f0b43a);animation:atimer linear forwards}.atimer.stop i{animation-play-state:paused}
+@keyframes atimer{to{width:0}}
+/* the boss fight: his health bar across the top; your 8 boxes come back as ammo, the next throw lit up */
+body.fighting #btab{display:none}body.fighting #toasts{top:96px}
+#bossbar{position:absolute;left:50%;top:14px;transform:translate(-50%,-8px);width:min(420px,46vw);text-align:center;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none}
+#bossbar.on{opacity:1;transform:translate(-50%,0)}
+#bossbar .bn{font:700 20px "Playfair Display",serif;letter-spacing:3px;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}#bossbar .bn span{font:500 12px Poppins,sans-serif;letter-spacing:2px;color:var(--cream);margin-left:10px}
+#bossbar .bar{height:14px;margin:5px 0 4px;border-radius:7px;background:rgba(0,0,0,.55);border:1px solid rgba(217,96,74,.6);overflow:hidden}
+#bossbar .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8a1e14,#d9604a);transition:width .3s}
+#bossbar small{font-size:11.5px;color:rgba(246,236,210,.8);text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#bossbar.shielded .bar i{background:linear-gradient(90deg,#b8903a,#f2d68e)}#bossbar.shielded .bar{border-color:#f2d68e;box-shadow:0 0 12px rgba(242,214,142,.5)}
+#bossbar.enraged .bn{color:#fff;text-shadow:0 0 14px rgba(255,80,50,.9),0 2px 8px rgba(0,0,0,.8)}
+#bossbar small b{color:var(--gold2)}
+body.fighting .mapcard{display:none}
+#boss-leave{display:block;margin:5px auto 0;padding:2px 12px;border-radius:12px;border:1px solid rgba(212,173,85,.5);background:rgba(14,16,24,.7);color:var(--cream);font:500 11px Poppins,sans-serif;pointer-events:auto;cursor:pointer}#boss-leave:hover{border-color:var(--gold)}
+#pause-leave{display:none;margin:10px auto 4px}body.fighting #pause-leave{display:inline-block}
+#atkcall{position:absolute;left:50%;top:21%;transform:translate(-50%,0) scale(.85);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,1.5,.4,1)}
+#atkcall.on{opacity:1;transform:translate(-50%,0) scale(1);animation:atkpulse .5s ease-in-out infinite alternate}
+#atkcall b{display:block;font:700 clamp(30px,5vw,54px) "Playfair Display",serif;letter-spacing:.12em;color:#ffdf9a;text-shadow:0 0 24px rgba(255,90,40,.85),0 3px 6px rgba(0,0,0,.9)}
+#atkcall span{display:inline-block;margin-top:4px;padding:4px 12px;border-radius:8px;background:rgba(14,10,8,.7);font:600 13px Poppins,sans-serif;color:var(--cream)}
+@keyframes atkpulse{to{filter:brightness(1.25)}}
+.tpin{position:absolute;width:0;height:0;border-top:14px solid transparent;border-bottom:14px solid transparent;border-left:26px solid #ff4a2a;filter:drop-shadow(0 0 8px rgba(255,74,42,.9));display:none;pointer-events:none}
+#bossbar .bn{font:700 22px "Playfair Display",serif;letter-spacing:.2em}
+#bossbar.hurt .bar{animation:hpshake .3s;box-shadow:0 0 14px rgba(246,226,160,.7)}
+body.fighting #inv.complete .slots{display:flex}body.fighting #inv.complete #boss{display:none}body.fighting .invtip{display:none}
+.slot.ammo{border-color:#f0b43a;box-shadow:0 0 12px rgba(240,180,58,.7);transform:translateY(-3px)}
+body.fighting #crosshair{width:12px;height:12px;margin:-6px;background:transparent;border:2px solid #f0a090}
 .trophy{font-size:60px;text-align:center;margin:6px 0 2px;filter:drop-shadow(0 0 14px rgba(246,226,160,.6))}
 .opts button b{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;border:1px solid rgba(212,173,85,.55);color:var(--gold2);font-size:11.5px;font-weight:600;flex:none}
 .opts button{display:flex;align-items:center}
@@ -449,14 +537,15 @@ code{font-family:monospace;color:var(--gold2)}
 @media (max-height:640px){#join .fan{display:none}#join .card{padding:18px 30px 14px}.bean{height:150px;width:120px}#preview{height:150px;width:120px}}
 /* phones in landscape: compact everything */
 @media (max-height:500px){
-  #join{padding:8px}#join .card{padding:12px 24px 10px;width:min(560px,100%)}#join small{display:none}#join h1{font-size:28px;margin:0}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:20px;padding:14px 24px 30px}.hero h1{font-size:40px;margin:6px 0 8px}.hero .tag{font-size:14px}.hero .facts{display:none}.hero .fan{display:none}.scrollcue{display:none}
+  #join .card{padding:12px 24px 10px}#join h2{font-size:18px}#join .sub{display:none}
+  .lsec{padding:40px 24px}.lsec .lead{font-size:14.5px}.mode .pic{height:130px}.mode h3{font-size:24px}.mode li{font-size:13px}
   .bean{height:112px;width:90px;margin:4px auto 0}#preview{height:112px;width:90px}#edit-bean{width:30px;height:30px;right:-6px;bottom:8px}
   #custom.open{margin:2px 0 4px}#name{margin-top:4px;padding:7px 12px;font-size:15px}#name-err{min-height:10px;font-size:11px}.enter{margin-top:4px;padding:10px}#join-online{margin-top:6px;font-size:11px}
   #controls .card{padding:10px 20px 10px;width:min(820px,96vw);max-height:calc(100vh - 16px);overflow:auto}#controls h2{font-size:20px;margin:2px 0 6px}#controls .enter{margin-top:8px;padding:9px}
   #controls .card{overflow-x:hidden}#controls .card::-webkit-scrollbar{width:6px}#controls .card::-webkit-scrollbar-thumb{background:rgba(212,173,85,.4);border-radius:3px}
   .keys{grid-template-columns:repeat(3,25px);grid-template-rows:25px 25px;gap:3px}.keys small{display:none}.k{font-size:11px}.mouse{height:60px}.stick{width:54px;height:54px}.stick i{width:24px;height:24px;margin:14px}.glowpic{width:42px;height:52px}.glowpic i{width:18px;height:18px;margin-top:8px}
   .viz{height:66px}.ctl{gap:8px}.ctl figcaption{font-size:11px}.ctl figcaption b{font-size:13px}.keyrow{margin-top:8px;font-size:11px}
-  .isub{display:none}.route{gap:6px}.route li{font-size:10px}.route em{display:none}.feats{margin-top:8px;gap:8px}.feats img{aspect-ratio:16/7}.feats figcaption{padding:5px 8px 6px;font-size:10px}.feats figcaption b{font-size:12px;margin:0}.feats figcaption span{display:none}
   .chip{top:8px;left:8px;padding:5px 10px;font-size:12px}.pills{top:8px;right:8px;gap:5px}.pill{padding:5px 9px;font-size:11px}
   body #minimap{width:118px;height:118px}body .mapcard{right:8px;bottom:22px}
   #banner{padding:10px 36px;top:16%;transform:translateX(-50%) translateY(-16vh) scale(.15)}#banner.show{transform:translateX(-50%) translateY(-6px)}#bclose{top:6px;right:6px;width:22px;height:22px}#banner h1{font-size:30px}#banner em{font-size:15px}
@@ -490,7 +579,7 @@ body.touch #stage canvas{touch-action:none}
 @media (orientation:portrait){body.touch #rotate{display:grid}}
 @media (max-width:760px){#hint{display:none}#minimap{width:160px;height:160px}.effects{grid-template-columns:1fr}}
 </style>
-<script src="js/config.js?v=1.28"></script>
+<script src="js/config.js?v=2.0"></script>
 <script defer src="vendor/firebase/firebase-app-compat.js"></script>
 <script defer src="vendor/firebase/firebase-auth-compat.js"></script>
 <script defer src="vendor/firebase/firebase-database-compat.js"></script>
@@ -507,27 +596,101 @@ body.touch #stage canvas{touch-action:none}
 <div id="credit">11-2 Team C - Manroop Khabra, Aarav Kumar, Siddharth Mirchandani, Malvika Mishra</div>
 <div id="film"></div>
 
-<div id="loading"><div class="box">
-  <svg class="fan" viewBox="0 0 120 60" aria-hidden="true"><g fill="none" stroke="#d4ad55" stroke-width="1.5"><path d="M10 58 A50 50 0 0 1 110 58"/><path d="M25 58 A35 35 0 0 1 95 58"/><path d="M40 58 A20 20 0 0 1 80 58"/><path d="M60 58 L60 8 M60 58 L25 22 M60 58 L95 22 M60 58 L12 45 M60 58 L108 45"/></g></svg>
-  <h1>The Roaring Society</h1><p>Opening the doors</p><div id="loadbar"><i></i></div>
-</div></div>
-
-<div id="join"><form id="join-form" class="card deco" autocomplete="off">
-  <svg class="fan" viewBox="0 0 120 60" aria-hidden="true"><g fill="none" stroke="#d4ad55" stroke-width="1.5"><path d="M10 58 A50 50 0 0 1 110 58"/><path d="M25 58 A35 35 0 0 1 95 58"/><path d="M40 58 A20 20 0 0 1 80 58"/><path d="M60 58 L60 8 M60 58 L25 22 M60 58 L95 22 M60 58 L12 45 M60 58 L108 45"/></g></svg>
-  <small>Team C presents</small>
-  <h1>The Roaring <em>Society</em></h1>
-  <div class="bean">
-    <canvas id="preview" width="160" height="200"></canvas>
-    <button type="button" id="edit-bean" aria-label="Change color and hat" title="Change color and hat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+<div id="landing">
+<header class="hero" id="top">
+  <div>
+    <svg class="fan" viewBox="0 0 120 60" aria-hidden="true"><g fill="none" stroke="#d4ad55" stroke-width="1.5"><path d="M10 58 A50 50 0 0 1 110 58"/><path d="M25 58 A35 35 0 0 1 95 58"/><path d="M40 58 A20 20 0 0 1 80 58"/><path d="M60 58 L60 8 M60 58 L25 22 M60 58 L95 22 M60 58 L12 45 M60 58 L108 45"/></g></svg>
+    <span class="eyebrow">11-2 Team C presents</span>
+    <h1>The Roaring <em>Society</em></h1>
+    <p class="tag">A 3D museum of 1920s America you walk through with your class. Jazz and booming cities on the surface, and underneath, a country fighting over who counts as American and how free they really are.</p>
+    <div class="facts"><span>7 rooms</span><span>2 secret rooms</span><span>Guided tours</span><span>A test in every room</span><span>Game mode</span><span>A Final Boss</span></div>
   </div>
-  <div id="custom"><div class="crow"><span>Color</span><div id="swatches"></div></div><div class="crow"><span>Hat</span><div id="hats"></div></div></div>
-  <input id="name" maxlength="14" placeholder="Name" aria-label="Name"><div id="name-err"></div>
-  <button class="enter" type="submit">Enter the museum</button>
-  <div id="join-online">Connecting…</div>
-</form></div>
+  <div id="join"><form id="join-form" class="card deco" autocomplete="off">
+    <h2>Make Your Bean <button type="button" id="bean-info" aria-label="About the beans">i<span>Beans were a staple of the Roaring 20's!</span></button></h2><p class="sub">Everyone inside sees you as this</p>
+    <div class="bean">
+      <canvas id="preview" width="160" height="200"></canvas>
+      <button type="button" id="edit-bean" aria-label="Change color and hat" title="Change color and hat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+    </div>
+    <div id="custom"><div class="crow"><span>Color</span><div id="swatches"></div></div><div class="crow"><span>Hat</span><div id="hats"></div></div></div>
+    <input id="name" maxlength="14" placeholder="Name" aria-label="Name"><div id="name-err"></div>
+    <button class="enter" type="submit" id="enter-btn" disabled><span>Opening the doors · 0%</span></button>
+    <div id="join-online">Connecting…</div>
+  </form></div>
+  <a class="scrollcue" href="#about">More about the museum<i></i></a>
+</header>
+
+<section class="lsec" id="about">
+  <span class="eyebrow">The time</span>
+  <h2>America after the <em>Great War</em></h2>
+  <p class="lead">The 1920s roared with jazz, radio, cars and crowded cities. Under the noise, Americans were fighting over who belonged and how much freedom anyone really had. Strikes, bombs and fear of communism set off a crackdown on radicals and immigrants, Black Southerners left for Northern cities by the hundreds of thousands, and the country tried to ban alcohol outright. Each room of the museum takes one of these stories.</p>
+  <div class="era">
+    <figure><img loading="lazy" src="assets/img/great-migration.jpg" alt=""><figcaption><small>Room 1</small><b>The Great Migration</b>Pushed out by Jim Crow and pulled by factory jobs, over a million Black Southerners moved north by 1930, and met new racial violence there.</figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/the-evening-world-november-8-1919.jpg" alt=""><figcaption><small>Room 2</small><b>The Red Scare</b>After the Russian Revolution and the strikes of 1919, raids arrested thousands, and 249 radicals were shipped off on the "Soviet Ark".</figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/roger-baldwin-1923.jpg" alt=""><figcaption><small>Room 3</small><b>The ACLU</b>Founded in 1920 by Roger Baldwin, Crystal Eastman and others to defend free speech for the people the government was rounding up.</figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/benjamin-gitlow-1924-edit.jpg" alt=""><figcaption><small>Room 4</small><b>Gitlow v. New York</b>In 1925 the Supreme Court said free speech protects you from state governments too, even as it upheld Benjamin Gitlow's conviction.</figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/5-prohibition-disposal-9-cropped.jpg" alt=""><figcaption><small>Room 5</small><b>Prohibition</b>From 1920 to 1933 alcohol was illegal. Drinking moved into speakeasies, and bootleggers like Al Capone grew rich and violent.</figcaption></figure>
+  </div>
+</section>
+
+<section class="lsec" id="play">
+  <span class="eyebrow">Two ways to play</span>
+  <h2>Game mode and the <em>Final Boss</em></h2>
+  <div class="duo">
+    <article class="mode gm">
+      <div class="pic"><img loading="lazy" src="assets/intro/game.jpg" alt=""><span class="coin"></span></div>
+      <div class="body">
+        <span class="key"><kbd>G</kbd>Press G inside</span>
+        <h3>Game mode</h3>
+        <ul>
+          <li>The whole museum turns into an old silent film: sepia, grain, flicker and scratches.</li>
+          <li>Five gold tokens appear, one hidden in each of Rooms 1 to 5.</li>
+          <li>Answer a token's question to collect it. A wrong answer locks you out for 10 seconds.</li>
+          <li>Your finds last the day. The tokens come back every night at 12 AM.</li>
+        </ul>
+        <p class="prize">The prize: find all 5 and the Vault in the Overview rumbles open. Inside is a room full of gold and the Golden Fedora.</p>
+      </div>
+    </article>
+    <article class="mode fb">
+      <div class="pic"><img loading="lazy" src="assets/img/al-capone-in-1930-manually-dusted.jpg" alt=""></div>
+      <div class="body">
+        <span class="key"><kbd>F</kbd>Find all 8 items</span>
+        <h3>Final Boss: BIG AL</h3>
+        <ul>
+          <li>Eight 1920s objects are hidden, one in every room, from a jazz record to a hip flask.</li>
+          <li>Fill all 8 inventory boxes and they turn into the Final Boss button.</li>
+          <li>Face BIG AL, Al Capone as a giant black bean, alone in his warehouse.</li>
+          <li>Click to throw your items at him, and dodge six moves: bottles, glass spikes, a tommy gun, charges, goons and bottle rain.</li>
+        </ul>
+        <p class="prize">Tip: make him charge into a wall. He's dazed and takes double damage.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="lsec" id="expect">
+  <span class="eyebrow">What to expect</span>
+  <h2>Seven rooms, walked <em>left to right</em></h2>
+  <p class="lead">Start in the Overview and follow the hall. Every room covers one of our objectives, and the Final Room wraps it all up.</p>
+  <ol class="route">
+    <li><img loading="lazy" src="assets/intro/lobby.jpg" alt=""><b>Start</b><span>Overview</span></li>
+    <li><img loading="lazy" src="assets/intro/w1.jpg" alt=""><b>Room 1</b><span>Great Migration</span></li>
+    <li><img loading="lazy" src="assets/intro/w2.jpg" alt=""><b>Room 2</b><span>Red Scare</span></li>
+    <li><img loading="lazy" src="assets/intro/w3.jpg" alt=""><b>Room 3</b><span>ACLU</span></li>
+    <li><img loading="lazy" src="assets/intro/w4.jpg" alt=""><b>Room 4</b><span>Gitlow</span></li>
+    <li><img loading="lazy" src="assets/intro/w5.jpg" alt=""><b>Room 5</b><span>Prohibition</span></li>
+    <li class="end"><img loading="lazy" src="assets/intro/ref.jpg" alt=""><b>End</b><span>Final Room</span><em>Bib · Test · EQs · Final · Download</em></li>
+  </ol>
+  <div class="feats">
+    <figure><img loading="lazy" src="assets/intro/glow.jpg" alt=""><figcaption><b>Click what glows</b><span>Portraits, cartoons and films open a short reading and its source.</span></figcaption></figure>
+    <figure><img loading="lazy" src="assets/intro/test.jpg" alt=""><figcaption><b>A test in every room</b><span>Each room's centerpiece holds a 5-question room test.</span></figcaption></figure>
+    <figure><img loading="lazy" src="assets/intro/w4.jpg" alt=""><figcaption><b>Guided tours</b><span>Press Space in a room for a narrated tour by one of our team.</span></figcaption></figure>
+    <figure><img loading="lazy" src="assets/intro/secret.jpg" alt=""><figcaption><b>Two secret rooms</b><span>A radical print shop and a speakeasy, just off the main hall.</span></figcaption></figure>
+  </div>
+  <div class="lend"><a class="enter" href="#top" id="to-top">Back up to enter</a></div>
+</section>
+</div>
 
 <div id="controls"><div class="card deco">
-  <div class="isteps"><b class="on">1 · Controls</b><i></i><b>2 · What to expect</b></div>
   <section class="ipage on" data-p="0">
     <h2>How to explore</h2>
     <div class="ctl desk">
@@ -544,40 +707,22 @@ body.touch #stage canvas{touch-action:none}
     </div>
     <div class="keyrow desk"><span><kbd>G</kbd>Game mode: find 5 tokens</span><span><kbd>M</kbd>Music on / off</span><span><kbd>E</kbd>Room info</span><span><kbd>Space</kbd>Tour</span><span><kbd>Esc</kbd>Pause</span></div>
     <div class="keyrow touch"><span><kbd class="round">G</kbd>Game mode: find 5 tokens</span><span><kbd class="round">♪</kbd>Music on / off</span><span><kbd>▾</kbd>Top tab: room banner</span></div>
-    <button class="enter" type="button" id="i-next">Next: what to expect</button>
-  </section>
-  <section class="ipage" data-p="1">
-    <h2>What to expect</h2>
-    <p class="isub">Seven rooms, walked in order from left to right</p>
-    <ol class="route">
-      <li><img data-src="assets/intro/lobby.jpg" alt=""><b>Start</b><span>Overview</span></li>
-      <li><img data-src="assets/intro/w1.jpg" alt=""><b>Room 1</b><span>Great Migration</span></li>
-      <li><img data-src="assets/intro/w2.jpg" alt=""><b>Room 2</b><span>Red Scare</span></li>
-      <li><img data-src="assets/intro/w3.jpg" alt=""><b>Room 3</b><span>ACLU</span></li>
-      <li><img data-src="assets/intro/w4.jpg" alt=""><b>Room 4</b><span>Gitlow</span></li>
-      <li><img data-src="assets/intro/w5.jpg" alt=""><b>Room 5</b><span>Prohibition</span></li>
-      <li class="end"><img data-src="assets/intro/ref.jpg" alt=""><b>End</b><span>Final Room</span><em>Bib · Test · EQs · Final · Download</em></li>
-    </ol>
-    <div class="feats">
-      <figure><img data-src="assets/intro/glow.jpg" alt=""><figcaption><b>Click what glows</b><span>Portraits, cartoons and films open a short reading and its source.</span></figcaption></figure>
-      <figure><img data-src="assets/intro/test.jpg" alt=""><figcaption><b>A test in every room</b><span>Each room's centerpiece has its reading and a 5-question room test.</span></figcaption></figure>
-      <figure class="gm"><img data-src="assets/intro/game.jpg" alt=""><span class="coin"></span><figcaption><b>Game mode (G)</b><span>Everything turns to old film. Find the 5 gold tokens.</span></figcaption></figure>
-      <figure><img data-src="assets/intro/secret.jpg" alt=""><figcaption><b>Two secret rooms</b><span>Hidden just off the main hall. Both are on the map.</span></figcaption></figure>
-    </div>
     <button class="enter" type="button" id="got-it">Enter the museum</button>
   </section>
 </div></div>
 
 <div id="hud">
   <div id="room-chip" class="chip"><span>Start</span>Overview</div>
-  <div class="pills"><div class="pill" id="snd" title="Music (M)">♪ Music <b>on</b></div><div class="pill" id="online">Solo mode</div><div class="pill">Exhibits <b id="seen-count">0</b></div><div class="pill" id="tok-pill" style="display:none">Tokens <b id="tok-count">0/5</b></div></div>
+  <div class="pills"><div class="pill" id="snd" title="Music (M)"><kbd>M</kbd>Music <b>on</b></div><div class="pill" id="online">Solo mode</div><div class="pill">Exhibits <b id="seen-count">0</b></div><div class="pill" id="tok-pill" style="display:none">Tokens <b id="tok-count">0/5</b></div></div>
   <div id="crosshair"></div>
   <div id="prompt"></div>
+  <div id="atkcall"><b></b><span></span></div>
+  <div id="bossbar"><div class="bn">BIG AL</div><div class="bar"><i></i></div><small></small><button type="button" id="boss-leave">Leave</button></div>
   <div id="banner"><button id="bclose" class="xbtn" aria-label="Close" title="Close"></button><small>Room</small><h1>Room</h1><div class="rule"></div><em></em><p class="swbat" hidden></p><button type="button" id="btour" hidden><kbd>SPACE</kbd><span>Guided tour of this room</span></button><p class="bnarr" hidden></p><p class="bhint"></p></div>
   <button id="btab" title="Show the room banner (E)"><span></span><i></i><kbd>E</kbd></button>
   <div id="hint"><span><kbd>WASD</kbd>move</span><span><kbd>Click</kbd>open</span><span><kbd>Q</kbd>close</span><span><kbd>E</kbd>room info</span><span><kbd>M</kbd>music</span><span><kbd>Esc</kbd>pause</span></div>
   <div id="dock">
-    <div id="kcards"><button type="button" class="kcard" id="kc-game"><kbd>G</kbd>Game mode<span id="gm">● ON</span></button><button type="button" class="kcard" id="kc-tour" hidden><kbd>Space</kbd>Tour guide</button></div>
+    <div id="kcards"><div class="kcard" id="kc-game"><span class="kmain"><kbd>G</kbd>Game mode<span id="gm">● ON</span></span><button type="button" id="kc-info" aria-label="What is Game mode? (I)" title="What is Game mode? (I)"><kbd>I</kbd>info</button><div class="kinfo"><b>Game mode</b>The whole museum turns into an old silent film, and five gold tokens appear, one in each of Rooms 1-5. Click a token and answer its question to collect it (a wrong answer makes you wait 10 seconds). Find all 5 and <b class="in">the Vault</b> in the Overview rumbles open, with a prize inside. The tokens come back every night at 12 AM. Press <kbd>G</kbd> again to go back.</div></div><button type="button" class="kcard" id="kc-tour" hidden><kbd>Space</kbd>Tour guide</button></div>
     <div id="hp" title="Health: you heal slowly; about 20 hits knock you out"><em>♥</em><div class="bar"><i></i></div><b>100</b></div>
     <div id="inv"><div class="slots"></div><button type="button" id="boss"><kbd>F</kbd><span>Final Boss</span></button><div class="invtip"></div></div>
   </div>
@@ -588,13 +733,16 @@ body.touch #stage canvas{touch-action:none}
 <div id="rotate"><div><svg viewBox="0 0 24 24" fill="none" stroke="#d4ad55" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><h2>Turn your phone sideways</h2><p>The Roaring Society works in landscape.</p></div></div>
 <div id="lookhint"><b>Drag</b>to look around · click to lock the mouse · W A S D walks</div>
 <div id="toasts"></div>
+<div id="taxbub"><b>TAX FRAUD?!</b></div>
+<div id="cine"><b>The Vault</b></div>
 <div id="tokencard" class="deco"><div class="coin">20</div><small>TOKEN COLLECTED</small><h2>Token</h2><p></p></div>
 <div id="itemcard" class="deco"><img alt=""><small>ITEM FOUND</small><h2>Item</h2><p></p></div>
 <div id="fade"></div>
+<div id="kicked"><div class="card deco"><h2>You left the museum</h2><p>You were idle for 30 minutes, so you were taken out of the museum.</p><button type="button" class="btn">Come back in</button></div></div>
 <div id="death"><h1>You Died</h1><div class="dcard"><small>Answer to respawn</small><p class="dq"></p><div class="opts"></div><div class="why"></div><button type="button" class="btn dnext" hidden>Try another question</button></div></div>
 
 <div id="pause"><div class="card deco">
-  <h2>Paused</h2><div class="go">Click off to keep exploring</div>
+  <h2>Paused</h2><div class="go">Click off to keep exploring</div><button type="button" id="pause-leave" class="btn">Leave the boss fight</button>
   <table><tr><td><kbd>W A S D</kbd> / arrows</td><td>Walk and turn</td></tr><tr><td>Mouse</td><td>Look around</td></tr><tr><td>Click</td><td>Open an exhibit</td></tr><tr><td><kbd>Q</kbd> / <kbd>×</kbd></td><td>Close it (or click outside)</td></tr><tr><td><kbd>E</kbd></td><td>Room info (the room's banner)</td></tr><tr><td><kbd>Space</kbd></td><td>Guided tour (in a tour room)</td></tr><tr><td><kbd>G</kbd></td><td>Game mode - find 5 tokens</td></tr><tr><td><kbd>F</kbd></td><td>Final Boss (once all 8 items are found)</td></tr><tr><td><kbd>M</kbd></td><td><span id="pause-snd" style="cursor:pointer;text-decoration:underline dotted">Music on / off</span></td></tr></table>
 </div></div>
 
@@ -603,6 +751,6 @@ body.touch #stage canvas{touch-action:none}
     <div class="tbtns"><button type="button" class="tb tprev" aria-label="Previous item" title="Previous item"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5.6v12.8L9.6 12z"/></svg></button><button type="button" class="tb tplay" aria-label="Play the narration" title="Play the narration"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><button type="button" class="tquiz" aria-label="Take the room test">QUIZ</button><button type="button" class="tb tnext" aria-label="Next item" title="Next item"><span class="tfin">Finish</span><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM5 5.6l9.4 6.4L5 18.4z"/></svg></button></div><div class="tkeys"></div></div>
 </div></div>
 
-<script type="module" src="js/main.js?v=1.28"></script>
+<script type="module" src="js/main.js?v=2.0"></script>
 </body>
 </html>
