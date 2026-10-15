@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, ITEMS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=1.27';
-import { IMAGES } from './images.js?v=1.27';
+import { ROOMS, DOORS, SOLIDS, TOKENS, ITEMS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=1.28';
+import { IMAGES } from './images.js?v=1.28';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -758,10 +758,11 @@ function furnishRoom(rk, r) {
   if (rk === 'ref') { finalStations(); runner(r); return; }
   for (const [fx, fz] of [[0.2, 0.22], [0.8, 0.22], [0.2, 0.78], [0.8, 0.78]]) column(r.x0 * T + w * fx, r.y0 * T + d * fz);
   if (rk === 'lobby') {
-    // the Final Room's Bib, EQs and Download stations, again here at the start: along the south wall behind where you come in,
-    // Bib · EQs · Download from left to right as you face them (the same order as in the Final Room)
-    const sz = (r.y1 + 1) * T - 0.6, by = (k) => EXHIBITS.find((e) => e.station === k);
-    finalStations([['bib', cx + 3.7], ['eqs', cx], ['download', cx - 3.7]].map(([k, x]) => ({ ex: by(k), x, z: sz, rot: Math.PI })));
+    // the Final Room's Bib, EQs and Download stations, again here at the start: on the east wall north of the doorway to Room 1,
+    // so they're in view from the spawn and straight ahead as you walk to Room 1 (no sconces on that wall, clear of the door
+    // sign); Bib · EQs · Download from left to right as you face them (the same order as in the Final Room)
+    const ex = (r.x1 + 1) * T - 0.6, by = (k) => EXHIBITS.find((e) => e.station === k);
+    finalStations([['bib', 23.1], ['eqs', 26.7], ['download', 30.3]].map(([k, z]) => ({ ex: by(k), x: ex, z, rot: -Math.PI / 2 })));
     // a 1920s gramophone in the middle of the Overview: click it to start / stop the jazz record
     pedestalWith(cx, cz - 1.5, (top) => {
       const g = new THREE.Group(); top.add(g); g.rotation.y = Math.PI / 2;
@@ -893,7 +894,7 @@ function finalStations(spots) {
     const glow = makeGlow(0.4), pick = []; g.traverse((o) => { if (o.isMesh && o.material.blending !== THREE.AdditiveBlending) pick.push(o); });
     addHulls(g, glow); const ring = glowRing(3.1, 1.05, glow); ring.position.set(0, 3.5, -0.5); g.add(ring);
     for (const o of pick) { o.userData.exhibit = ex; o.userData.glow = glow; interactables.push(o); }
-    colliders.boxes.push(rot === Math.PI ? { minx: x - 1.15, maxx: x + 1.15, minz: z - 0.95, maxz: z + 0.6 } : { minx: x - 0.95, maxx: x + 0.6, minz: z - 1.15, maxz: z + 1.15 }); // back to the south wall (Overview) or the east wall
+    colliders.boxes.push(rot === Math.PI ? { minx: x - 1.15, maxx: x + 1.15, minz: z - 0.95, maxz: z + 0.6 } : { minx: x - 0.95, maxx: x + 0.6, minz: z - 1.15, maxz: z + 1.15 }); // back to a south wall or an east wall (both sets of stations now stand on east walls)
   });
 }
 

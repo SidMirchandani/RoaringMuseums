@@ -115,7 +115,7 @@ export const TOKENS = [
 // Click one to pick it up; your 8 inventory boxes at the bottom of the screen fill up, and all 8 unlock the Final Boss.
 //   at: [tileX, tileY] (fractions allowed), y: height it floats at, model: which little 3D object it is (ITEM_MODELS in main.js)
 export const ITEMS = [
-  { id: 'record', room: 'lobby', model: 'record', name: 'Jazz Record', at: [9.3, 7.7], y: 1.0,
+  { id: 'record', room: 'lobby', model: 'record', name: 'Jazz Record', at: [9.3, 15.3], y: 1.0,
     line: 'A 78 rpm record. Jazz spread on records and radio so fast that the decade was nicknamed the Jazz Age.' },
   { id: 'suitcase', room: 'w1', model: 'suitcase', name: 'Migrant\'s Suitcase', at: [12.7, 15.3], y: 0.9,
     line: 'Families heading north on the Illinois Central often carried everything they owned in one cardboard suitcase.' },
