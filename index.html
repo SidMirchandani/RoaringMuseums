@@ -89,6 +89,27 @@ kbd{display:inline-block;border:1px solid rgba(212,173,85,.55);border-radius:4px
 .mode.fb .key{color:#f08a74}.mode.fb li:before{background:var(--red)}.mode.fb .prize{background:rgba(217,96,74,.12);border-color:rgba(217,96,74,.45);color:#f6c4b4}
 .lsec .route{margin-top:26px;gap:12px}.lsec .route li{font-size:13px}.lsec .route b{font-size:10.5px}.lsec .route em{font-size:10.5px}
 .lsec .feats{margin-top:26px;gap:16px}.lsec .feats figcaption{font-size:13px;padding:10px 14px 14px}.lsec .feats figcaption b{font-size:15px}
+/* by the numbers + objectives map; sources */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.nums div{--c:var(--gold);display:flex;align-items:baseline;gap:12px;padding:16px 18px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 9%,rgba(14,16,24,.6))}
+.nums b{font:700 clamp(34px,3.6vw,48px)/1 "Playfair Display",serif;color:var(--c)}
+.nums span{font-size:14px;font-weight:500;color:var(--cream);line-height:1.25}.nums small{display:block;font-size:11.5px;font-weight:400;color:var(--muted)}
+.nums div:nth-child(1){--c:var(--teal)}.nums div:nth-child(2){--c:var(--gold2)}.nums div:nth-child(3){--c:var(--ruby)}.nums div:nth-child(4){--c:var(--sapph)}.nums div:nth-child(5){--c:var(--emer)}.nums div:nth-child(6){--c:var(--amet)}.nums div:nth-child(7){--c:var(--amber)}.nums div:nth-child(8){--c:var(--teal)}
+.sub3{font:600 12px Poppins,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin:34px 0 12px}
+.objs{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.objs li{display:grid;grid-template-columns:92px 1fr;column-gap:12px;align-items:baseline;padding:10px 14px;border-left:3px solid var(--c,var(--gold));background:rgba(255,255,255,.03);border-radius:0 8px 8px 0}
+.objs i{grid-row:span 2;font-style:normal;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--c,var(--gold))}
+.objs b{font-size:15px;color:var(--cream)}.objs span{font-size:13px;color:var(--muted)}
+.objs li:nth-child(1){--c:var(--teal)}.objs li:nth-child(2){--c:var(--ruby)}.objs li:nth-child(3){--c:var(--sapph)}.objs li:nth-child(4){--c:var(--emer)}.objs li:nth-child(5){--c:var(--amet)}.objs li:nth-child(6){--c:var(--gold)}
+#stats:before{background:radial-gradient(ellipse 60% 70% at 90% 0%,rgba(212,173,85,.16),transparent 70%),linear-gradient(180deg,#17130c,#0e0c0a)}
+#stats .eyebrow{color:var(--gold)}
+.era figcaption ul{list-style:none;display:grid;gap:3px;margin-top:4px}.era figcaption li{position:relative;padding-left:12px}.era figcaption li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--c)}
+#sources:before{background:linear-gradient(180deg,#0e0c0a,#0b0a09)}
+#sources .eyebrow{color:var(--muted)}
+.cites{columns:2;column-gap:36px;list-style:none;margin-top:16px;font-size:12.5px;line-height:1.5;color:rgba(246,236,210,.78)}
+.cites li{break-inside:avoid;padding-left:22px;text-indent:-22px;margin-bottom:7px}.cites i{color:var(--cream)}
+.credits{list-style:none;margin-top:18px;padding-top:14px;border-top:1px solid rgba(212,173,85,.15);font-size:11.5px;line-height:1.5;color:var(--muted);display:grid;gap:4px}
+@media (max-width:900px){.nums{grid-template-columns:repeat(2,1fr)}.objs{grid-template-columns:1fr}.cites{columns:1}}
 /* jewel tones: each room's own color, brightened, used across the landing page (gold stays the main accent) */
 #landing{--teal:#3fb8a8;--ruby:#e0566a;--sapph:#6a9cf0;--emer:#62c47e;--amet:#b783e0;--amber:#f0a040}
 .hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 60% at 8% 92%,rgba(63,184,168,.28),transparent 70%),radial-gradient(ellipse 50% 55% at 92% 8%,rgba(224,86,106,.24),transparent 70%),radial-gradient(ellipse 40% 45% at 55% 40%,rgba(183,131,224,.12),transparent 70%)}
@@ -602,16 +623,20 @@ body.touch #stage canvas{touch-action:none}
 @media (orientation:portrait){body.touch #rotate{display:grid}}
 @media (max-width:760px){#hint{display:none}#minimap{width:160px;height:160px}.effects{grid-template-columns:1fr}}
 </style>
-<script src="js/config.js?v=2.2"></script>
+<script src="js/config.js?v=2.3"></script>
 <script defer src="vendor/firebase/firebase-app-compat.js"></script>
 <script defer src="vendor/firebase/firebase-auth-compat.js"></script>
 <script defer src="vendor/firebase/firebase-database-compat.js"></script>
 <script type="importmap">
 { "imports": {
-  "three": "./vendor/three/build/three.module.js",
+  "three": "./vendor/three/build/three.module.min.js",
   "three/addons/": "./vendor/three/jsm/"
 } }
 </script>
+<!-- start every file the 3D museum needs at once, instead of each waiting for the one before it -->
+<link rel="modulepreload" href="js/main.js?v=2.3"><link rel="modulepreload" href="vendor/three/build/three.module.min.js"><link rel="modulepreload" href="js/content.js?v=2.3"><link rel="modulepreload" href="js/images.js?v=2.3"><link rel="modulepreload" href="js/lobby.exr.js"><link rel="modulepreload" href="vendor/three/jsm/loaders/EXRLoader.js"><link rel="modulepreload" href="vendor/three/jsm/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="vendor/three/jsm/geometries/RoundedBoxGeometry.js">
+<link rel="preload" as="image" href="assets/tex/hardwood2_diffuse.jpg"><link rel="preload" as="image" href="assets/tex/disturb.jpg"><link rel="preload" as="image" href="assets/tex/floral_jacquard_diff.jpg"><link rel="preload" as="image" href="assets/tex/white_stucco_diff.jpg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/playfair-display-latin-700-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/poppins-latin-400-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/poppins-latin-500-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/special-elite-latin-400-normal.woff2">
 </head>
 <body>
 <div id="stage"></div>
@@ -625,11 +650,11 @@ body.touch #stage canvas{touch-action:none}
     <svg class="fan" viewBox="0 0 120 60" aria-hidden="true"><g fill="none" stroke="#d4ad55" stroke-width="1.5"><path d="M10 58 A50 50 0 0 1 110 58"/><path d="M25 58 A35 35 0 0 1 95 58"/><path d="M40 58 A20 20 0 0 1 80 58"/><path d="M60 58 L60 8 M60 58 L25 22 M60 58 L95 22 M60 58 L12 45 M60 58 L108 45"/></g></svg>
     <span class="eyebrow">11-2 Team C presents</span>
     <h1>The Roaring <em>Society</em></h1>
-    <p class="tag">A 3D museum of 1920s America you walk through with your class. Jazz and booming cities on the surface, and underneath, a country fighting over who counts as American and how free they really are.</p>
+    <p class="tag">1920s America · a 3D museum you walk through</p>
     <div class="facts"><span>7 rooms</span><span>2 secret rooms</span><span>Guided tours</span><span>A test in every room</span><span>Game mode</span><span>A Final Boss</span></div>
   </div>
   <div id="join"><form id="join-form" class="card deco" autocomplete="off">
-    <h2>Make Your Bean <button type="button" id="bean-info" aria-label="About the beans">i<span>Beans were a staple of the Roaring 20's!</span></button></h2><p class="sub">Everyone inside sees you as this</p>
+    <h2>Make Your Bean <button type="button" id="bean-info" aria-label="About the beans">i<span>Beans were a staple of the Roaring 20's!</span></button></h2><p class="sub">Your avatar inside</p>
     <div class="bean">
       <canvas id="preview" width="160" height="200"></canvas>
       <button type="button" id="edit-bean" aria-label="Change color and hat" title="Change color and hat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
@@ -642,16 +667,39 @@ body.touch #stage canvas{touch-action:none}
   <a class="scrollcue" href="#about">More about the museum<i></i></a>
 </header>
 
+<section class="lsec" id="stats">
+  <span class="eyebrow">The scope</span>
+  <h2>By the <em>numbers</em></h2>
+  <div class="nums">
+    <div><b data-n="rooms">7</b><span>rooms<small>+ 2 secret</small></span></div>
+    <div><b data-n="exhibits">58</b><span>exhibits</span></div>
+    <div><b data-n="narrated">55</b><span>narrated<small>our own voices</small></span></div>
+    <div><b data-n="questions">40</b><span>questions<small>7 tests + 5 tokens</small></span></div>
+    <div><b data-n="sources">25</b><span>sources<small>MLA 9</small></span></div>
+    <div><b data-n="centerpieces">6</b><span>3D centerpieces</span></div>
+    <div><b data-n="films">3</b><span>archival films</span></div>
+    <div><b>3</b><span>EQs answered<small>A1 · A2 · D2</small></span></div>
+  </div>
+  <h3 class="sub3">Every Team C objective</h3>
+  <ul class="objs">
+    <li><i>Room 1</i><b>Great Migration</b><span>push / pull · data · race riots · KKK</span></li>
+    <li><i>Room 2</i><b>Red Scare</b><span>nativism · Palmer Raids · deportations · quota laws</span></li>
+    <li><i>Room 3</i><b>Birth of the ACLU</b><span>1920 founders · civil liberties · Scopes</span></li>
+    <li><i>Room 4</i><b>Gitlow v. New York</b><span>free speech · the states · 1925 ruling</span></li>
+    <li><i>Room 5</i><b>Prohibition</b><span>intended vs. unintended effects · repeal</span></li>
+    <li><i>Final Room</i><b>EQs A1 · A2 · D2</b><span>answers with evidence · Works Cited · PDFs</span></li>
+  </ul>
+</section>
+
 <section class="lsec" id="about">
   <span class="eyebrow">The time</span>
   <h2>America after the <em>Great War</em></h2>
-  <p class="lead">The 1920s roared with jazz, radio, cars and crowded cities. Under the noise, Americans were fighting over who belonged and how much freedom anyone really had. Strikes, bombs and fear of communism set off a crackdown on radicals and immigrants, Black Southerners left for Northern cities by the hundreds of thousands, and the country tried to ban alcohol outright. Each room of the museum takes one of these stories.</p>
   <div class="era">
-    <figure><img loading="lazy" src="assets/img/great-migration.jpg" alt=""><figcaption><small>Room 1</small><b>The Great Migration</b>Pushed out by Jim Crow and pulled by factory jobs, over a million Black Southerners moved north by 1930, and met new racial violence there.</figcaption></figure>
-    <figure><img loading="lazy" src="assets/img/the-evening-world-november-8-1919.jpg" alt=""><figcaption><small>Room 2</small><b>The Red Scare</b>After the Russian Revolution and the strikes of 1919, raids arrested thousands, and 249 radicals were shipped off on the "Soviet Ark".</figcaption></figure>
-    <figure><img loading="lazy" src="assets/img/roger-baldwin-1923.jpg" alt=""><figcaption><small>Room 3</small><b>The ACLU</b>Founded in 1920 by Roger Baldwin, Crystal Eastman and others to defend free speech for the people the government was rounding up.</figcaption></figure>
-    <figure><img loading="lazy" src="assets/img/benjamin-gitlow-1924-edit.jpg" alt=""><figcaption><small>Room 4</small><b>Gitlow v. New York</b>In 1925 the Supreme Court said free speech protects you from state governments too, even as it upheld Benjamin Gitlow's conviction.</figcaption></figure>
-    <figure><img loading="lazy" src="assets/img/5-prohibition-disposal-9-cropped.jpg" alt=""><figcaption><small>Room 5</small><b>Prohibition</b>From 1920 to 1933 alcohol was illegal. Drinking moved into speakeasies, and bootleggers like Al Capone grew rich and violent.</figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/wall/great-migration.jpg" alt=""><figcaption><small>Room 1</small><b>The Great Migration</b><ul><li>Jim Crow out, factory jobs in</li><li>1M+ moved north by 1930</li><li>Red Summer · Tulsa</li></ul></figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/wall/the-evening-world-november-8-1919.jpg" alt=""><figcaption><small>Room 2</small><b>The Red Scare</b><ul><li>1919 strikes and bombs</li><li>Palmer Raids</li><li>249 deported · "Soviet Ark"</li></ul></figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/wall/roger-baldwin-1923.jpg" alt=""><figcaption><small>Room 3</small><b>The ACLU</b><ul><li>Founded 1920</li><li>Baldwin · Eastman</li><li>Scopes trial, 1925</li></ul></figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/wall/benjamin-gitlow-1924-edit.jpg" alt=""><figcaption><small>Room 4</small><b>Gitlow v. New York</b><ul><li>1925 Supreme Court</li><li>Free speech binds the states</li><li>Conviction still upheld</li></ul></figcaption></figure>
+    <figure><img loading="lazy" src="assets/img/wall/5-prohibition-disposal-9-cropped.jpg" alt=""><figcaption><small>Room 5</small><b>Prohibition</b><ul><li>1920-1933</li><li>Speakeasies · bootleggers</li><li>Al Capone · repeal</li></ul></figcaption></figure>
   </div>
 </section>
 
@@ -662,29 +710,29 @@ body.touch #stage canvas{touch-action:none}
     <article class="mode gm">
       <div class="pic"><img loading="lazy" src="assets/intro/game.jpg" alt=""><span class="coin"></span></div>
       <div class="body">
-        <span class="key"><kbd>G</kbd>Press G inside</span>
+        <span class="key"><kbd>G</kbd>Press G</span>
         <h3>Game mode</h3>
         <ul>
-          <li>The whole museum turns into an old silent film: sepia, grain, flicker and scratches.</li>
-          <li>Five gold tokens appear, one hidden in each of Rooms 1 to 5.</li>
-          <li>Answer a token's question to collect it. A wrong answer locks you out for 10 seconds.</li>
-          <li>Your finds last the day. The tokens come back every night at 12 AM.</li>
+          <li>Museum turns to silent film</li>
+          <li>5 gold tokens · one per room</li>
+          <li>Answer to collect · wrong = 10 s wait</li>
+          <li>Resets nightly, 12 AM</li>
         </ul>
-        <p class="prize">The prize: find all 5 and the Vault in the Overview rumbles open. Inside is a room full of gold and the Golden Fedora.</p>
+        <p class="prize">Prize: all 5 → the Vault · the Golden Fedora</p>
       </div>
     </article>
     <article class="mode fb">
-      <div class="pic"><img loading="lazy" src="assets/img/al-capone-in-1930-manually-dusted.jpg" alt=""></div>
+      <div class="pic"><img loading="lazy" src="assets/img/wall/al-capone-in-1930-manually-dusted.jpg" alt=""></div>
       <div class="body">
         <span class="key"><kbd>F</kbd>Find all 8 items</span>
         <h3>Final Boss: BIG AL</h3>
         <ul>
-          <li>Eight 1920s objects are hidden, one in every room, from a jazz record to a hip flask.</li>
-          <li>Fill all 8 inventory boxes and they turn into the Final Boss button.</li>
-          <li>Face BIG AL, Al Capone as a giant black bean, alone in his warehouse.</li>
-          <li>Click to throw your items at him, and dodge six moves: bottles, glass spikes, a tommy gun, charges, goons and bottle rain.</li>
+          <li>8 hidden 1920s objects · one per room</li>
+          <li>All 8 → the boss unlocks</li>
+          <li>Al Capone · a giant black bean</li>
+          <li>Throw your items · dodge 6 moves</li>
         </ul>
-        <p class="prize">Tip: make him charge into a wall. He's dazed and takes double damage.</p>
+        <p class="prize">Tip: bait his charge into a wall → dazed, double damage</p>
       </div>
     </article>
   </div>
@@ -692,8 +740,7 @@ body.touch #stage canvas{touch-action:none}
 
 <section class="lsec" id="expect">
   <span class="eyebrow">What to expect</span>
-  <h2>Seven rooms, walked <em>left to right</em></h2>
-  <p class="lead">Start in the Overview and follow the hall. Every room covers one of our objectives, and the Final Room wraps it all up.</p>
+  <h2>Seven rooms, <em>left to right</em></h2>
   <ol class="route">
     <li><img loading="lazy" src="assets/intro/lobby.jpg" alt=""><b>Start</b><span>Overview</span></li>
     <li><img loading="lazy" src="assets/intro/w1.jpg" alt=""><b>Room 1</b><span>Great Migration</span></li>
@@ -704,11 +751,18 @@ body.touch #stage canvas{touch-action:none}
     <li class="end"><img loading="lazy" src="assets/intro/ref.jpg" alt=""><b>End</b><span>Final Room</span><em>Bib · Test · EQs · Final · Download</em></li>
   </ol>
   <div class="feats">
-    <figure><img loading="lazy" src="assets/intro/glow.jpg" alt=""><figcaption><b>Click what glows</b><span>Portraits, cartoons and films open a short reading and its source.</span></figcaption></figure>
-    <figure><img loading="lazy" src="assets/intro/test.jpg" alt=""><figcaption><b>A test in every room</b><span>Each room's centerpiece holds a 5-question room test.</span></figcaption></figure>
-    <figure><img loading="lazy" src="assets/intro/w4.jpg" alt=""><figcaption><b>Guided tours</b><span>Press Space in a room for a narrated tour by one of our team.</span></figcaption></figure>
-    <figure><img loading="lazy" src="assets/intro/secret.jpg" alt=""><figcaption><b>Two secret rooms</b><span>A radical print shop and a speakeasy, just off the main hall.</span></figcaption></figure>
+    <figure><img loading="lazy" src="assets/intro/test.jpg" alt=""><figcaption><b>Room tests</b><span>5 questions per centerpiece</span></figcaption></figure>
+    <figure><img loading="lazy" src="assets/intro/w4.jpg" alt=""><figcaption><b>Guided tours</b><span>Narrated by our team · Space</span></figcaption></figure>
+    <figure><img loading="lazy" src="assets/intro/secret.jpg" alt=""><figcaption><b>Secret rooms</b><span>Radical print shop · speakeasy</span></figcaption></figure>
+    <figure><img loading="lazy" src="assets/intro/glow.jpg" alt=""><figcaption><b>Take it with you</b><span>Every panel + every MCQ as PDFs</span></figcaption></figure>
   </div>
+</section>
+
+<section class="lsec" id="sources">
+  <span class="eyebrow">Sources</span>
+  <h2>Works <em>Cited</em></h2>
+  <ul class="cites" id="cites"></ul>
+  <ul class="credits" id="credits"></ul>
   <div class="lend"><a class="enter" href="#top" id="to-top">Back up to enter</a></div>
 </section>
 </div>
@@ -774,6 +828,6 @@ body.touch #stage canvas{touch-action:none}
     <div class="tbtns"><button type="button" class="tb tprev" aria-label="Previous item" title="Previous item"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5.6v12.8L9.6 12z"/></svg></button><button type="button" class="tb tplay" aria-label="Play the narration" title="Play the narration"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><button type="button" class="tquiz" aria-label="Take the room test">QUIZ</button><button type="button" class="tb tnext" aria-label="Next item" title="Next item"><span class="tfin">Finish</span><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM5 5.6l9.4 6.4L5 18.4z"/></svg></button></div><div class="tkeys"></div></div>
 </div></div>
 
-<script type="module" src="js/main.js?v=2.2"></script>
+<script type="module" src="js/main.js?v=2.3"></script>
 </body>
 </html>

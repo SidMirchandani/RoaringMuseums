@@ -170,7 +170,7 @@ export const EXHIBITS = [
       'Both are on the map.'] },
 
   // ───────────── ROOM 1 · GREAT MIGRATION ─────────────
-  { id: 'train', room: 'w1', centerpiece: 'train', fx: [8], kind: 'Object', eq: ['A2'], title: 'The Chicago Train', date: '1916–1930',
+  { id: 'train', audio: 'assets/audio/tour/train.m4a', room: 'w1', centerpiece: 'train', fx: [8], kind: 'Object', eq: ['A2'], title: 'The Chicago Train', date: '1916–1930',
     body: [
       'For most migrants, the Great Migration began on a railroad platform.',
       'Lines like the Illinois Central ran straight north from Mississippi, Louisiana and Tennessee to Chicago.',
@@ -180,7 +180,7 @@ export const EXHIBITS = [
       'Black Pullman porters secretly carried bundles of the Chicago Defender south, spreading news of Northern jobs.'],
     source: 'Savvas, Topic 12.6; Isabel Wilkerson, The Warmth of Other Suns (2010).' },
 
-  { id: 'push', room: 'w1', at: [13, 7, 'N'], fx: [8], kind: 'Photograph', eq: ['A2'], title: 'Push: Why Leave the South?', date: 'c. 1917–1919',
+  { id: 'push', audio: 'assets/audio/tour/push.m4a', room: 'w1', at: [13, 7, 'N'], fx: [8], kind: 'Photograph', eq: ['A2'], title: 'Push: Why Leave the South?', date: 'c. 1917–1919',
     img: 'Boll weevil.jpg',
     caption: 'The boll weevil, the beetle that devastated Southern cotton.',
     body: [
@@ -192,7 +192,7 @@ export const EXHIBITS = [
       'It wiped out crops - and with them, farm jobs.'],
     source: 'Savvas, Topic 12.6; Wikimedia Commons (public domain).' },
 
-  { id: 'pull', room: 'w1', at: [16, 7, 'N'], fx: [2, 8], kind: 'Political cartoon', eq: ['A2', 'D2'], title: 'Pull: The Promise of the North', date: '1915–1926',
+  { id: 'pull', audio: 'assets/audio/tour/pull.m4a', room: 'w1', at: [16, 7, 'N'], fx: [2, 8], kind: 'Political cartoon', eq: ['A2', 'D2'], title: 'Pull: The Promise of the North', date: '1915–1926',
     img: 'Chicago Defender 1926 Cartoon Harding Coolidge African Americans want Civil Rights.jpg',
     caption: 'A Chicago Defender cartoon demanding civil rights, mid-1920s.',
     body: [
@@ -204,7 +204,7 @@ export const EXHIBITS = [
       'Its cartoons, like this one, kept pressing Washington for civil rights.'],
     source: 'Savvas, Topic 12; Wikimedia Commons (public domain).' },
 
-  { id: 'arrival', room: 'w1', at: [19, 7, 'N'], fx: [8, 9], kind: 'Photograph', eq: ['A2'], title: 'Arriving in Chicago', date: '1920',
+  { id: 'arrival', audio: 'assets/audio/tour/arrival.m4a', room: 'w1', at: [19, 7, 'N'], fx: [8, 9], kind: 'Photograph', eq: ['A2'], title: 'Arriving in Chicago', date: '1920',
     img: 'Great migration.jpg',
     caption: 'The Arthur family arrives at Chicago\'s Polk Street Depot, 1920.',
     body: [
@@ -222,7 +222,7 @@ export const EXHIBITS = [
       { name: 'Cleveland', values: [8, 34, 72] } ] },
     source: 'Wikimedia Commons, "Great migration.jpg" (public domain); U.S. Census Bureau, 1910–1930 (rounded).' },
 
-  { id: 'wells', room: 'w1', at: [12, 8, 'W'], fx: [11], kind: 'Portrait', eq: ['A2'], title: 'Ida B. Wells', date: '1862–1931',
+  { id: 'wells', audio: 'assets/audio/tour/wells.m4a', room: 'w1', at: [12, 8, 'W'], fx: [11], kind: 'Portrait', eq: ['A2'], title: 'Ida B. Wells', date: '1862–1931',
     img: 'Mary Garrity - Ida B. Wells-Barnett - Google Art Project - restoration crop.jpg',
     caption: 'Ida B. Wells-Barnett, photographed by Mary Garrity, c. 1893.',
     body: [
@@ -234,7 +234,7 @@ export const EXHIBITS = [
       'Her life is a push factor in one person: terror in the South drove people north.'],
     source: 'Savvas, Topic 12; National Portrait Gallery via Wikimedia Commons (public domain).' },
 
-  { id: 'dubois', room: 'w1', at: [20, 8, 'E'], fx: [10], kind: 'Portrait', eq: ['A2', 'D2'], title: 'W.E.B. Du Bois: "Returning Soldiers"', date: 'May 1919',
+  { id: 'dubois', audio: 'assets/audio/tour/dubois.m4a', room: 'w1', at: [20, 8, 'E'], fx: [10], kind: 'Portrait', eq: ['A2', 'D2'], title: 'W.E.B. Du Bois: "Returning Soldiers"', date: 'May 1919',
     img: 'WEB DuBois 1918.jpg',
     caption: 'W.E.B. Du Bois, editor of the NAACP\'s magazine The Crisis, 1918.',
     body: [
@@ -247,7 +247,7 @@ export const EXHIBITS = [
     quote: { text: 'We return. We return from fighting. We return fighting.', who: 'W.E.B. Du Bois, "Returning Soldiers," The Crisis, May 1919' },
     source: 'Du Bois, "Returning Soldiers," The Crisis 18 (May 1919); Wikimedia Commons (public domain).' },
 
-  { id: 'migfilm', room: 'w1', at: [20, 14, 'E'], fx: [9], kind: 'Film', eq: ['A2'], title: 'The Great Migration on Film', date: '1920s',
+  { id: 'migfilm', audio: 'assets/audio/tour/migfilm.m4a', room: 'w1', at: [20, 14, 'E'], fx: [9], kind: 'Film', eq: ['A2'], title: 'The Great Migration on Film', date: '1920s',
     video: 'assets/video/great-migration.mp4', img: 'Great migration.jpg',
     caption: 'Rev. Solomon Sir Jones, home movies of Oklahoma\'s all-Black towns, 1924–1928 (silent).',
     body: [
@@ -258,7 +258,7 @@ export const EXHIBITS = [
       'Their success was exactly what made some white neighbors resentful.'],
     source: 'Rev. Solomon Sir Jones films, 1924–28 (Yale University; Internet Archive, public domain).' },
 
-  { id: 'klancartoon', room: 'w1', at: [12, 14, 'W'], fx: [10], kind: 'Political cartoon', eq: ['D2'], title: 'Laughing at the Klan', date: 'October 1928',
+  { id: 'klancartoon', audio: 'assets/audio/tour/klancartoon.m4a', room: 'w1', at: [12, 14, 'W'], fx: [10], kind: 'Political cartoon', eq: ['D2'], title: 'Laughing at the Klan', date: 'October 1928',
     img: 'Something has come to town, cartoon in Manitoba Free Press, October 1928.jpg',
     caption: '"Something Has Come to Town," Manitoba Free Press, October 1928.',
     body: [
@@ -270,7 +270,7 @@ export const EXHIBITS = [
       'The same group looks very different depending on who is looking (D2).'],
     source: 'Manitoba Free Press, 25 Oct. 1928; Wikimedia Commons (public domain).' },
 
-  { id: 'redsummer', room: 'w1', at: [13, 15, 'S'], fx: [11], kind: 'Primary source · newspapers', eq: ['A2', 'D2'], title: 'Red Summer, 1919', date: 'July 27 – Aug 3, 1919',
+  { id: 'redsummer', audio: 'assets/audio/tour/redsummer.m4a', room: 'w1', at: [13, 15, 'S'], fx: [11], kind: 'Primary source · newspapers', eq: ['A2', 'D2'], title: 'Red Summer, 1919', date: 'July 27 – Aug 3, 1919',
     img: '1919 Chicago Race Riot.jpg',
     caption: 'Front pages reporting the Chicago race riot, 1919.',
     body: [
@@ -282,7 +282,7 @@ export const EXHIBITS = [
       'Many of the Black victims were veterans who had just fought for democracy in Europe.'],
     source: 'Chicago Commission on Race Relations, The Negro in Chicago (1922); Wikimedia Commons.' },
 
-  { id: 'tulsa', room: 'w1', at: [16, 15, 'S'], fx: [10], kind: 'Photograph', eq: ['A2'], title: 'Tulsa: Black Wall Street Burns', date: 'May 31 – June 1, 1921',
+  { id: 'tulsa', audio: 'assets/audio/tour/tulsa.m4a', room: 'w1', at: [16, 15, 'S'], fx: [10], kind: 'Photograph', eq: ['A2'], title: 'Tulsa: Black Wall Street Burns', date: 'May 31 – June 1, 1921',
     img: 'Tulsa Aftermath.jpg',
     caption: 'Smoke rises over the Greenwood district of Tulsa, Oklahoma, 1921.',
     body: [
@@ -295,7 +295,7 @@ export const EXHIBITS = [
     quote: { text: 'Unearthing a Riot', who: 'Brent Staples, New York Times Magazine, 1999 (American History Vol. II, Article 17)' },
     source: 'Brent Staples, "Unearthing a Riot," NYT Magazine, 1999; Wikimedia Commons (public domain).' },
 
-  { id: 'kkk', room: 'w1', at: [19, 15, 'S'], fx: [10], kind: 'Photograph', eq: ['A2', 'D2'], title: 'The Klan Reborn', date: '1915–1925',
+  { id: 'kkk', audio: 'assets/audio/tour/kkk.m4a', room: 'w1', at: [19, 15, 'S'], fx: [10], kind: 'Photograph', eq: ['A2', 'D2'], title: 'The Klan Reborn', date: '1915–1925',
     img: 'Ku Klux Klan parade, 9-13-26 LCCN2016842484.jpg',
     caption: 'A Ku Klux Klan parade in Washington, D.C., September 13, 1926 (Library of Congress).',
     body: [
@@ -482,7 +482,7 @@ export const EXHIBITS = [
     source: 'Photograph, 3 Jan. 1920; Wikimedia Commons (public domain).' },
 
   // ───────────── ROOM 3 · ACLU ─────────────
-  { id: 'scales', room: 'w3', centerpiece: 'scales', fx: [17], kind: 'Object', eq: ['A1', 'A2'], title: 'The Scales of Justice', date: '1920',
+  { id: 'scales', audio: 'assets/audio/tour/scales.m4a', room: 'w3', centerpiece: 'scales', fx: [17], kind: 'Object', eq: ['A1', 'A2'], title: 'The Scales of Justice', date: '1920',
     body: [
       'The ACLU did not pass laws or win elections - its only tool was the courts.',
       'Its weapon was the Bill of Rights, written in 1791.',
@@ -494,7 +494,7 @@ export const EXHIBITS = [
     list: { title: 'The rights the ACLU fought for', items: ['1st Amendment - speech, press, religion, assembly', '4th Amendment - no unreasonable searches (the Palmer Raids used none)', '5th & 6th Amendments - due process, a lawyer, a fair trial', '14th Amendment - equal protection and due process from the states'] },
     source: 'U.S. Const. amends. I–X, XIV; ACLU history.' },
 
-  { id: 'aclu', room: 'w3', at: [35, 7, 'N'], fx: [16, 17], kind: 'Portrait', eq: ['A1', 'A2'], title: 'The ACLU Is Born', date: 'January 1920',
+  { id: 'aclu', audio: 'assets/audio/tour/aclu.m4a', room: 'w3', at: [35, 7, 'N'], fx: [16, 17], kind: 'Portrait', eq: ['A1', 'A2'], title: 'The ACLU Is Born', date: 'January 1920',
     img: 'Roger Baldwin 1923.jpg',
     caption: 'Roger Nash Baldwin, the ACLU\'s first director, 1923.',
     body: [
@@ -506,7 +506,7 @@ export const EXHIBITS = [
     list: { title: 'Who the ACLU defended in the 1920s', items: ['Immigrants facing deportation', 'Labor organizers arrested for speaking at strikes', 'Socialists and communists jailed for their writing', 'Teachers of evolution', 'Religious minorities'] },
     source: 'Savvas, Topic 12.6; ACLU history; Wikimedia Commons (public domain).' },
 
-  { id: 'eastman', room: 'w3', at: [38, 7, 'N'], fx: [3, 4], kind: 'Portrait', eq: ['A2'], title: 'The Founders', date: '1920',
+  { id: 'eastman', audio: 'assets/audio/tour/eastman.m4a', room: 'w3', at: [38, 7, 'N'], fx: [3, 4], kind: 'Portrait', eq: ['A2'], title: 'The Founders', date: '1920',
     img: 'Mrs. Crystal Eastman Benedict by Edmonston, Washington, D.C..jpg',
     caption: 'Crystal Eastman, lawyer, suffragist and ACLU co-founder.',
     body: [
@@ -518,7 +518,7 @@ export const EXHIBITS = [
       'But they agreed the government had trampled free speech, free assembly and due process during and after the war.'],
     source: 'Wikimedia Commons (public domain).' },
 
-  { id: 'darrow', room: 'w3', at: [41, 7, 'N'], kind: 'Portrait', eq: ['A2'], title: 'Clarence Darrow for the Defense', date: '1925',
+  { id: 'darrow', audio: 'assets/audio/tour/darrow.m4a', room: 'w3', at: [41, 7, 'N'], kind: 'Portrait', eq: ['A2'], title: 'Clarence Darrow for the Defense', date: '1925',
     img: 'Clarence Darrow during Scopes Trial cph.3a44036.jpg',
     caption: 'Clarence Darrow at Dayton, Tennessee, during the Scopes trial, 1925 (Library of Congress).',
     body: [
@@ -529,7 +529,7 @@ export const EXHIBITS = [
       'It did.'],
     source: 'Library of Congress via Wikimedia Commons (public domain).' },
 
-  { id: 'butler', room: 'w3', at: [35, 15, 'S'], kind: 'Portrait', eq: ['A1', 'D2'], title: 'John Scopes and the Butler Act', date: 'March – July 1925',
+  { id: 'butler', audio: 'assets/audio/tour/butler.m4a', room: 'w3', at: [35, 15, 'S'], kind: 'Portrait', eq: ['A1', 'D2'], title: 'John Scopes and the Butler Act', date: 'March – July 1925',
     img: 'John T. Scopes LCCN2014718362.jpg',
     caption: 'John T. Scopes, the Dayton, Tennessee, teacher at the center of the trial, 1925.',
     body: [
@@ -541,7 +541,7 @@ export const EXHIBITS = [
     quote: { text: 'It shall be unlawful for any teacher … to teach any theory that denies the story of the Divine Creation of man as taught in the Bible, and to teach instead that man has descended from a lower order of animals.', who: 'The Butler Act, Tennessee, 1925' },
     source: 'Tennessee Public Acts, 1925, ch. 27; Glencoe American Issues 21.5; Library of Congress via Wikimedia Commons.' },
 
-  { id: 'scopes', room: 'w3', at: [38, 15, 'S'], kind: 'Photograph', eq: ['D2'], title: 'The Scopes "Monkey Trial"', date: 'July 1925',
+  { id: 'scopes', audio: 'assets/audio/tour/scopes.m4a', room: 'w3', at: [38, 15, 'S'], kind: 'Photograph', eq: ['D2'], title: 'The Scopes "Monkey Trial"', date: 'July 1925',
     img: 'Tennessee v. John T. Scopes Trial- Outdoor proceedings on July 20, 1925, showing William Jennings Bryan and Clarence Darrow. (2 of 4 photos) (2898243103) crop.jpg',
     caption: 'Clarence Darrow questions William Jennings Bryan outdoors, July 20, 1925.',
     body: [
@@ -554,7 +554,7 @@ export const EXHIBITS = [
       'Bryan died five days after the trial ended.'],
     source: 'Glencoe American Issues 21.5; Smithsonian Institution via Wikimedia Commons.' },
 
-  { id: 'monkey', room: 'w3', at: [41, 15, 'S'], kind: 'Political cartoon', eq: ['D2'], title: '"You Can\'t Make a Monkey Out of Me"', date: 'May 31, 1925',
+  { id: 'monkey', audio: 'assets/audio/tour/monkey.m4a', room: 'w3', at: [41, 15, 'S'], kind: 'Political cartoon', eq: ['D2'], title: '"You Can\'t Make a Monkey Out of Me"', date: 'May 31, 1925',
     img: 'Bryan says \'You Can\'t Make a Monkey Out of Me\'- May 31, 1925 cartoon by Edwin Marcus.png',
     caption: 'Edwin Marcus, The New York Times, May 31, 1925.',
     body: [
@@ -565,7 +565,7 @@ export const EXHIBITS = [
       'Comparing cartoons from both sides shows how one trial meant very different things to different Americans (D2).'],
     source: 'Edwin Marcus, The New York Times, 31 May 1925; Wikimedia Commons (public domain).' },
 
-  { id: 'kirby', room: 'w3', at: [34, 8, 'W'], kind: 'Political cartoon', eq: ['D2'], title: 'A Classroom Without Evolution', date: '1925',
+  { id: 'kirby', audio: 'assets/audio/tour/kirby.m4a', room: 'w3', at: [34, 8, 'W'], kind: 'Political cartoon', eq: ['D2'], title: 'A Classroom Without Evolution', date: '1925',
     img: 'Rollin Kirby Scopes Trial Cartoon.jpg',
     caption: 'Rollin Kirby, "Classroom in Proposed Bryan University of Tennessee," New York World, 1925.',
     body: [
@@ -576,7 +576,7 @@ export const EXHIBITS = [
       'That was the ACLU\'s argument too.'],
     source: 'Rollin Kirby, New York World, 1925; Wikimedia Commons (public domain).' },
 
-  { id: 'rappleyea', room: 'w3', at: [42, 8, 'E'], fx: [22], kind: 'Photograph', eq: ['D2'], title: 'Dayton Plans a Test Case', date: 'June 1925',
+  { id: 'rappleyea', audio: 'assets/audio/tour/rappleyea.m4a', room: 'w3', at: [42, 8, 'E'], fx: [22], kind: 'Photograph', eq: ['D2'], title: 'Dayton Plans a Test Case', date: 'June 1925',
     img: 'Tennessee v. John T. Scopes Trial- John Thomas Scopes (l) and George Washington Rappleyea (r) (2898291163).jpg',
     caption: 'John T. Scopes (left) and George Rappleyea in Dayton, Tennessee, June 1925 (Smithsonian Institution).',
     body: [
@@ -587,7 +587,7 @@ export const EXHIBITS = [
       'It became the first trial in America broadcast live on radio.'],
     source: 'Glencoe American Issues 21.5; Smithsonian Institution via Wikimedia Commons (no known restrictions).' },
 
-  { id: 'bryan', room: 'w3', at: [42, 14, 'E'], fx: [4, 19], kind: 'Portrait', eq: ['D2'], title: 'William Jennings Bryan', date: '1860–1925',
+  { id: 'bryan', audio: 'assets/audio/tour/bryan.m4a', room: 'w3', at: [42, 14, 'E'], fx: [4, 19], kind: 'Portrait', eq: ['D2'], title: 'William Jennings Bryan', date: '1860–1925',
     img: 'William Jennings Bryan, 1860-1925 (cropped).jpg',
     caption: 'William Jennings Bryan, c. 1908.',
     body: [
@@ -1030,7 +1030,7 @@ export const TESTS = {
   ],
 };
 
-// Works Cited, MLA 9th ed., in alphabetical order (a repeated author is "---."). *…* = italics.
+// Works Cited, MLA 9th ed., in alphabetical order (every author written out in full, even when repeated). *…* = italics.
 export const BIBLIOGRAPHY = [
   '*American Issues: A Documentary Reader*. Glencoe/McGraw-Hill, 1994.',
   'Berkman, Alexander, and Emma Goldman. *Deportation: Its Meaning and Menace*. 1919.',
@@ -1046,10 +1046,10 @@ export const BIBLIOGRAPHY = [
   'Okrent, Daniel. *Last Call: The Rise and Fall of Prohibition*. Scribner, 2010.',
   '"The Roaring Twenties." *United States History*, Savvas Learning Company, 2020, topic 12.',
   'Shapiro, Martin. "Abrams v. United States 250 U.S. 616 (1919)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 1, Macmillan Reference USA, 2000, pp. 15-17. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425000025/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=0fe05870. Accessed 7 Oct. 2026.',
-  '---. "Brandenburg v. Ohio 395 U.S. 444 (1969)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 1, Macmillan Reference USA, 2000, pp. 225-226. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425000280/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=e6f83b3e. Accessed 9 Oct. 2026.',
-  '---. "Gitlow v. New York 268 U.S. 652 (1925)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 3, Macmillan Reference USA, 2000, pp. 1198-1199. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425001088/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=448dd868. Accessed 7 Oct. 2026.',
-  '---. "Schenck v. United States 249 U.S. 47 (1919)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 5, Macmillan Reference USA, 2000, pp. 2318-2319. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425002227/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=2202ba15. Accessed 8 Oct. 2026.',
-  '---. "Whitney v. California 274 U.S. 357 (1927)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 6, Macmillan Reference USA, 2000, pp. 2901-2902. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425002712/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=192961df. Accessed 8 Oct. 2026.',
+  'Shapiro, Martin. "Brandenburg v. Ohio 395 U.S. 444 (1969)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 1, Macmillan Reference USA, 2000, pp. 225-226. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425000280/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=e6f83b3e. Accessed 9 Oct. 2026.',
+  'Shapiro, Martin. "Gitlow v. New York 268 U.S. 652 (1925)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 3, Macmillan Reference USA, 2000, pp. 1198-1199. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425001088/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=448dd868. Accessed 7 Oct. 2026.',
+  'Shapiro, Martin. "Schenck v. United States 249 U.S. 47 (1919)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 5, Macmillan Reference USA, 2000, pp. 2318-2319. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425002227/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=2202ba15. Accessed 8 Oct. 2026.',
+  'Shapiro, Martin. "Whitney v. California 274 U.S. 357 (1927)." *Encyclopedia of the American Constitution*, edited by Leonard W. Levy and Kenneth L. Karst, 2nd ed., vol. 6, Macmillan Reference USA, 2000, pp. 2901-2902. *Gale In Context: World History*, link.gale.com/apps/doc/CX3425002712/WHIC?u=ebr22021&sid=bookmark-WHIC&xid=192961df. Accessed 8 Oct. 2026.',
   'Staples, Brent. "Unearthing a Riot." *The New York Times Magazine*, 19 Dec. 1999. Reprinted in *American History, Volume II*, 16th ed., McGraw-Hill/Dushkin, 2001.',
   'Tennessee General Assembly. Butler Act. Public Acts of the State of Tennessee, ch. 27, 21 Mar. 1925.',
   '"The Twenties." *U.S. History Online Textbook*, Independence Hall Association, www.ushistory.org/us/46.asp.',

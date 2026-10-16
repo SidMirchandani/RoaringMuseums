@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, ITEMS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=2.2';
-import { IMAGES } from './images.js?v=2.2';
+import { ROOMS, DOORS, SOLIDS, TOKENS, ITEMS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=2.3';
+import { IMAGES } from './images.js?v=2.3';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -12,7 +12,7 @@ let TOUCH = false;
 function enableTouch(e) {
   if (TOUCH) return; TOUCH = true; document.body.classList.add('touch'); showPause(false); lookHint(false);
   // a touchscreen tap on a computer switches to touch mode too: say so, and how to get back
-  if ((e?.type === 'touchstart' || e?.pointerType === 'touch') && matchMedia('(any-pointer: fine)').matches) toast('Touch mode on · press <b>H</b> (or just use W A S D) to go back to mouse & keyboard', 4200);
+  if ((e?.type === 'touchstart' || e?.pointerType === 'touch') && matchMedia('(any-pointer: fine)').matches) toast('Touch mode on · move the mouse (or press <b>H</b>) to go back to mouse & keyboard', 4200);
 }
 addEventListener('touchstart', enableTouch, { once: true, passive: true });
 function disableTouch() {
@@ -21,6 +21,9 @@ function disableTouch() {
   addEventListener('touchstart', enableTouch, { once: true, passive: true }); // the next touch switches back again
   toast('Mouse & keyboard mode · click to look around', 2400); lookHint(true);
 }
+// moving a real mouse goes straight back to mouse & keyboard (a finger or a pen never counts; a twitch of a few pixels doesn't either)
+let mouseTravel = 0;
+addEventListener('pointermove', (e) => { if (!TOUCH || e.pointerType !== 'mouse') { mouseTravel = 0; return; } mouseTravel += Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0); if (mouseTravel > 24) { mouseTravel = 0; disableTouch(); } }, { passive: true });
 const closeHint = () => TOUCH ? 'Tap outside to close' : 'Q · × · or click outside';
 const $ = (s) => document.querySelector(s);
 const SANS = '"Poppins", system-ui, sans-serif';
@@ -378,7 +381,8 @@ async function buildWorld() {
 
   // floors
   M.marble = new THREE.MeshStandardMaterial({ map: tex('assets/tex/FloorsCheckerboard_S_Diffuse.jpg'), normalMap: tex('assets/tex/FloorsCheckerboard_S_Normal.jpg', false), normalScale: new THREE.Vector2(0.35, 0.35), roughness: 0.12, envMapIntensity: 0.6, color: 0x837e76 });
-  const woodMap = tex('assets/tex/hardwood2_diffuse.jpg'), woodBump = tex('assets/tex/hardwood2_bump.jpg', false), woodRough = tex('assets/tex/hardwood2_roughness.jpg', false);
+  const woodMap = Object.assign(new THREE.Texture(woodImg), { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: ANISO, colorSpace: THREE.SRGBColorSpace, needsUpdate: true }), // the picture already loaded for the canvas textures (not fetched twice)
+    woodBump = tex('assets/tex/hardwood2_bump.jpg', false), woodRough = tex('assets/tex/hardwood2_roughness.jpg', false);
   M.wood = new THREE.MeshStandardMaterial({ map: woodMap, bumpMap: woodBump, bumpScale: 0.5, roughnessMap: woodRough, roughness: 0.8, color: 0x7a6858 });
   M.darkwood = new THREE.MeshStandardMaterial({ map: woodMap, bumpMap: woodBump, roughnessMap: woodRough, color: 0x9a6a48, roughness: 0.8 });
   M.carpet = new THREE.MeshStandardMaterial({ map: buildCarpet('#7a2424', '#d4ad55'), roughness: 1, envMapIntensity: 0.4 });
@@ -678,7 +682,7 @@ function speakeasyMotion(flicker, sheet) {
   // ── mirror-ball spots: rays from the ball, landed on whichever wall / floor they hit first
   const N = 72, dirs = [], dotM = new THREE.MeshBasicMaterial({ map: M.washTex, color: 0xfff0d8, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
   for (let i = 0; i < N; i++) { const y = -0.95 + 1.15 * (i + 0.5) / N, rr = Math.sqrt(1 - y * y), a = i * 2.39996; dirs.push(new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr)); }
-  const dots = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), dotM, N); dots.frustumCulled = false; scene.add(dots);
+  const dots = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), dotM, N); dots.frustumCulled = false; dots.userData.room = 'speak'; scene.add(dots);
   const tints = [0xfff2dc, 0xffc890, 0xffa0a0, 0xc8e0ff, 0xffe0a0]; for (let i = 0; i < N; i++) dots.setColorAt(i, new THREE.Color(tints[i % tints.length]));
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), pos = new THREE.Vector3(), scl = new THREE.Vector3(), d = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   const faces = [[new THREE.Vector3(1, 0, 0), X0 + 0.04], [new THREE.Vector3(-1, 0, 0), -(X1 - 0.04)], [new THREE.Vector3(0, 0, 1), Z0 + 0.04], [new THREE.Vector3(0, 0, -1), -(Z1 - 0.04)], [new THREE.Vector3(0, 1, 0), 0.03]];
@@ -861,7 +865,7 @@ function vaultRoom(r, cx, cz) {
   }
   const coinMat = new THREE.MeshStandardMaterial({ map: coinFace(), metalness: 0.9, roughness: 0.3, emissive: 0x4a3006, emissiveIntensity: 0.35 });
   const pile = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.12, 0.022, 8), coinMat, mats.length); mats.forEach((mm, i) => pile.setMatrixAt(i, mm));
-  pile.position.set(cx, 0, cz); pile.computeBoundingSphere(); // its own position sits in the Vault, so the culling files it there
+  pile.position.set(cx, 0, cz); pile.computeBoundingSphere(); pile.userData.room = 'vault'; // filed into the Vault by name (an instanced mesh's own box doesn't show where its coins are), so it's only drawn in there
   scene.add(pile, meshOf(cores, (() => { const t = coinTex(); return new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: 1.5, metalness: 0.75, roughness: 0.4, side: THREE.DoubleSide }); })()), new THREE.Mesh(mergeGeometries(ni(towers)), new THREE.MeshStandardMaterial({ map: edge, color: 0xffe2a0, metalness: 0.9, roughness: 0.3, emissive: 0x4a3006, emissiveIntensity: 0.3 })), meshOf(wood, M.darkwood), meshOf(band, M.brass));
   // the prize: the Golden Fedora turning on a velvet cushion, roped off, under a beam of light
   const px = cx - 2, posts = [], ropes = [];
@@ -1226,7 +1230,8 @@ function buildExhibit(ex) {
   let settledLater = () => { }; fit(4 / 3); settledLater = () => setTimeout(settled, 0);
   const showImage = () => {
     const src = IMAGES[ex.img]; if (!src) { console.warn('missing image', ex.img); settled(); return; }
-    texLoader.load(src, (t) => { t.image = gpuSize(t.image); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; picMat.map = t; picMat.emissiveMap = t; picMat.color.set(0xffffff); picMat.emissiveIntensity = 0.28; picMat.needsUpdate = true; fit(t.image.width / t.image.height); }, undefined, () => settled());
+    const wall = /nomerge/.test(location.search) ? src : src.replace('assets/img/', 'assets/img/wall/'); // a ready-made 768 px copy (the popup still shows the full file)
+    texLoader.load(wall, (t) => { t.image = gpuSize(t.image); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; picMat.map = t; picMat.emissiveMap = t; picMat.color.set(0xffffff); picMat.emissiveIntensity = 0.28; picMat.needsUpdate = true; fit(t.image.width / t.image.height); }, undefined, () => settled());
   };
   if (!ex.video) { showImage(); return; }
   // film: plays muted and looping on the wall (only while you're in its room); with sound in the popup
@@ -1654,7 +1659,7 @@ function buildItems() {
 }
 // the inventory's pictures: each item drawn once on its own little stage (a throwaway renderer, transparent background)
 const itemIcons = {};
-function renderItemIcons() {
+async function renderItemIcons() { // after the page is ready, one item at a time (a short pause between), so it never holds up Enter or stalls the landing page
   try {
     const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setSize(96, 96, false); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
     const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.01, 20);
@@ -1666,6 +1671,7 @@ function renderItemIcons() {
       const sph = new THREE.Box3().setFromObject(m).getBoundingSphere(new THREE.Sphere());
       cam.position.set(sph.center.x, sph.center.y + sph.radius * 0.35, sph.center.z + sph.radius / Math.tan(15 * Math.PI / 180) * 1.02); cam.lookAt(sph.center);
       r.render(s, cam); itemIcons[it.id] = r.domElement.toDataURL('image/png'); s.remove(m);
+      await new Promise((ok) => setTimeout(ok, 40));
     }
     r.dispose(); r.forceContextLoss();
   } catch (e) { console.warn('item icons failed', e); }
@@ -1739,7 +1745,7 @@ function updatePlayer(dt) {
   const nx = player.x + player.vx * dt; if (!blocked(nx, player.z)) player.x = nx; else { if (Math.abs(player.vx) > 2.5) player.shake = Math.max(player.shake, 0.35); player.vx *= -0.35; }
   const nz = player.z + player.vz * dt; if (!blocked(player.x, nz)) player.z = nz; else { if (Math.abs(player.vz) > 2.5) player.shake = Math.max(player.shake, 0.35); player.vz *= -0.35; }
   player.bob += sp * dt * 2.2;
-  const lat = player.vx * cyw - player.vz * sy; player.lean += ((-lat * 0.02 + turn * 0.035) - player.lean) * (1 - Math.exp(-dt * 6));
+  const lat = player.vx * cyw - player.vz * sy; player.lean += ((-lat * 0.012 + turn * 0.021) - player.lean) * (1 - Math.exp(-dt * 6));
 }
 
 // a hit from another player shoves you: a fast slide that dies away in about half a second, stopped by walls like walking is.
@@ -2381,13 +2387,13 @@ function tourOff() { $('#tour').classList.remove('on'); narr.pause(); fxAud.paus
 const fxAud = new Audio(); fxAud.preload = 'none';
 fxAud.addEventListener('play', () => { narr.pause(); fxBtns(); });
 // the recordings play 1.5x louder than the file (an HTML audio element tops out at 1), through a gain and a limiter so loud bits don't clip
-const NARR_GAIN = 1.5; let narrOut = null;
+const NARR_GAIN = 1.5, VOICE_GAIN = { Kumar: 1.5 }; let narrOut = null; // VOICE_GAIN: some recordings came out quieter, so that narrator's are turned up more
 function boost(el) {
   const ctx = SND.ctx; if (!ctx || el._boosted) return; ctx.resume?.();
   if (!narrOut) { const g = ctx.createGain(), lim = ctx.createDynamicsCompressor(); g.gain.value = NARR_GAIN; lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.003; lim.release.value = 0.15; g.connect(lim).connect(ctx.destination); narrOut = g; }
   try { ctx.createMediaElementSource(el).connect(narrOut); el._boosted = true; } catch (e) { }
 }
-for (const el of [narr, fxAud]) el.addEventListener('play', () => { boost(el); SND.ctx?.resume?.(); }); fxAud.addEventListener('pause', fxBtns); fxAud.addEventListener('ended', fxBtns);
+for (const el of [narr, fxAud]) el.addEventListener('play', () => { boost(el); SND.ctx?.resume?.(); if (narrOut) narrOut.gain.value = NARR_GAIN * (el === narr && VOICE_GAIN[ROOMS[narrFor?.room]?.narrator] || 1); }); fxAud.addEventListener('pause', fxBtns); fxAud.addEventListener('ended', fxBtns);
 function fxBtns() { $('#panel').querySelectorAll('.fxplay').forEach((b) => b.classList.toggle('on', !fxAud.paused && fxAud.dataset.n === b.dataset.n)); }
 $('#panel').addEventListener('click', (e) => {
   const b = e.target.closest('.fxplay'); if (!b) return;
@@ -3103,7 +3109,7 @@ function setupCulling() {
     let cone = false, avatar = false; o.traverse((c) => { if (c.material === coneMat) cone = true; if (c.userData.player) avatar = true; }); if (cone) continue;
     if (avatar) continue; // other players' beans (already here when the page loads) move about and leave: never filed into a room // light cones ignore fog and glow from afar: always drawn
     box.setFromObject(o); if (box.isEmpty()) continue;
-    const k = Object.keys(ROOMS).find((k) => { const r = ROOMS[k]; return box.min.x >= r.x0 * T - M && box.max.x <= (r.x1 + 1) * T + M && box.min.z >= r.y0 * T - M && box.max.z <= (r.y1 + 1) * T + M; });
+    const k = o.userData.room || Object.keys(ROOMS).find((k) => { const r = ROOMS[k]; return box.min.x >= r.x0 * T - M && box.max.x <= (r.x1 + 1) * T + M && box.min.z >= r.y0 * T - M && box.max.z <= (r.y1 + 1) * T + M; });
     if (k) cull.groups[k].add(o);
   }
   for (const g of Object.values(cull.groups)) scene.add(g);
@@ -3194,10 +3200,10 @@ function frame() {
   const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
   updatePlayer(dt);
   FTIME.value = time; filmJitter(dt);
-  const sk = player.shake * player.shake * 0.03, st = performance.now() / 22;
+  const sk = player.shake * player.shake * 0.015, st = performance.now() / 22;
   const hop = Math.abs(Math.sin(player.bob * 2)), wad = Math.sin(player.bob * 2), mov = Math.min(1, Math.hypot(player.vx, player.vz) / 5); // a bouncy little hop and a side-to-side waddle while you walk
-  camera.position.set(player.x + Math.cos(player.yaw) * wad * 0.025 * mov, EYE + (hop * 0.07 - 0.035) * mov, player.z - Math.sin(player.yaw) * wad * 0.025 * mov);
-  camera.rotation.set(player.pitch + Math.sin(st) * sk, player.yaw + Math.cos(st * 1.3) * sk, Math.sin(st * 0.7) * sk + player.lean + wad * 0.012 * mov);
+  camera.position.set(player.x + Math.cos(player.yaw) * wad * 0.015 * mov, EYE + (hop * 0.042 - 0.021) * mov, player.z - Math.sin(player.yaw) * wad * 0.015 * mov);
+  camera.rotation.set(player.pitch + Math.sin(st) * sk, player.yaw + Math.cos(st * 1.3) * sk, Math.sin(st * 0.7) * sk + player.lean + wad * 0.007 * mov);
   const rk = roomGrid[Math.floor(player.z / T)]?.[Math.floor(player.x / T)];
   if (joined && introDone && !cine && rk && rk !== 'hall' && rk !== player.room) { player.room = rk; roomBanner(rk); } // the first banner waits until the intro guide is closed
   animated.forEach((f) => f(time, dt)); animateOthers(dt, time); netTick(performance.now()); updateHover(); updateGlows(dt, time);
@@ -3268,6 +3274,14 @@ function showIntro() {
   introDone = false;
   setTimeout(() => $('#controls').classList.add('show'), 450);
 }
+// the landing page's numbers and Works Cited come straight from content.js
+(() => {
+  const ex = EXHIBITS.filter((e) => !e.station), n = { rooms: Object.values(ROOMS).filter((r) => !r.hidden && !r.arena && !r.vault).length, exhibits: ex.length, narrated: ex.filter((e) => e.audio).length,
+    questions: Object.values(TESTS).reduce((a, t) => a + t.length, 0) + TOKENS.length, sources: BIBLIOGRAPHY.length, centerpieces: ex.filter((e) => e.centerpiece).length, films: ex.filter((e) => e.video).length };
+  document.querySelectorAll('#landing [data-n]').forEach((b) => { if (n[b.dataset.n] != null) b.textContent = n[b.dataset.n]; });
+  $('#cites').innerHTML = BIBLIOGRAPHY.map((b) => `<li>${esc(b).replace(/\*([^*]+)\*/g, '<i>$1</i>')}</li>`).join('');
+  $('#credits').innerHTML = MEDIA_CREDITS.map((c) => `<li>${esc(c)}</li>`).join('');
+})();
 $('#to-top').addEventListener('click', (e) => { e.preventDefault(); $('#landing').scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => $('#name').focus?.({ preventScroll: true }), 500); });
 if (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches) enableTouch();
 function dismissControls() {
@@ -3293,8 +3307,9 @@ addEventListener('keydown', (e) => {
   setupLightPool();
   renderer.compile(scene, camera);
   setupCulling();
-  renderItemIcons(); drawDock(); setHp(HP_MAX); updateVault();
+  drawDock(); setHp(HP_MAX); updateVault();
   ready = true; $('#enter-btn').disabled = false; $('#enter-btn').firstChild.textContent = 'Enter the museum';
+  setTimeout(() => renderItemIcons().then(drawDock), 300);
   frame();
-  window.__museum = { SND, narr, teleport, player, cull, itemObjs, collectItem, boss, startBoss, throwItem, bossHit, myFound, openVault, updateVault, vaultUnlock, enterVault, leaveVault, advance: (sec) => { let t = clock.elapsedTime; for (let i = 0; i < sec * 30; i++) { t += 1 / 30; animated.forEach((f) => f(t, 1 / 30)); } }, hitPlayer, gotHit, others, scene, camera, renderer, updateCulling, upsertOther, lightPool, lightSrc, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
+  window.__museum = { SND, narr, narrGain: () => narrOut?.gain.value, teleport, player, cull, itemObjs, collectItem, boss, startBoss, throwItem, bossHit, myFound, openVault, updateVault, vaultUnlock, enterVault, leaveVault, advance: (sec) => { let t = clock.elapsedTime; for (let i = 0; i < sec * 30; i++) { t += 1 / 30; animated.forEach((f) => f(t, 1 / 30)); } }, hitPlayer, gotHit, others, scene, camera, renderer, updateCulling, upsertOther, lightPool, lightSrc, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
 })();
