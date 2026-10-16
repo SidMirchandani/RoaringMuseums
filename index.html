@@ -173,6 +173,32 @@ kbd{display:inline-block;border:1px solid rgba(212,173,85,.55);border-radius:4px
 #controls h2{font-family:"Playfair Display";font-size:28px;margin:6px 0 12px}
 #controls .enter{margin-top:16px;max-width:340px}
 /* intro guide: the controls, drawn */
+.isteps{display:flex;justify-content:center;align-items:center;gap:10px;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase}
+.isteps b{font-weight:600;color:rgba(185,171,136,.6);cursor:pointer;padding:3px 2px;border-bottom:2px solid transparent}
+.isteps b.on{color:var(--gold2);border-color:var(--gold)}
+.isteps i{width:26px;height:1px;background:rgba(212,173,85,.5)}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}
+.game{border-radius:12px;overflow:hidden;border:1px solid rgba(212,173,85,.45);background:rgba(0,0,0,.25)}
+.game.fb{border-color:rgba(217,96,74,.55)}
+.game .viz{height:110px;border:none;border-radius:0;display:flex;align-items:center;justify-content:center;gap:12px}
+.game.gm .viz{background:radial-gradient(ellipse at center,rgba(212,173,85,.25),rgba(0,0,0,.3) 70%);filter:sepia(.3)}
+.game .coin{position:static;width:34px;height:34px;margin:0;border-width:3px;animation:coinspin 2.4s linear infinite}.game .coin.c2{animation-delay:-.8s}.game .coin.c3{animation-delay:-1.6s}
+.game .vault{width:46px;height:46px;border-radius:50%;border:4px solid #8a9098;background:radial-gradient(circle,#ffe7a0 0%,#e8b84a 45%,#5a4020 70%);box-shadow:0 0 18px rgba(255,210,120,.7);animation:vglow 2s ease-in-out infinite}
+@keyframes vglow{50%{box-shadow:0 0 30px rgba(255,210,120,1)}}
+.game .boxes{display:grid;grid-template-columns:repeat(4,22px);gap:4px}
+.game .boxes i{height:22px;border-radius:4px;border:1px solid rgba(212,173,85,.5);background:rgba(255,255,255,.04);animation:boxfill 4s infinite}
+.game .boxes i:nth-child(2){animation-delay:.3s}.game .boxes i:nth-child(3){animation-delay:.6s}.game .boxes i:nth-child(4){animation-delay:.9s}.game .boxes i:nth-child(5){animation-delay:1.2s}.game .boxes i:nth-child(6){animation-delay:1.5s}.game .boxes i:nth-child(7){animation-delay:1.8s}.game .boxes i:nth-child(8){animation-delay:2.1s}
+@keyframes boxfill{0%,10%{background:rgba(255,255,255,.04)}20%,85%{background:rgba(212,173,85,.75);box-shadow:0 0 8px rgba(212,173,85,.6)}100%{background:rgba(255,255,255,.04)}}
+.game .al{padding:6px 10px;border-radius:8px;background:#1c1c20;border:2px solid #d9604a;color:#fff;font:700 14px "Playfair Display",serif;letter-spacing:2px;animation:alpulse 1.2s ease-in-out infinite}
+@keyframes alpulse{50%{transform:scale(1.08);box-shadow:0 0 16px rgba(217,96,74,.7)}}
+.game figcaption{padding:10px 14px 14px;display:grid;gap:3px;font-size:12.5px;color:var(--muted)}
+.game figcaption b{font-size:16px;color:var(--cream);margin-bottom:2px}.game figcaption b kbd{margin-right:8px}
+.game figcaption em{font-style:normal;color:var(--gold2);margin-top:4px;font-weight:500}.game.fb figcaption em{color:#f6c4b4}
+/* "Stuck?": the H Hint card (above the G / I / Space cards) glows after 20 s idle and opens a hint; a gold arrow points at the thing to do */
+#hintpin{position:fixed;z-index:12;display:none;pointer-events:none;width:0;height:0;border-top:13px solid transparent;border-bottom:13px solid transparent;border-left:24px solid #f6d27a;filter:drop-shadow(0 0 8px rgba(246,210,122,.95));transform:translate(-50%,-140%) rotate(var(--rot,90deg));animation:hintbob 1s ease-in-out infinite}
+#hintpin.edge{transform:translate(-50%,-50%) rotate(var(--rot,0deg));animation:none}
+@keyframes hintbob{50%{margin-top:-10px}}
+@media (max-width:700px){.games{grid-template-columns:1fr}}
 .ipage{display:none}.ipage.on{display:block;animation:ipin .35s ease}
 @keyframes ipin{from{opacity:0;transform:translateX(10px)}}
 .ctl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -250,6 +276,13 @@ body.touch .ctl.touch{display:grid}body.touch .keyrow.touch{display:flex}
 /* the dock, bottom middle: key cards, health bar, the 8-box inventory (which turns into the Final Boss button) */
 #dock{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:stretch;gap:7px;width:calc(8 * var(--slot) + 7 * 6px + 14px);--slot:40px}
 #kcards{display:flex;justify-content:center;gap:8px}
+#hintrow{display:flex;justify-content:center}
+#kc-hint{flex-direction:column;align-items:center;gap:3px;max-width:100%;transition:border-color .3s,box-shadow .3s}
+#kc-hint .hk{display:flex;align-items:center;gap:2px}
+#kc-hint .ht{display:none;font:400 12.5px/1.4 Poppins,sans-serif;color:var(--cream);text-align:center;padding:0 4px 2px}#kc-hint .ht b{color:var(--gold2);font-weight:600}#kc-hint .ht kbd{font-size:10.5px}
+#kc-hint.open{border-color:var(--gold2);box-shadow:0 0 16px rgba(246,226,160,.35)}#kc-hint.open .ht{display:block}
+#kc-hint.glow{border-color:var(--gold2);animation:hintglow 1.4s ease-in-out infinite}
+@keyframes hintglow{0%,100%{box-shadow:0 0 6px rgba(246,226,160,.35)}50%{box-shadow:0 0 22px rgba(246,226,160,.95);background:rgba(90,70,30,.75)}}
 .kcard{display:flex;align-items:center;gap:2px;padding:5px 11px 5px 7px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.4);border-radius:8px;color:var(--cream);font:500 12px Poppins,sans-serif;pointer-events:auto;cursor:pointer;white-space:nowrap}
 .kcard:hover{border-color:var(--gold);background:rgba(40,34,24,.8)}.kcard[hidden]{display:none}
 .kcard kbd{color:var(--gold2);font-weight:600}
@@ -359,6 +392,10 @@ body.cine #hud,body.cine #lookhint{opacity:0}
 #taxbub:before{content:"";position:absolute;left:calc(18% + 5px);bottom:-12px;z-index:1;border:7px solid transparent;border-top:15px solid #fffdf4;border-bottom:0}
 @keyframes taxpop{from{transform:translate(-20%,-100%) scale(.2) rotate(-12deg)}to{transform:translate(-20%,-100%) scale(1) rotate(-4deg)}}
 @keyframes taxshake{0%,100%{transform:translate(-20%,-100%) scale(1) rotate(-4deg)}50%{transform:translate(-20%,-100%) scale(1.06) rotate(3deg)}}
+.charge{position:fixed;z-index:31;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--r,0deg));padding:7px 16px 8px;border:3px solid #e0566a;border-radius:6px;background:rgba(24,8,8,.82);color:#ffb0a0;text-align:center;box-shadow:0 0 0 2px rgba(224,86,106,.25),0 8px 24px rgba(0,0,0,.5);animation:chargepop 1.9s ease-out forwards}
+.charge b{display:block;font:800 clamp(16px,1.8vw,22px) Poppins,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#fff;white-space:nowrap}
+.charge small{display:block;font:500 11px Poppins,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffb0a0;margin-top:1px}
+@keyframes chargepop{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(1.8)}12%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(.95)}20%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-140%) rotate(var(--r)) scale(1)}}
 #toasts{position:fixed;top:64px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:30;pointer-events:none}
 .toast{padding:9px 18px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(212,173,85,.5);border-radius:8px;font-size:13.5px;animation:tin .4s;transition:opacity .5s,transform .5s}
 .toast.out{opacity:0;transform:translateY(-8px)}
@@ -623,7 +660,7 @@ body.touch #stage canvas{touch-action:none}
 @media (orientation:portrait){body.touch #rotate{display:grid}}
 @media (max-width:760px){#hint{display:none}#minimap{width:160px;height:160px}.effects{grid-template-columns:1fr}}
 </style>
-<script src="js/config.js?v=2.3"></script>
+<script src="js/config.js?v=2.4"></script>
 <script defer src="vendor/firebase/firebase-app-compat.js"></script>
 <script defer src="vendor/firebase/firebase-auth-compat.js"></script>
 <script defer src="vendor/firebase/firebase-database-compat.js"></script>
@@ -634,7 +671,7 @@ body.touch #stage canvas{touch-action:none}
 } }
 </script>
 <!-- start every file the 3D museum needs at once, instead of each waiting for the one before it -->
-<link rel="modulepreload" href="js/main.js?v=2.3"><link rel="modulepreload" href="vendor/three/build/three.module.min.js"><link rel="modulepreload" href="js/content.js?v=2.3"><link rel="modulepreload" href="js/images.js?v=2.3"><link rel="modulepreload" href="js/lobby.exr.js"><link rel="modulepreload" href="vendor/three/jsm/loaders/EXRLoader.js"><link rel="modulepreload" href="vendor/three/jsm/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="vendor/three/jsm/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="js/main.js?v=2.4"><link rel="modulepreload" href="vendor/three/build/three.module.min.js"><link rel="modulepreload" href="js/content.js?v=2.4"><link rel="modulepreload" href="js/images.js?v=2.4"><link rel="modulepreload" href="js/lobby.exr.js"><link rel="modulepreload" href="vendor/three/jsm/loaders/EXRLoader.js"><link rel="modulepreload" href="vendor/three/jsm/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="vendor/three/jsm/geometries/RoundedBoxGeometry.js">
 <link rel="preload" as="image" href="assets/tex/hardwood2_diffuse.jpg"><link rel="preload" as="image" href="assets/tex/disturb.jpg"><link rel="preload" as="image" href="assets/tex/floral_jacquard_diff.jpg"><link rel="preload" as="image" href="assets/tex/white_stucco_diff.jpg">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/playfair-display-latin-700-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/poppins-latin-400-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/poppins-latin-500-normal.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/special-elite-latin-400-normal.woff2">
 </head>
@@ -768,6 +805,7 @@ body.touch #stage canvas{touch-action:none}
 </div>
 
 <div id="controls"><div class="card deco">
+  <div class="isteps"><b class="on">1 · Controls</b><i></i><b>2 · Two games</b></div>
   <section class="ipage on" data-p="0">
     <h2>How to explore</h2>
     <div class="ctl desk">
@@ -782,8 +820,19 @@ body.touch #stage canvas{touch-action:none}
       <figure><div class="viz"><div class="glowpic"><i></i></div><span class="tapring"></span></div><figcaption><b>Open</b>Tap anything that glows</figcaption></figure>
       <figure><div class="viz"><div class="minicard"><i></i><i></i><i></i></div><span class="tapring out"></span></div><figcaption><b>Close</b>Tap outside it</figcaption></figure>
     </div>
-    <div class="keyrow desk"><span><kbd>G</kbd>Game mode: find 5 tokens</span><span><kbd>M</kbd>Music on / off</span><span><kbd>E</kbd>Room info</span><span><kbd>Space</kbd>Tour</span><span><kbd>Esc</kbd>Pause</span></div>
+    <div class="keyrow desk"><span><kbd>G</kbd>Game mode: find 5 tokens</span><span><kbd>M</kbd>Music on / off</span><span><kbd>E</kbd>Room info</span><span><kbd>Space</kbd>Tour</span><span><kbd>Esc</kbd>Pause</span><span><kbd>H</kbd>Hint</span></div>
     <div class="keyrow touch"><span><kbd class="round">G</kbd>Game mode: find 5 tokens</span><span><kbd class="round">♪</kbd>Music on / off</span><span><kbd>▾</kbd>Top tab: room banner</span></div>
+    <button class="enter" type="button" id="i-next">Next: two games</button>
+  </section>
+  <section class="ipage" data-p="1">
+    <h2>Two games inside</h2>
+    <div class="games">
+      <figure class="game gm"><div class="viz"><span class="coin"></span><span class="coin c2"></span><span class="coin c3"></span><span class="vault"></span></div>
+        <figcaption><b><kbd>G</kbd>Game mode</b><span>Museum turns to silent film</span><span>5 gold tokens · one per room</span><span>Answer to collect</span><em>All 5 → the Vault opens</em></figcaption></figure>
+      <figure class="game fb"><div class="viz"><div class="boxes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="al">BIG AL</span></div>
+        <figcaption><b><kbd>F</kbd>Final Boss</b><span>8 small 1920s objects hidden · one per room</span><span>Fills your 8 boxes</span><span>Throw them at BIG AL</span><em>All 8 → the boss unlocks</em></figcaption></figure>
+    </div>
+    <div class="keyrow desk"><span><kbd>H</kbd>Stuck? a hint</span></div>
     <button class="enter" type="button" id="got-it">Enter the museum</button>
   </section>
 </div></div>
@@ -797,8 +846,9 @@ body.touch #stage canvas{touch-action:none}
   <div id="bossbar"><div class="bn">BIG AL</div><div class="bar"><i></i></div><small></small><button type="button" id="boss-leave">Leave</button></div>
   <div id="banner"><button id="bclose" class="xbtn" aria-label="Close" title="Close"></button><small>Room</small><h1>Room</h1><div class="rule"></div><em></em><p class="swbat" hidden></p><button type="button" id="btour" hidden><kbd>SPACE</kbd><span>Guided tour of this room</span></button><p class="bnarr" hidden></p><p class="bhint"></p></div>
   <button id="btab" title="Show the room banner (E)"><span></span><i></i><kbd>E</kbd></button>
-  <div id="hint"><span><kbd>WASD</kbd>move</span><span><kbd>Click</kbd>open</span><span><kbd>Q</kbd>close</span><span><kbd>E</kbd>room info</span><span><kbd>M</kbd>music</span><span><kbd>Esc</kbd>pause</span></div>
+  <div id="hint"><span><kbd>WASD</kbd>move</span><span><kbd>Click</kbd>open</span><span><kbd>Q</kbd>close</span><span><kbd>E</kbd>room info</span><span><kbd>M</kbd>music</span><span><kbd>H</kbd>hint</span><span><kbd>Esc</kbd>pause</span></div>
   <div id="dock">
+    <div id="hintrow"><button type="button" class="kcard" id="kc-hint" title="A hint for what to do next (H)"><span class="hk"><kbd>H</kbd>Hint</span><span class="ht"></span></button></div>
     <div id="kcards"><div class="kcard" id="kc-game"><span class="kmain"><kbd>G</kbd>Game mode<span id="gm">● ON</span></span><button type="button" id="kc-info" aria-label="What is Game mode? (I)" title="What is Game mode? (I)"><kbd>I</kbd>info</button><div class="kinfo"><b>Game mode</b>The whole museum turns into an old silent film, and five gold tokens appear, one in each of Rooms 1-5. Click a token and answer its question to collect it (a wrong answer makes you wait 10 seconds). Find all 5 and <b class="in">the Vault</b> in the Overview rumbles open, with a prize inside. The tokens come back every night at 12 AM. Press <kbd>G</kbd> again to go back.</div></div><button type="button" class="kcard" id="kc-tour" hidden><kbd>Space</kbd>Tour guide</button></div>
     <div id="hp" title="Health: you heal slowly; about 20 hits knock you out"><em>♥</em><div class="bar"><i></i></div><b>100</b></div>
     <div id="inv"><div class="slots"></div><button type="button" id="boss"><kbd>F</kbd><span>Final Boss</span></button><div class="invtip"></div></div>
@@ -810,6 +860,7 @@ body.touch #stage canvas{touch-action:none}
 <div id="rotate"><div><svg viewBox="0 0 24 24" fill="none" stroke="#d4ad55" stroke-width="1.5" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><h2>Turn your phone sideways</h2><p>The Roaring Society works in landscape.</p></div></div>
 <div id="lookhint"><b>Drag</b>to look around · click to lock the mouse · W A S D walks</div>
 <div id="toasts"></div>
+<div id="hintpin"></div>
 <div id="taxbub"><b>TAX FRAUD?!</b></div>
 <div id="cine"><b>The Vault</b></div>
 <div id="tokencard" class="deco"><div class="coin">20</div><small>TOKEN COLLECTED</small><h2>Token</h2><p></p></div>
@@ -828,6 +879,6 @@ body.touch #stage canvas{touch-action:none}
     <div class="tbtns"><button type="button" class="tb tprev" aria-label="Previous item" title="Previous item"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5.6v12.8L9.6 12z"/></svg></button><button type="button" class="tb tplay" aria-label="Play the narration" title="Play the narration"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><button type="button" class="tquiz" aria-label="Take the room test">QUIZ</button><button type="button" class="tb tnext" aria-label="Next item" title="Next item"><span class="tfin">Finish</span><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM5 5.6l9.4 6.4L5 18.4z"/></svg></button></div><div class="tkeys"></div></div>
 </div></div>
 
-<script type="module" src="js/main.js?v=2.3"></script>
+<script type="module" src="js/main.js?v=2.4"></script>
 </body>
 </html>

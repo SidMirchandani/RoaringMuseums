@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, ITEMS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=2.3';
-import { IMAGES } from './images.js?v=2.3';
+import { ROOMS, DOORS, SOLIDS, TOKENS, ITEMS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=2.4';
+import { IMAGES } from './images.js?v=2.4';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -1988,7 +1988,10 @@ $('#inv').addEventListener('click', () => { if (!$('#inv').classList.contains('c
 //     Bottle Toss · Charge (slam him into a wall and he's dazed: double damage) · Glass Spikes · Tommy Gun · Goons · Bottle Rain.
 //   · The lower his health, the faster and more often he attacks, the more he throws, the shorter his wind-ups.
 // Knocked out: the usual death screen. Beat him: he topples, a win card, then back to the Final Room.
-const BOSS = { name: 'BIG AL', hp: 100, hit: 4, scale: 4.2 };
+const BOSS = { name: 'BIG AL', hp: 200, hit: 4, scale: 4.2 };
+// his shield: every charge that never stuck. One per hit (10 to crack it), in order; the one that finally stuck comes as he falls ("TAX FRAUD?!")
+const CHARGES = [['Bootlegging', 'Chicago, 1920s'], ['Running speakeasies', 'Chicago, 1920s'], ['Bribing the police', 'Chicago, 1920s'], ['Racketeering', 'The Outfit'], ['Illegal gambling', 'Cicero, Illinois'],
+  ["St. Valentine's Day Massacre", 'Suspected, 1929'], ['Concealed weapon', 'Jailed, 1929'], ['Public Enemy No. 1', 'Chicago Crime Commission, 1930'], ['Contempt of court', 'Convicted, 1931'], ['5,000 Prohibition violations', 'Indicted, 1931']];
 const ATTACKS = {
   bottles: { name: 'BOTTLE TOSS', sub: 'Watch the red beams - get out from under them', tint: 0x7a4a00, from: 0 },
   spikes: { name: 'GLASS SPIKES', sub: 'Stay off the glowing lines', tint: 0x8a3a00, from: 0 },
@@ -2037,19 +2040,26 @@ function spawnBoss() {
   u.label.scale.set(1.2, 0.3, 1);
   const stars = new THREE.Group(); stars.position.y = 1.75; stars.visible = false; for (let i = 0; i < 4; i++) { const s = new THREE.Sprite(BM.star); s.scale.setScalar(0.16); s.position.set(Math.cos(i * Math.PI / 2) * 0.3, 0, Math.sin(i * Math.PI / 2) * 0.3); stars.add(s); } grp.add(stars); u.stars = stars;
   const gun = BM.gun.clone(); gun.position.set(0.25, 0.8, -0.4); gun.visible = false; u.bob.add(gun); u.gun = gun;
+  // the shield: a glowing gold shell (bright at its rim, see-through in the middle) round his whole body
+  const shM = new THREE.ShaderMaterial({ uniforms: { uA: { value: 1 }, uHit: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main() { vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform float uA; uniform float uHit; varying vec3 vN; varying vec3 vV; void main() { float r = 1.0 - abs(dot(normalize(vN), normalize(vV))); float a = (pow(r, 2.2) * 0.9 + 0.06 + uHit * 0.35) * uA; gl_FragColor = vec4(vec3(1.0, 0.82, 0.42) * a, a); }' });
+  shM.userData.noSepia = true;
+  const shield = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24), shM); shield.scale.set(0.62, 1.12, 0.62); shield.position.y = 0.98; grp.add(shield); u.shield = shield;
   grp.scale.setScalar(S); grp.position.set(a.x1 - 9, 0, (a.z0 + a.z1) / 2); patchTree(grp);
   grp.traverse((o) => { if (o.material && 'envMapIntensity' in o.material) { o.material.envMapIntensity *= 0.36; o.material.dithering = true; } }); // the same dimmed reflections as the rest of the museum
   scene.add(grp);
-  Object.assign(boss, { on: true, grp, body: u.body, hp: BOSS.hp, t: 0, state: 'walk', st: 0, atk: null, last: '', cool: 3, wander: null, hitT: -9, fall: 0, throws: 0, lastThrow: 0, heartT: 18, back: false });
+  Object.assign(boss, { on: true, grp, body: u.body, hp: BOSS.hp, shield: CHARGES.length, t: 0, state: 'walk', st: 0, atk: null, last: '', cool: 3, wander: null, hitT: -9, fall: 0, throws: 0, lastThrow: 0, heartT: 18, back: false });
   if (!boss.ammo.length) boss.ammo = ITEMS.map((it) => { const m = ITEM_MODELS[it.model](); patchTree(m); return m; });
   document.body.classList.add('fighting'); bossBar(); drawDock();
   if (myRef) myRef.remove().catch(() => { }); // a solo fight: you're off everyone's map until you come out
   for (const o of others.values()) o.grp.visible = false;
-  toast(`<b>${BOSS.name}</b> runs every speakeasy in town. ${TOUCH ? 'Tap' : 'Click'} to throw your items at him!`, 4000);
+  toast(`<b>${BOSS.name}</b> · shielded by every charge that never stuck · ${CHARGES.length} hits to crack it`, 4500);
 }
 function bossBar() {
-  $('#bossbar small').innerHTML = boss.state === 'stunned' ? '<b>Dazed!</b> Double damage - throw everything' : `${TOUCH ? 'Tap' : 'Click'} to throw · watch for the call-outs`;
-  $('#bossbar i').style.width = Math.max(0, boss.hp / BOSS.hp * 100) + '%'; $('#bossbar').classList.toggle('on', boss.on); $('#bossbar').classList.toggle('enraged', boss.on && rage() > 0.6);
+  const sh = boss.on && boss.shield > 0; $('#bossbar').classList.toggle('shielded', sh);
+  $('#bossbar small').innerHTML = sh ? `<b>Shield</b> · ${boss.shield} of ${CHARGES.length} charges left` : boss.state === 'stunned' ? '<b>Dazed!</b> Double damage - throw everything' : `${TOUCH ? 'Tap' : 'Click'} to throw · watch for the call-outs`;
+  $('#bossbar i').style.width = (sh ? boss.shield / CHARGES.length * 100 : Math.max(0, boss.hp / BOSS.hp * 100)) + '%'; $('#bossbar').classList.toggle('on', boss.on); $('#bossbar').classList.toggle('enraged', boss.on && rage() > 0.6);
 }
 // the big call-out in the middle of the screen while he winds up a move
 function callout(atk) { const c = $('#atkcall'); if (!atk) { c.classList.remove('on'); return; } c.querySelector('b').textContent = atk.name; c.querySelector('span').textContent = atk.sub; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); }
@@ -2076,11 +2086,25 @@ function throwItem(sx, sy) {
   drawDock();
 }
 function bossHit(at) {
+  if (boss.shield > 0) {
+    const [t, sub] = CHARGES[CHARGES.length - boss.shield]; boss.shield--; boss.hitT = animT; thwack(); stamp(at, t, sub);
+    const sm = boss.grp.userData.shield.material; sm.uniforms.uHit.value = 1;
+    if (!boss.shield) { burst(boss.grp.position.clone().add(new THREE.Vector3(0, 4, 0)), 0xffe2a0, 160); sfx('glass'); player.shake = Math.max(player.shake, 0.6); boss.grp.userData.shield.visible = false; toast('<b>Shield cracked!</b> Now hit <b>him</b>', 2600); }
+    else burst(at, 0xffe2a0, 16);
+    $('#bossbar').classList.remove('hurt'); void $('#bossbar').offsetWidth; $('#bossbar').classList.add('hurt'); bossBar(); return;
+  }
   const dmg = BOSS.hit * (boss.state === 'stunned' ? 2 : 1) * (1 - 0.25 * rage()); // a little tougher the closer he gets to the end
   boss.hp -= dmg; boss.hitT = animT; burst(at, boss.state === 'stunned' ? 0xffe27a : 0xffd27a, boss.state === 'stunned' ? 40 : 24); thwack();
   $('#bossbar').classList.remove('hurt'); void $('#bossbar').offsetWidth; $('#bossbar').classList.add('hurt');
   if (boss.hp <= 0) { boss.hp = 0; boss.fall = 0.001; boss.atk = null; clearHazards(); callout(null); pinsHide(); }
   bossBar();
+}
+// a charge stamped in the air where your throw hit his shield, like a rubber stamp; it floats up and fades
+function stamp(at, text, sub) {
+  const v = at.clone().project(camera); if (v.z > 1) return;
+  const el = document.createElement('div'); el.className = 'charge'; el.innerHTML = `<b>${esc(text)}</b><small>${esc(sub)}</small>`;
+  el.style.left = Math.min(innerWidth - 120, Math.max(120, (v.x + 1) / 2 * innerWidth)) + 'px'; el.style.top = Math.min(innerHeight - 140, Math.max(130, (1 - v.y) / 2 * innerHeight)) + 'px';
+  el.style.setProperty('--r', ((Math.random() - 0.5) * 14).toFixed(1) + 'deg'); document.body.appendChild(el); setTimeout(() => el.remove(), 1900);
 }
 function hurtPlayer(n, msg) {
   if (dead) return; hurtAt = performance.now(); setHp(player.hp - n); player.shake = 1; thwack();
@@ -2176,7 +2200,7 @@ function doAttack(atk) {
 function dropHeart() {
   const a = arenaBox(), x = a.x0 + 3 + Math.random() * (a.x1 - a.x0 - 6), z = a.z0 + 3 + Math.random() * (a.z1 - a.z0 - 6), s = new THREE.Sprite(BM.heart); s.scale.setScalar(0.9); s.position.set(x, 1.1, z); scene.add(s);
   const halo = new THREE.Sprite(M.itemHalo); halo.scale.setScalar(1.8); halo.position.copy(s.position); scene.add(halo); let life = 14;
-  boss.haz.push({ objs: [s, halo], update(dt, time) { life -= dt; s.position.y = 1.1 + Math.sin(time * 3) * 0.12;
+  boss.haz.push({ heart: true, objs: [s, halo], update(dt, time) { life -= dt; s.position.y = 1.1 + Math.sin(time * 3) * 0.12;
     if (Math.hypot(player.x - x, player.z - z) < 1.3) { setHp(player.hp + 20); chime(); toast('<b>+20 health</b>', 1200); return false; } return life > 0; } });
 }
 // arrows at the screen's edge for bottles / goons heading your way that you can't see
@@ -2236,6 +2260,7 @@ animated.push((time, dt) => {
     if (goon) goon.popped = true;
     if (hit || goon || s.life <= 0 || p.y < 0.05 || !walkable(Math.floor(p.x / T), Math.floor(p.z / T))) { scene.remove(s.m); boss.shots.splice(i, 1); if (hit) bossHit(p.clone()); else if (goon) thwack(); }
   }
+  { const sh = u.shield; if (sh?.visible) { const m = sh.material.uniforms; m.uHit.value = Math.max(0, m.uHit.value - dt * 3); m.uA.value = 0.55 + 0.45 * boss.shield / CHARGES.length + Math.sin(time * 3) * 0.05; } }
   if (boss.fall) { // beaten: he topples over backwards shouting "TAX FRAUD?!" (a speech bubble over his head), then the win card
     boss.fall += dt; taxBubble(g, S); u.bob.rotation.x = -(Math.min(1, boss.fall / 0.9) ** 2) * 1.45; u.stars.visible = false; u.gun.visible = false;
     if (boss.fall > 0.9 && !boss.burst) { boss.burst = true; burst(g.position.clone().add(new THREE.Vector3(0, 1.5, 0)), 0xffd27a, 140); sfx('stomp'); player.shake = 0.8; }
@@ -2250,7 +2275,7 @@ animated.push((time, dt) => {
     if (!boss.wander || Math.hypot(boss.wander.x - g.position.x, boss.wander.z - g.position.z) < 1 || Math.random() < dt * f * 0.8) boss.wander = { x: a.x0 + R + 2 + Math.random() * (a.x1 - a.x0 - 2 * R - 4), z: a.z0 + R + 2 + Math.random() * (a.z1 - a.z0 - 2 * R - 4) };
     const wx = boss.wander.x - g.position.x, wz = boss.wander.z - g.position.z, wl = Math.hypot(wx, wz) || 1, sp = 2.2 + 2.6 * f;
     g.position.x += wx / wl * sp * dt; g.position.z += wz / wl * sp * dt; face(4);
-    boss.cool -= dt; if (boss.cool <= 0) startAttack();
+    if (!boss.timers.length && !boss.haz.some((h) => !h.heart)) { boss.cool -= dt; if (boss.cool <= 0) startAttack(); } // one move at a time: wait till the last one's over
   } else if (boss.state === 'tell') { // the wind-up: he stops, faces you, glows; the warning shapes show where it lands
     const atk = boss.atk; atk.t += dt; face(atk.kind === 'tommy' || atk.kind === 'charge' ? 8 : 3);
     if (atk.kind === 'charge' && boss.lane) { boss.lane.position.set(g.position.x, 0, g.position.z); if (atk.t < atk.tell - 0.6) boss.lane.rotation.y = Math.atan2(-dx, -dz); boss.lane.material.opacity = 0.25 + Math.sin(time * 16) * 0.15; }
@@ -2838,7 +2863,7 @@ addEventListener('keydown', (e) => {
   if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
   if (!joined) return;
   if (e.code === 'KeyM' && !e.repeat) toggleSound();
-  if (e.code === 'KeyH' && !e.repeat) disableTouch();
+  if (e.code === 'KeyH' && !e.repeat) { if (TOUCH) disableTouch(); else if (!dead && !cine) giveHint(); }
   // in touch mode by accident (a tap on a touchscreen laptop)? Using the keyboard to move or act switches back to mouse & keyboard
   if (TOUCH && !e.repeat && /^(Key[WASDEGMQFI]|Arrow|Space|Enter|NumpadEnter|Escape)/.test(e.code)) disableTouch();
   if (dead || cine) { if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault(); return; } // knocked out: only the respawn question works (and nothing during the Vault's cutscene)
@@ -3231,6 +3256,78 @@ function filmJitter(dt) {
   cv.style.transform = `translate(${((Math.random() - 0.5) * 2.2 * s).toFixed(1)}px, ${(((Math.random() - 0.5) * 2.6 + jump) * s).toFixed(1)}px) scale(${1 + 0.014 * s})`;
 }
 
+// ── "Stuck?": an "H Hint" key card sits above the G / I / Space cards; after 20 s of play with no click, tap or action key
+// (walking and looking around don't count) it starts to glow. H (or tapping it) opens a hint right in the card, read from where
+// you are and what you've done - the boss fight, the Vault, Game mode's tokens, unopened exhibits, the room test, a hidden
+// item, the next room - and a gold arrow points at the thing to do for 9 s (over it on screen, at the screen's edge when not).
+const IDLE_HINT = 20, HINT_ROUTE = ['lobby', 'w1', 'w2', 'nook', 'w3', 'w4', 'w5', 'speak', 'ref'];
+let idleT = 0, hintT = 0, hintTarget = null;
+function poke() { idleT = 0; $('#kc-hint').classList.remove('glow'); }
+addEventListener('pointerdown', (e) => { if (!e.target.closest?.('#kc-hint')) poke(); }, true);
+addEventListener('keydown', (e) => { if (!/^(Key[WASDH]|Arrow|Shift|Control|Alt|Meta)/.test(e.code)) poke(); }, true);
+$('#kc-hint').addEventListener('click', (e) => { e.stopPropagation(); if (hintT) hideHint(); else giveHint(); });
+animated.push((t, dt) => {
+  if (!joined) return;
+  const playing = introDone && !modalOpen && !dead && !cine && !kicked && !$('#pause').classList.contains('show') && !$('#controls').classList.contains('show');
+  if (playing && !hintT) { idleT += dt || 0; if (idleT > IDLE_HINT) $('#kc-hint').classList.add('glow'); }
+  if (hintT > 0) { hintT -= dt || 0; placeHintPin(); if (hintT <= 0) hideHint(); }
+});
+function giveHint() {
+  if (!joined) return; const h = pickHint(), c = $('#kc-hint');
+  c.querySelector('.ht').innerHTML = h.text; c.classList.remove('glow'); c.classList.add('open'); hintT = 9; hintTarget = h.target || null; idleT = 0;
+}
+function hideHint() { hintT = 0; hintTarget = null; $('#kc-hint').classList.remove('open'); $('#hintpin').style.display = 'none'; idleT = 0; }
+// where an exhibit is: a centerpiece's middle, or the middle of its spot on the wall
+function exPos(e) {
+  if (e._stand) return new THREE.Vector3(e._stand.cx, 2.0, e._stand.cz);
+  if (e.at && e.at.length > 2) { const w = wallPose(...e.at); return new THREE.Vector3(w.pos.x, 2.6, w.pos.z); }
+  return null;
+}
+// a spot just through the doorway that leads toward another room
+function doorTarget(k) { const d = doorwayTo(k); return d ? new THREE.Vector3(d.x - Math.sin(d.yaw) * 2.6, 2.2, d.z - Math.cos(d.yaw) * 2.6) : null; }
+function nearestTo(list) { let best = null, bd = 1e9; for (const [o, p] of list) { const d = Math.hypot(p.x - player.x, p.z - player.z); if (d < bd) { bd = d; best = [o, p]; } } return best; }
+function pickHint() {
+  const here = roomGrid[Math.floor(player.z / T)]?.[Math.floor(player.x / T)], rk = here && here !== 'hall' ? here : player.room; // where you're standing (in a corridor: the last room)
+  if (boss.on) {
+    if (boss.shield > 0) return { text: `<b>Crack his shield</b> · click to throw · ${boss.shield} more hit${boss.shield > 1 ? 's' : ''}`, target: boss.grp.position.clone().setY(4) };
+    const heart = boss.haz.find((h) => h.heart);
+    if (player.hp < 45 && heart) return { text: '<b>Low health</b> · grab the glowing heart (+20)', target: heart.objs[0].position.clone() };
+    return { text: '<b>Throw between his moves</b> · dodge the red beams and lines · bait his charge into a wall', target: boss.grp.position.clone().setY(4) };
+  }
+  if (inVault()) return { text: '<b>Way out</b> · click the glow on the far wall', target: new THREE.Vector3(VROOM.x1 - 0.8, 2.1, VROOM.cz) };
+  if (gameMode) {
+    const left = TOKENS.filter((t) => !myFound.has(t.id));
+    if (!left.length) return { text: '<b>All 5 tokens found</b> · <kbd>G</kbd> leaves Game mode', target: null };
+    const t = left.find((x) => x.room === rk);
+    if (t) return { text: '<b>This room\'s gold token</b> · click it, answer its question', target: tokenObjs[t.id].grp.position.clone() };
+    return { text: `<b>Next token</b> · ${esc(roomLabel(left[0].room))} · ${left.length} left`, target: doorTarget(left[0].room) };
+  }
+  if (!vaultOpen && myFound.size >= TOKENS.length) return { text: '<b>All 5 tokens</b> · click the Vault on the Overview\'s back wall', target: rk === 'lobby' ? new THREE.Vector3(VAULT_AT.x + 0.7, 2.1, VAULT_AT.z) : doorTarget('lobby') };
+  if (myItems.size >= ITEMS.length && !bossWon) return { text: '<b>Final Boss unlocked</b> · press <kbd>F</kbd>', target: null };
+  if (rk && ROOMS[rk]) {
+    const exs = EXHIBITS.filter((e) => e.room === rk && !e.station && exPos(e)), unseen = rk === 'lobby' ? [] : exs.filter((e) => !seenExhibits.has(e.id) && !e.centerpiece); // the Overview's panels aren't worth a hint: point on into the museum
+    if (unseen.length) { const n = nearestTo(unseen.map((e) => [e, exPos(e)])); return { text: `<b>Click what glows</b> · ${exs.length - unseen.length} of ${exs.length} opened here`, target: n[1] }; }
+    const cp = exs.find((e) => e.centerpiece);
+    if (cp && TESTS[rk] && testBest[rk] == null) return { text: '<b>Room test</b> · click the centerpiece · 5 questions', target: exPos(cp) };
+    if (TOUR_ROOMS.includes(rk) && !seenExhibits.has(cp?.id)) return { text: '<b>Guided tour</b> · press <kbd>Space</kbd>', target: null };
+    const it = rk !== 'lobby' && ITEMS.find((i) => i.room === rk && !myItems.has(i.id)); // (in the Overview: just point on to Room 1)
+    if (it) return { text: '<b>Something is hidden here</b> · a small floating 1920s object · check the corners', target: null };
+    if (rk === 'ref') return { text: '<b>Final Room</b> · take the final test · read the EQ answers · download the PDFs', target: null };
+    const next = HINT_ROUTE[HINT_ROUTE.indexOf(rk) + 1];
+    if (next) return { text: `<b>Next</b> · ${esc(roomLabel(next))}`, target: doorTarget(next) };
+  }
+  return { text: '<b>Try Game mode</b> · <kbd>G</kbd> · find 5 gold tokens', target: null };
+}
+const hintV = new THREE.Vector3();
+function placeHintPin() {
+  const el = $('#hintpin'); if (!hintTarget) { el.style.display = 'none'; return; }
+  hintV.copy(hintTarget).project(camera); const behind = hintV.z > 1, on = !behind && Math.abs(hintV.x) < 0.9 && Math.abs(hintV.y) < 0.85;
+  el.style.display = 'block'; el.classList.toggle('edge', !on);
+  if (on) { el.style.left = ((hintV.x + 1) / 2 * innerWidth) + 'px'; el.style.top = ((1 - hintV.y) / 2 * innerHeight) + 'px'; el.style.setProperty('--rot', '90deg'); return; }
+  let x = hintV.x, y = hintV.y; if (behind) { x = -x; y = -y; } const m = Math.max(Math.abs(x), Math.abs(y)) || 1; x /= m; y /= m;
+  el.style.left = ((x * 0.44 + 0.5) * innerWidth) + 'px'; el.style.top = ((-y * 0.4 + 0.5) * innerHeight) + 'px'; el.style.setProperty('--rot', Math.atan2(-y, x) + 'rad');
+}
+
 // ═════════════════════════ JOIN ═════════════════════════
 const pv = {};
 function setupJoin() {
@@ -3267,13 +3364,20 @@ function join() {
   updateHud(); player.room = null;
   showIntro();
 }
-// Every time someone enters (first visit or not): the controls, drawn (keys, mouse, glowing frame, the x; thumb stick /
-// drag / tap on touch). What to expect is on the landing page. "Enter the museum", Enter, Space, Esc, Q or a click off the card closes it and locks the mouse.
+// Every time someone enters (first visit or not): a two-page guide - 1. the controls, drawn (keys, mouse, glowing frame, the x;
+// thumb stick / drag / tap on touch), 2. the two games (Game mode -> the Vault, 8 items -> the Final Boss). "Next" (or Enter / Space)
+// moves on; "Enter the museum", Esc, Q or a click off the card closes it and locks the mouse.
 let introDone = false;
 function showIntro() {
   introDone = false;
-  setTimeout(() => $('#controls').classList.add('show'), 450);
+  introPage(0); setTimeout(() => $('#controls').classList.add('show'), 450);
 }
+function introPage(n) {
+  document.querySelectorAll('#controls .ipage').forEach((p, i) => p.classList.toggle('on', i === n));
+  document.querySelectorAll('#controls .isteps b').forEach((b, i) => b.classList.toggle('on', i === n));
+}
+$('#i-next').addEventListener('click', () => introPage(1));
+document.querySelectorAll('#controls .isteps b').forEach((b, i) => b.addEventListener('click', () => introPage(i)));
 // the landing page's numbers and Works Cited come straight from content.js
 (() => {
   const ex = EXHIBITS.filter((e) => !e.station), n = { rooms: Object.values(ROOMS).filter((r) => !r.hidden && !r.arena && !r.vault).length, exhibits: ex.length, narrated: ex.filter((e) => e.audio).length,
@@ -3291,7 +3395,7 @@ function dismissControls() {
 $('#controls').addEventListener('click', (e) => { if (e.target.id === 'got-it' || !e.target.closest('.card')) dismissControls(); });
 addEventListener('keydown', (e) => {
   if (!$('#controls').classList.contains('show') || !['Enter', 'Escape', 'Space', 'NumpadEnter', 'KeyQ'].includes(e.code)) return;
-  e.preventDefault(); e.stopImmediatePropagation(); dismissControls();
+  e.preventDefault(); e.stopImmediatePropagation(); if (e.code !== 'Escape' && e.code !== 'KeyQ' && $('#controls .ipage.on')?.dataset.p === '0') introPage(1); else dismissControls();
 }, true);
 
 // ═════════════════════════ BOOT ═════════════════════════
@@ -3311,5 +3415,5 @@ addEventListener('keydown', (e) => {
   ready = true; $('#enter-btn').disabled = false; $('#enter-btn').firstChild.textContent = 'Enter the museum';
   setTimeout(() => renderItemIcons().then(drawDock), 300);
   frame();
-  window.__museum = { SND, narr, narrGain: () => narrOut?.gain.value, teleport, player, cull, itemObjs, collectItem, boss, startBoss, throwItem, bossHit, myFound, openVault, updateVault, vaultUnlock, enterVault, leaveVault, advance: (sec) => { let t = clock.elapsedTime; for (let i = 0; i < sec * 30; i++) { t += 1 / 30; animated.forEach((f) => f(t, 1 / 30)); } }, hitPlayer, gotHit, others, scene, camera, renderer, updateCulling, upsertOther, lightPool, lightSrc, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
+  window.__museum = { giveHint, pickHint, SND, narr, narrGain: () => narrOut?.gain.value, teleport, player, cull, itemObjs, collectItem, boss, startBoss, throwItem, bossHit, myFound, openVault, updateVault, vaultUnlock, enterVault, leaveVault, advance: (sec) => { let t = clock.elapsedTime; for (let i = 0; i < sec * 30; i++) { t += 1 / 30; animated.forEach((f) => f(t, 1 / 30)); } }, hitPlayer, gotHit, others, scene, camera, renderer, updateCulling, upsertOther, lightPool, lightSrc, openExhibit, EXHIBITS, setGameMode, joinAs: (n) => { me.name = n; join(); }, at: (x, z, yaw = player.yaw, pitch = 0) => { player.x = x; player.z = z; player.yaw = yaw; player.pitch = pitch; } };
 })();
