@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ROOMS, DOORS, SOLIDS, TOKENS, ITEMS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=2.1';
-import { IMAGES } from './images.js?v=2.1';
+import { ROOMS, DOORS, SOLIDS, TOKENS, ITEMS, EXHIBITS, BIBLIOGRAPHY, MEDIA_CREDITS, EQ, SWBATS, EFFACTS, EFFACT_AUDIO, TESTS } from './content.js?v=2.2';
+import { IMAGES } from './images.js?v=2.2';
 import LOBBY_EXR from './lobby.exr.js';
 
 const CFG = window.MUSEUM_CONFIG || {};
@@ -3194,7 +3194,7 @@ function frame() {
   const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
   updatePlayer(dt);
   FTIME.value = time; filmJitter(dt);
-  const sk = player.shake * player.shake * 0.06, st = performance.now() / 22;
+  const sk = player.shake * player.shake * 0.03, st = performance.now() / 22;
   const hop = Math.abs(Math.sin(player.bob * 2)), wad = Math.sin(player.bob * 2), mov = Math.min(1, Math.hypot(player.vx, player.vz) / 5); // a bouncy little hop and a side-to-side waddle while you walk
   camera.position.set(player.x + Math.cos(player.yaw) * wad * 0.025 * mov, EYE + (hop * 0.07 - 0.035) * mov, player.z - Math.sin(player.yaw) * wad * 0.025 * mov);
   camera.rotation.set(player.pitch + Math.sin(st) * sk, player.yaw + Math.cos(st * 1.3) * sk, Math.sin(st * 0.7) * sk + player.lean + wad * 0.012 * mov);
